@@ -249,6 +249,91 @@ button {
 .helpText b { font-weight: bold; }
 
 
+/* ---------- 首页 / 练习选择 / 纯净对局（2026-12） ---------- */
+#viewHome { display:block; }
+#viewHome #intro {
+  display:block; height:auto; border:1px solid #000;
+  padding:12px 14px 10px 14px; margin:0 0 10px 0;
+  -webkit-box-sizing:border-box; box-sizing:border-box;
+}
+#viewHome #intro h3 { font-size:22px; line-height:28px; margin-bottom:7px; padding-bottom:5px; }
+#viewHome #intro p { font-size:12px; line-height:18px; margin:0 0 6px 0; }
+#viewHome #intro p.small { font-size:10px; line-height:14px; margin:0; color:#333; }
+.homeBtn {
+  float:left; height:46px; line-height:46px; margin:0 8px 8px 0; padding:0;
+  border:1px solid #000; background:#fff; color:#000;
+  font-size:16px; font-weight:bold; text-align:center;
+}
+.homeBtn.big { width:580px; margin-right:0; font-size:18px; }
+.homeBtn.third { width:188px; font-size:15px; }
+.homeBtn.half { width:286px; font-size:15px; font-weight:normal; }
+.homeBtn.last { margin-right:0; }
+.homeBtn:active { background:#000; color:#fff; }
+
+#app.pure { width:500px; padding-top:4px; }
+#app.pure #hdr { display:none; }
+#pureBar { width:480px; margin:0 auto 4px auto; height:42px; }
+#pureBack {
+  float:left; width:78px; height:40px; line-height:40px; padding:0;
+  font-size:13px; border:1px solid #000; background:#fff;
+}
+#pureInfo { float:left; width:394px; margin-left:8px; height:40px; overflow:hidden; }
+#pureMain { font-size:14px; font-weight:bold; line-height:19px; height:19px; overflow:hidden; }
+#pureSub { font-size:10px; line-height:13px; height:13px; overflow:hidden; white-space:nowrap; }
+#viewGame #mainRow { width:480px; margin:0 auto; }
+#viewGame #boardSide { float:none; margin:0 auto; }
+#viewGame #panelSide { display:none; }
+#viewGame #handRow { width:480px; margin:4px auto 0 auto; }
+#viewGame .handLab { width:16px; }
+#viewGame .handBox { width:224px; }
+#viewGame .handBtn { width:44px; margin-right:0; }
+#actionPanel { clear:both; width:480px; margin:0 auto; padding-top:6px; min-height:0; }
+#viewGame .panel, #actionPanel .panel { width:480px; }
+#viewGame .anBest, #actionPanel .anBest { width:350px; }
+#actionPanel .pbtn { width:66px; margin-right:5px; }
+#actionPanel .pbtn.wide { width:150px; }
+
+#viewMenu #toolbar { height:auto; padding-top:4px; }
+#menuStatus {
+  border-top:1px solid #000; border-bottom:1px solid #000;
+  padding:5px 0; margin-bottom:8px; font-size:12px; line-height:18px;
+}
+#menuStatus b { font-size:14px; }
+#menuMovesHead { border-top:1px solid #000; padding-top:4px; font-size:11px; font-weight:bold; margin-top:4px; }
+#menuMoves { font:12px/18px Georgia, "Songti SC", serif; height:92px; overflow:hidden; }
+.menuNote { font-size:10px; line-height:14px; color:#333; margin:2px 0 6px 0; }
+
+.selRow { height:48px; }
+.selLabel { float:left; width:52px; font-size:12px; line-height:44px; }
+.selChip {
+  float:left; height:44px; line-height:42px; min-width:74px; padding:0 8px; margin:0 5px 4px 0;
+  font-size:13px; border:1px solid #000; background:#fff;
+}
+.selChip.on { background:#000; color:#fff; }
+.selInfo { font-size:11px; line-height:16px; margin:1px 0 4px 0; }
+.pickGrid { margin-top:2px; }
+.pickItem {
+  float:left; width:128px; height:44px; margin:0 6px 6px 0; padding:0;
+  font-size:12px; border:1px solid #000; background:#fff; color:#000;
+}
+.pickItem.on, .pickItem.done { background:#000; color:#fff; }
+.pickItem:active { background:#000; color:#fff; }
+.opItem { width:132px; }
+.egItem { width:286px; height:56px; line-height:16px; padding:2px 6px 0 6px; text-align:left; font-size:11px; }
+.lineBtn {
+  display:block; width:405px; height:44px; line-height:42px; padding:0 8px;
+  margin:0 0 4px 0; text-align:left; font-size:12px; border:1px solid #000;
+  background:#fff; color:#000;
+}
+.lineBtn.on { background:#000; color:#fff; }
+.pickDesc {
+  border-top:1px solid #000; margin-top:2px; padding:5px 0 3px 0;
+  font-size:11px; line-height:16px; min-height:30px;
+}
+.pickDesc b { font-size:12px; }
+.pickNote { font-size:10px; line-height:14px; color:#333; margin:2px 0 5px 0; }
+.btn.w400 { width:405px; margin-right:0; }
+
 </style>
 </head>
 <body>
@@ -260,15 +345,35 @@ button {
     <div id="hdrSub">作者 yelina123<br>Kindle 触屏版 · 核心离线 · 云可选</div>
   </div>
 
-  <!-- ===== 对局 ===== -->
-  <div id="viewGame">
+  <!-- ===== 首页 ===== -->
+  <div id="viewHome">
     <div id="intro">
       <h3>国际象棋</h3>
-      <p>单文件离线版，为 Kindle 第八代这类黑白墨水屏做的：完整规则（易位、吃过路兵、升变、三次重复与五十步）、点按走子、棋钟与加时、棋盘编辑器、断点续局；分析可走 Lichess 云 Stockfish，没收录时回退本地引擎。</p>
-      <p>除标准国际象棋，还能在开新局页选特殊玩法：<b>弃子棋</b>（必须吃子，先丢光棋子者胜）、<b>炸弹棋</b>（吃子爆炸，炸掉对方的王即胜）、<b>疯狂屋</b>（被吃的子进手里，可放回棋盘）、<b>山丘之王</b>（王走到中心四格即胜）、<b>三次将军</b>（先将军三次者胜）、<b>部落棋</b>（白方 36 个兵、黑方完整军队）。</p>
-      <p><span class="tag">点按操作</span><span class="tag">云分析可选</span><span class="tag">进度存本机</span><span class="tag">随视口等比缩放</span></p>
-      <p class="big">点下方「新局 / 换模式」开始一盘棋</p>
-      <p class="small">打开页面不会自动摆盘。模式（线下双人 / 人机）、执子、引擎与棋力、棋钟时限都在开新局页，一次设定即开局；上次对局仍保存在本机。<br>作者 yelina123 · 云引擎与云分析需要联网。</p>
+      <p>Kindle 第八代黑白墨水屏单文件版：完整规则（易位、吃过路兵、升变、三次重复与五十回合）、弃子棋等六种特殊玩法、棋钟与加时、棋盘编辑器、断点续局、本地/云引擎与云分析。</p>
+      <p>另含<b>题库</b>、<b>开局</b>、<b>残局</b>三种练习，以及设置里的<b>面对面对弈</b>（两人分坐桌子两侧，各自棋子正对本人）。选项先在这里选好，进入对局或答题后只留棋盘与一个返回按钮。</p>
+      <p class="small">作者 yelina123 · 核心离线 · 云分析可选</p>
+    </div>
+    <div id="homeMenu">
+      <button class="homeBtn big" id="homeResume" style="display:none">继续上次对局</button>
+      <button class="homeBtn big" id="homePlay">开始对弈</button>
+      <button class="homeBtn third" id="homePuzzle">题库练习</button>
+      <button class="homeBtn third" id="homeOpening">开局练习</button>
+      <button class="homeBtn third last" id="homeEndgame">残局练习</button>
+      <button class="homeBtn half" id="homeEdit">棋盘编辑器</button>
+      <button class="homeBtn half last" id="homeSet">设置</button>
+      <div class="clr"></div>
+    </div>
+  </div>
+
+  <!-- ===== 纯净对局 / 答题 ===== -->
+  <div id="viewGame" style="display:none">
+    <div id="pureBar">
+      <button id="pureBack">返回</button>
+      <div id="pureInfo">
+        <div id="pureMain"></div>
+        <div id="pureSub"></div>
+      </div>
+      <div class="clr"></div>
     </div>
     <div id="mainRow">
       <div id="boardSide">
@@ -278,7 +383,7 @@ button {
         <div id="board"></div>
         <div id="fileLabels"></div>
       </div>
-      <div id="panelSide">
+      <div id="panelSide" style="display:none">
         <div class="clock" id="clockTop">
           <div class="clabel" id="labelTop">黑方</div>
           <div class="ctime" id="timeTop">5:00</div>
@@ -300,7 +405,15 @@ button {
       </div>
     </div>
     <div id="handRow"></div>
+  </div>
 
+  <!-- ===== 对局菜单（原工具栏功能都收在这里） ===== -->
+  <div id="viewMenu" style="display:none">
+    <div class="vhead">
+      <div class="vtitle">对局</div>
+      <button class="vback" id="menuBack">继续对局</button>
+    </div>
+    <div id="menuStatus"></div>
     <div id="toolbar">
       <div class="trow">
         <button class="btn w270" id="bNew">新局 / 换模式</button>
@@ -313,9 +426,40 @@ button {
         <button class="btn w135" id="bAnalyse">分析</button>
         <button class="btn w135" id="bSet">设置</button>
       </div>
+      <div class="trow">
+        <button class="btn w135" id="bPause">暂停棋钟</button>
+        <button class="btn w270" id="bHome">返回首页</button>
+      </div>
       <div class="clr"></div>
     </div>
-    <div id="actionPanel" style="display:none"></div>
+    <div class="menuNote">对局中只显示棋盘和「返回」按钮；悔棋、翻转、加时、分析、编辑器、设置都在这里。</div>
+    <div id="menuMovesHead">着法</div>
+    <div id="menuMoves"></div>
+  </div>
+
+  <!-- ===== 题库 / 开局 / 残局选择页 ===== -->
+  <div id="viewPuzzle" style="display:none">
+    <div class="vhead">
+      <div class="vtitle">题库练习</div>
+      <button class="vback" id="pzBack">返回首页</button>
+    </div>
+    <div id="pzBody"></div>
+  </div>
+
+  <div id="viewOpening" style="display:none">
+    <div class="vhead">
+      <div class="vtitle">开局练习</div>
+      <button class="vback" id="opBack">返回首页</button>
+    </div>
+    <div id="opBody"></div>
+  </div>
+
+  <div id="viewEndgame" style="display:none">
+    <div class="vhead">
+      <div class="vtitle">残局练习</div>
+      <button class="vback" id="egBack">返回首页</button>
+    </div>
+    <div id="egBody"></div>
   </div>
 
   <!-- ===== 编辑器 ===== -->
@@ -429,6 +573,8 @@ button {
     </div>
     <div id="setBody"></div>
   </div>
+
+  <div id="actionPanel" style="display:none"></div>
 
 </div>
 <script>
@@ -1662,6 +1808,315 @@ var PIECE_SRC = {
   14: "data:image/png;base64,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"
 };
 
+/* 练习题数据
+   谜题：Lichess puzzle database（CC0），已用本项目规则引擎逐题校验；
+   开局：lichess-org/chess-openings（CC0），已转换并校验为 UCI；
+   残局：手工整理的理论定式。 */
+
+var PUZZLE_CAT_NAMES = ['将杀', '战术', '残局', '升变'];
+var PUZZLE_LEVEL_NAMES = ['入门', '初级', '中级', '高级'];
+
+/* [fen, uci 解法, 等级分, 分类, 难度, 主题] */
+var PUZZLE_DATA = [
+  ["1k1rr3/p4ppp/2qN4/P1B5/8/2P1Q3/P4PPP/RN4K1 w - - 5 25", "d6e8 d8d1 e3e1 d1e1", 810, 0, 0, "两步杀"],
+  ["6k1/5R2/pp4p1/2p4p/7P/1P1r4/P3r1PK/5R2 b - - 0 38", "d3d2 f7f8 g8h7 f1f7 h7h6 f8h8", 820, 0, 0, "三步杀 · 王位暴露"],
+  ["r3r1k1/1ppQ1pp1/1p5p/1P6/3P4/2P5/3B1PPP/5qK1 w - - 0 22", "g1f1 a8a1 d2c1 a1c1", 896, 0, 0, "两步杀"],
+  ["r1b2rk1/pp1qnppp/2pb4/4p1N1/4N3/4P3/PPQP1PPP/R1B1K2R b KQ - 7 13", "h7h6 e4f6 g7f6 c2h7", 925, 0, 0, "两步杀 · 弃子 · 腾挪"],
+  ["1rbr2k1/ppN2ppp/3p4/4n2q/8/1B4Q1/PPP2PPP/3RR1K1 w - - 3 19", "e1e5 h5d1 e5e1 d1e1", 929, 0, 0, "两步杀 · 悬子"],
+  ["2bk4/1p2b2p/2n3p1/1B2Np2/4p3/2B1P2P/1P3PP1/5K2 b - - 3 34", "c6e5 c3a5 b7b6 a5b6", 930, 0, 0, "两步杀"],
+  ["3rk2r/pp3pp1/4p3/4P2p/q2nQ2P/P3B3/5PP1/R4RK1 w k - 0 20", "e4b7 d4e2 g1h1 a4h4", 943, 0, 0, "两步杀 · 闪击"],
+  ["r4rk1/5qpp/p1p1p3/3pB3/6Q1/8/PPP2PPP/R3R1K1 w - - 4 18", "e1e3 f7f2 g1h1 f2f1 a1f1 f8f1", 945, 0, 0, "三步杀 · 弃子 · 捉双"],
+  ["b5rk/6p1/qNpQR2p/5p2/3P4/5P2/1P4PP/6K1 b - - 1 32", "a6b6 e6h6 g7h6 d6h6", 946, 0, 0, "两步杀 · 弃子"],
+  ["8/1p4r1/PR6/6pk/8/6PP/6K1/8 b - - 0 40", "b7a6 g3g4 h5h4 b6h6", 965, 0, 0, "两步杀"],
+  ["8/2R4p/6pk/5p2/1rBP1KPP/4PP2/8/2r5 b - - 0 41", "b4c4 g4g5 h6h5 c7h7", 973, 0, 0, "两步杀 · 引离"],
+  ["Q5k1/5q2/p2p4/b1p1pr2/P7/6P1/4KP1R/8 b - - 3 38", "g8g7 a8h8 g7g6 h8h6", 993, 0, 0, "两步杀"],
+  ["kr6/1pR4p/p4R2/n2r4/P3p3/4B3/6PP/6K1 b - - 0 38", "d5d3 f6a6 b7a6 c7a7", 1051, 0, 1, "两步杀 · 弃子"],
+  ["3rk2r/2qn1pp1/p1Q1R3/3n3p/8/8/PP4PP/5R1K b k - 0 23", "f7e6 c6e6 d5e7 e6f7", 1089, 0, 1, "两步杀 · 捉双"],
+  ["r4rk1/6pp/1p1Bp3/p7/P1PP4/4nqP1/2QR3P/4R1K1 w - - 1 25", "c2a2 f3f1 e1f1 f8f1", 1095, 0, 1, "两步杀 · 弃子"],
+  ["1rr3k1/5p1p/p5pQ/4p3/4q3/B3P3/PPPR1PPP/2KR4 w - - 6 27", "c2c3 c8c3 b2c3 b8b1", 1175, 0, 1, "两步杀 · 弃子"],
+  ["r2q1rk1/pp2bpp1/2p1b2p/3nP3/3PN3/1P1Q3P/P4BP1/1BR2RK1 b - - 4 25", "d5f4 e4f6 g7f6 d3h7", 1179, 0, 1, "两步杀 · 弃子 · 腾挪"],
+  ["4r1k1/p1R1n2p/4N3/5rK1/8/6PP/P3R3/8 w - - 3 46", "g5g4 h7h5 g4h4 e7g6", 1230, 0, 1, "两步杀"],
+  ["4rk2/pbp2pp1/1p1b4/3P1q2/QPBPN3/1KP2P2/P5r1/R3R3 w - - 0 25", "e4d6 f5c2 b3a3 c2b2", 1244, 0, 1, "两步杀"],
+  ["3r3k/p5pp/2r2q2/2p4Q/8/8/P5PP/3R1R1K b - - 5 29", "d8d1 h5e8 f6f8 e8f8", 1253, 0, 1, "两步杀"],
+  ["4rk2/p1q5/1p3Q1b/8/1p5N/2P1p3/P3P3/2K5 b - - 0 43", "c7f7 h4g6 f8g8 f6h8", 1284, 0, 1, "两步杀 · 牵制"],
+  ["3r4/p2n2kp/1p2Bpp1/2r2N2/4q3/6QP/P5P1/5R1K b - - 1 40", "g7f8 g3d6 f8e8 d6e7", 1289, 0, 1, "两步杀"],
+  ["b6k/8/6p1/4q2p/1Q3r1P/P1N3R1/1PP3PK/8 w - - 3 35", "b4b6 f4h4 h2g1 e5e1", 1380, 0, 1, "两步杀 · 牵制"],
+  ["r1b2rk1/p4ppp/2p5/6q1/2p3P1/3P1Q1P/PPP5/1K2RR2 b - - 0 17", "c4d3 f3f7 f8f7 e1e8 f7f8 f1f8", 1394, 0, 1, "三步杀 · 弃子"],
+  ["3r2k1/6p1/4Q3/4B3/1p3P2/4PKP1/3q4/8 b - - 17 51", "g8h8 e6h6 h8g8 h6g7", 1400, 0, 2, "两步杀 · 牵制"],
+  ["8/8/6p1/PR3p2/1P3k2/7P/r5P1/7K w - - 1 39", "h3h4 f4g3 b5d5 a2a1 d5d1 a1d1", 1421, 0, 2, "三步杀"],
+  ["8/6pk/1Q1p2n1/4p3/2P3P1/P2PP2P/1B4K1/4q3 w - - 1 35", "g2f3 g6h4 f3e4 e1h1", 1447, 0, 2, "两步杀"],
+  ["r4rk1/pp2q1p1/2p1p2p/3nP1pP/3P2P1/2PQ1R2/PPB5/R5K1 b - - 1 23", "f8f3 d3h7 g8f7 c2g6 f7f8 h7h8", 1452, 0, 2, "三步杀"],
+  ["r4r2/2q1NN2/4bQpk/2n4p/pp5P/8/1PP2PP1/2KR3R b - - 0 28", "e6f7 e7f5 h6h7 f6g7", 1612, 0, 2, "两步杀 · 牵制"],
+  ["r4r2/1ppb1p2/p2p2pk/5P2/4P3/2PBB1R1/PKP2P1q/8 b - - 4 26", "h6h5 d3e2 h5h4 e3g5", 1655, 0, 2, "两步杀"],
+  ["r1b2rk1/1p2b1p1/pqn1p1P1/3pP3/1P1P4/P1N1P3/6P1/R2QK2R b KQ - 0 17", "c6e5 h1h8 g8h8 d1h5 h8g8 h5h7", 1675, 0, 2, "三步杀 · 弃子 · 吸引"],
+  ["r1qr3k/pp3pB1/1np1pb2/8/3P3P/2N2PR1/PP1Q2P1/2KR4 b - - 0 22", "f6g7 d2g5 d8g8 g5h5 g7h6 h5h6", 1692, 0, 2, "三步杀 · 王位暴露"],
+  ["8/Q1p1r1kp/5pp1/3P3r/4P3/2N2bPq/PPP2R1P/5RK1 w - - 3 23", "a7e3 h3g3 h2g3 h5h1", 1708, 0, 2, "两步杀 · 弃子 · 腾挪"],
+  ["2r5/8/8/pNp1r2p/3kNppP/1P1P4/2R2K2/8 b - - 2 42", "d4d3 c2d2 d3e4 b5d6", 1713, 0, 2, "两步杀 · 弃子"],
+  ["5q1k/2r3p1/1p2p2b/3p2NQ/3P4/1p6/5R2/6K1 b - - 1 38", "f8b4 h5e8 b4f8 f2f8", 1724, 0, 2, "两步杀"],
+  ["r1b2rk1/pp4b1/n1pqp1Q1/4p3/2P2PP1/P2B4/1P6/R1B1K2R b KQ - 1 19", "f8f6 h1h8 g8h8 g6h7", 1778, 0, 2, "两步杀 · 弃子 · 吸引"],
+  ["r4qk1/pppb2p1/1bnp1R2/6N1/8/2NQ2B1/PP4PP/7K b - - 0 19", "f8f6 d3h7 g8f8 h7h8 f8e7 c3d5", 1803, 0, 3, "三步杀"],
+  ["5rk1/pp1n2r1/3p2N1/2pQ4/2P5/4P1P1/qP2KPP1/7R b - - 1 24", "g7f7 g6e7 g8g7 d5g5", 1838, 0, 3, "两步杀 · 牵制"],
+  ["r3r1k1/pp3pB1/2q3pp/3R1b2/8/P4Q2/BP3PPP/1R4K1 b - - 0 23", "f5b1 f3f7 g8f7 d5d7", 1850, 0, 3, "两步杀 · 弃子 · 吸引"],
+  ["rn3rk1/4pp1p/3p2pB/2q4P/3bP1b1/Pp2Q3/1P2B3/1K1R2NR w - - 0 20", "e3d4 c5c2 b1a1 a8a3 b2a3 c2a2", 1862, 0, 3, "三步杀 · 弃子"],
+  ["8/1P6/8/7p/3P4/3k1p1P/4p3/3K4 w - - 0 49", "d1e1 d3e3 h3h4 f3f2", 1915, 0, 3, "两步杀"],
+  ["1r6/pp2kpp1/2n1p1n1/3p2PQ/5P2/2PqP3/PP1N4/2KR3R w - - 3 27", "h5h7 c6b4 c3b4 b8c8 d2c4 c8c4", 1983, 0, 3, "三步杀 · 弃子"],
+  ["4qr2/pR1b2pk/5p1p/4pPP1/3bB3/3P3Q/P1r4P/4BR1K b - - 0 24", "d7c6 h3h6 h7g8 h6g7", 2029, 0, 3, "两步杀 · 牵制"],
+  ["6k1/p2Q4/3p2p1/8/3qPn2/5P2/PPR3PP/6K1 w - - 2 37", "c2f2 f4e2 g1h1 d4d1 f2f1 d1f1", 2038, 0, 3, "三步杀 · 牵制"],
+  ["Q7/8/3B4/2p5/Krkn4/8/8/8 w - - 1 54", "a4a3 d4b5 a3a2 b5c3 a2a1 b4b1", 2143, 0, 3, "三步杀 · 捉双 · 王位暴露"],
+  ["r4rk1/1pp1np1p/p4Qp1/3P3P/P2Nq3/8/1B4R1/5B1K b - - 0 36", "e7d5 f6g7 g8g7 d4f5 g7g8 f5h6", 2171, 0, 3, "三步杀 · 弃子 · 吸引"],
+  ["4r2k/1pQ2p2/p4N1p/5P2/1P6/P1Pn1K2/4r3/6R1 w - - 1 36", "c7f7 e8e3 f3g4 d3e5 g4h5 e2h2", 2225, 0, 3, "三步杀 · 捉双 · 王位暴露"],
+  ["6k1/p4p1p/4bp2/1p2p3/3r4/KP1nQPN1/P5B1/8 w - - 0 33", "g2f1 d4a4 b3a4 b5b4", 2232, 0, 3, "两步杀 · 弃子"],
+  ["r4rk1/pp3pbp/5pp1/7q/1Q1PP1b1/3B1N1P/PP1B1P2/R3K2R w KQ - 0 18", "h3g4 h5h1 e1e2 h1a1", 824, 1, 0, "捉双 · 串击 · 悬子"],
+  ["b1r3k1/Q3bppp/4pn2/1p3n2/4pP2/6PB/1PP4P/2B2RK1 w - - 8 22", "h3f5 e7c5 a7c5 c8c5", 880, 1, 0, "捉双"],
+  ["r2q3r/p3kppp/3bb3/1B6/8/4N3/PP1Q1PPP/R4RK1 w - - 2 19", "f1e1 d6h2 g1h2 d8d2", 912, 1, 0, "闪击"],
+  ["r2r2k1/pp2bppp/2N1p3/3q4/3P4/P3B2P/1P2bPP1/R2Q1RK1 b - - 0 15", "e2d1 c6e7 g8h8 e7d5", 919, 1, 0, "捉双 · 悬子"],
+  ["r2qr1k1/pp3ppp/8/3p4/6n1/2PQP1PN/PP5P/RN2K2R w KQ - 1 18", "h3f4 e8e3 d3e3 g4e3", 937, 1, 0, "捉双"],
+  ["1qkr3r/pp1b2p1/5p2/3Pn2p/2Pp1B2/P2B2P1/1Q3P1P/1R3RK1 w - - 2 21", "b2d4 e5f3 g1g2 f3d4 f4b8 c8b8", 944, 1, 0, "捉双"],
+  ["5k1r/r4pp1/1qRbp3/p7/Q2P1P2/P2B2P1/3B3P/6K1 b - - 0 26", "b6b2 c6c8 f8e7 c8h8", 952, 1, 0, "串击"],
+  ["rnb1qrnk/ppp2pbp/3pp1p1/1N4B1/2PP4/4PN2/PPQ1BPPP/R4RK1 b - - 8 10", "a7a6 b5c7 e8c6 c7a8", 960, 1, 0, "捉双"],
+  ["4r1k1/pppq2b1/2bp2pp/5p2/2P1N2N/7P/PP1BQPP1/4R1K1 w - - 0 24", "e4f6 g7f6 e2e8 d7e8 e1e8 c6e8", 964, 1, 0, "悬子"],
+  ["1k2r2r/1Pp2pb1/1n1p3p/3Pq1p1/1Q1NP3/2P2P2/P4R1P/R3K3 b Q - 0 22", "g7f6 d4c6 b8b7 c6e5", 967, 1, 0, "捉双"],
+  ["r4q1k/p1p1Nppp/bp1p1n1n/3P4/2P4Q/8/P3RPPP/4R1K1 b - - 11 22", "a8e8 e7g6 h7g6 e2e8 f8e8 e1e8", 977, 1, 0, "牵制 · 闪击"],
+  ["3r4/1b2kp1p/2q1pp2/1pb5/8/1B3N2/1PP1QPrP/4R1RK w - - 0 20", "g1g2 c6f3 e2f3 b7f3", 980, 1, 0, "牵制"],
+  ["r3kb1r/p4ppp/b1p1p3/3q4/3Q4/4BN2/PPP2PPP/R3K2R b KQkq - 0 11", "c6c5 d4a4 a6b5 a4b5", 1067, 1, 1, "捉双"],
+  ["3r1rk1/1p2q1pp/5p2/8/1P1n4/6Q1/PPbB1PPP/R2B1RK1 w - - 9 20", "d1c2 d4e2 g1h1 e2g3 f2g3 d8d2", 1128, 1, 1, "捉双"],
+  ["r2q1rk1/1Q2bppp/p1N1p3/1p6/2pP1n2/2P5/PP3PPP/R4RK1 b - - 1 18", "d8d5 c6e7 g8h8 e7d5", 1142, 1, 1, "捉双 · 悬子"],
+  ["b3rrk1/qn2R3/1p3ppp/1P1p4/1Q1PnB2/P3P3/4BPPP/5RK1 b - - 0 28", "e8e7 b4e7 f8f7 e7e8 g8g7 f4h6", 1171, 1, 1, "王位暴露"],
+  ["2k2rr1/1p1q3p/1p2p3/1NbpQ3/P1p2P2/6P1/6KP/R4R2 b - - 0 31", "f8f5 b5a7 c8d8 e5b8 d8e7 b8g8", 1181, 1, 1, "串击"],
+  ["rnbqk2r/pp3ppp/5n2/3pN3/2B5/2P5/P1PPQPPP/R1B1K2R b KQkq - 1 8", "d5c4 e5c6 c8e6 c6d8", 1191, 1, 1, "闪击"],
+  ["2rknb2/3q1pp1/p1pP3r/1pQ1P2p/5P2/1P4P1/PB4K1/3R4 b - - 0 27", "h5h4 c5b6 e8c7 d6c7", 1216, 1, 1, "牵制"],
+  ["1r2kr2/pp3p1p/2b1pn2/4N3/2P5/1N1B4/P3KP1P/6R1 b - - 4 21", "f6e4 e5c6 b7c6 d3e4", 1230, 1, 1, "消去防御"],
+  ["3r3r/pQNk1ppp/1qnb1n2/1B6/8/8/PPP3PP/3R1R1K w - - 5 19", "d1d6 d7d6 b7b6 a7b6", 1304, 1, 1, "悬子"],
+  ["r1b1k1nr/ppp2pbp/3ppqp1/8/2BnP3/N2P2QP/PPP2PP1/R1B1K2R b KQkq - 4 9", "e6e5 c1g5 f6g5 g3g5", 1313, 1, 1, "困子"],
+  ["r4k1r/pNqnppb1/6pn/2p3Np/7P/2P2Q2/PP3PP1/R1B1K2R b KQ - 2 15", "a8b8 g5e6 f8g8 e6c7", 1319, 1, 1, "牵制"],
+  ["r1b2bnr/ppQp3p/2n2q1k/6pP/2B1P3/3P4/PPP2PP1/RNB1K2R w KQ - 1 11", "c2c3 f8d6 c7d6 f6d6", 1397, 1, 1, "困子"],
+  ["r1b3r1/2q2p1k/1n2p2n/p2pP1NP/P1pP1QP1/1pP5/1P3PB1/R3R1K1 b - - 4 26", "h7h8 f4f6 g8g7 f6h6", 1405, 1, 2, "捉双"],
+  ["r3r1k1/1p3p1p/p1p3p1/8/6bP/Q3b3/PP2B1P1/R3K2R w KQ - 2 20", "g2g3 g4e2 e1e2 e3c5 e2f3 c5a3", 1457, 1, 2, "闪击 · 王位暴露"],
+  ["2b2k2/6q1/pn4p1/1rp2p2/8/8/1P2Q1P1/1K2R2R b - - 3 32", "c8d7 h1h8 g7h8 e2e7 f8g8 e7d8", 1458, 1, 2, "弃子 · 王位暴露"],
+  ["3r3k/pp4bp/3Bn1p1/7n/8/8/PP3P1K/R4RN1 w - - 1 27", "a1d1 d8d6 d1d6 g7e5 h2h1 e5d6", 1460, 1, 2, "弃子 · 吸引 · 捉双"],
+  ["1r2r1k1/ppp1q1pp/4b3/4P3/1Q1p1P2/8/P5PP/R1BR2K1 w - - 6 19", "d1d4 c7c5 b4a3 c5d4 a3e7 e8e7", 1510, 1, 2, "捉双"],
+  ["r1bqk2r/p3Bppp/3p4/1ppn4/4P3/4Q3/PPP2PPP/2KR1B1R b kq - 0 11", "d5e7 f1b5 c8d7 d1d6 d7b5 d6d8", 1526, 1, 2, "阻隔"],
+  ["4r1k1/p1p2pp1/1p5p/2Q1P3/5r1q/5R2/P3B1PP/R5K1 w - - 0 22", "c5c7 f4f3 g2f3 h4d4 g1g2 d4a1", 1559, 1, 2, "捉双 · 腾挪"],
+  ["r4rk1/2q2ppp/p3bp2/2P2N1Q/Ppp5/8/1PP2PPP/R2R2K1 b - - 6 21", "c7c5 f5h6 g7h6 h5c5", 1560, 1, 2, "闪击"],
+  ["r1bq1rk1/pp2bppp/2pp1n2/8/5P2/5N2/PBPPB1PP/RN1Q1RK1 w - - 5 11", "b1c3 d8b6 g1h1 b6b2 a1b1 b2a3", 1581, 1, 2, "捉双"],
+  ["r2qk2r/pp2ppbp/1n1p2p1/3Pn3/2P5/2NBBP1P/PP3P2/R2QK2R b KQkq - 0 12", "e5c4 d3c4 b6c4 d1a4 d8d7 a4c4", 1652, 1, 2, "捉双"],
+  ["3r1rk1/p1p2pbp/1p4p1/7n/4P3/1P2BP1q/P1B3QP/3R1R1K b - - 6 23", "h3h4 e3g5 h5g3 g2g3", 1655, 1, 2, "捉双"],
+  ["1k2r3/pp2r2p/2pqbpp1/3n4/2BP1p2/5N1P/PPQB1PP1/1K1RR3 w - - 2 22", "c4b3 e6f5 c2f5 g6f5", 1663, 1, 2, "牵制"],
+  ["r1b4r/pp1k2pp/2nb2q1/1B1p2B1/3p3Q/8/PPP2PPP/3RR1K1 b - - 5 17", "h7h6 h4g4 d7c7 g5d8 h8d8 g4g6", 1819, 1, 3, "闪击 · 王位暴露"],
+  ["r2qkb1r/pp1nppp1/2p2n1p/3p1b2/3P4/BP2PN2/P1P2PPP/RN1QKB1R w KQkq - 2 7", "c2c4 f5b1 a1b1 d8a5 b3b4 a5a3", 1828, 1, 3, "捉双"],
+  ["r1b2k1r/pp3ppp/2p5/2bp4/3N1Pnq/1B2B3/PPP3PP/RN1QR2K w - - 4 15", "d4f3 c5e3 f3h4 g4f2 h1g1 f2d1", 1843, 1, 3, "弃子 · 捉双 · 闪击"],
+  ["r6k/pp2r2p/4Rp1Q/3p4/8/1N1P2R1/PqP2bPP/7K b - - 0 24", "f2g3 e6e7 b2b1 b3c1 b1c1 h6c1", 1866, 1, 3, "悬子"],
+  ["r1b2r2/pp2npp1/1qn1p1k1/3pP1N1/3P3P/P7/1P1Q1PP1/RN2K2R b KQ - 0 13", "f7f6 h4h5 g6h6 g5e6 h6h7 e6f8", 1880, 1, 3, "闪击"],
+  ["5rk1/n1q2ppp/1p1bpn2/1B1p1b2/NP1P4/P3PN2/3B1PPP/3Q1RK1 w - - 0 19", "b5e2 f5c2 d1a1 c2a4", 1905, 1, 3, "阻隔"],
+  ["7k/1p4p1/pP1r4/4qp2/P2Nn3/1Q5P/2N3K1/3R4 w - - 4 48", "g2f1 e5f4 b3f3 f4f3 d4f3 d6d1", 1909, 1, 3, "王位暴露"],
+  ["7k/pb1qn2n/1p2R2Q/2p2p2/2Pp4/3B4/PP3PrP/4RK2 b - - 1 27", "g2g7 h6g7 h8g7 e6e7 d7e7 e1e7", 1912, 1, 3, "吸引 · 捉双 · 王位暴露"],
+  ["rnbq3r/1p2bkpp/p4n2/8/2pNP3/2N5/PPP3PP/R1BQ1RK1 b - - 1 11", "e7c5 d1h5 f7g8 h5c5", 1952, 1, 3, "牵制"],
+  ["1k1rr3/ppp1q3/8/4nQNp/8/2P4P/PP4P1/2K1R2R w - - 0 25", "g5f3 e5d3 f5d3 d8d3 e1e7 e8e7", 2013, 1, 3, "捉双"],
+  ["1r1qr1k1/p1p2ppp/1p1b1n2/8/3Q4/1PN3P1/PBP1PPKP/R3R3 w - - 1 15", "c3d5 d6e5 d5f6 d8f6 d4c4 e5b2", 2097, 1, 3, "串击"],
+  ["r2qkb1r/ppp2ppp/2n5/3pPb2/3n1B2/2NB1N2/PP3PPP/R2QK2R b KQkq - 3 9", "f8b4 f3d4 c6d4 d1a4 d4c6 d3f5", 2185, 1, 3, "引离 · 捉双"],
+  ["3r4/pp3B1p/2pB2pk/2P2p2/4nP1P/P3PK2/5P2/R7 w - - 0 30", "a1b1 e4d2 f3e2 d2b1", 772, 2, 0, "残局 · 捉双"],
+  ["2kr1b1R/p5p1/8/3P1p2/8/4B3/PPPK1P2/8 w - - 1 25", "c2c4 f8b4 d2d3 d8h8", 788, 2, 0, "残局 · 闪击"],
+  ["1r4k1/p2R2pp/1pN1p3/8/8/8/bP3PPP/6K1 b - - 0 26", "b8c8 c6e7 g8f8 e7c8", 833, 2, 0, "残局 · 捉双"],
+  ["8/8/5n2/3pR1k1/1p4r1/1P1B4/1KP5/8 b - - 0 49", "g5f4 e5f5 f4e3 f5f6", 933, 2, 0, "残局 · 捉双"],
+  ["7k/p1p3p1/1p5p/2q5/5R2/1P1Q3P/P1P3P1/4r2K w - - 0 29", "h1h2 c5g1 h2g3 e1e3 d3e3 g1e3", 934, 2, 0, "残局 · 捉双"],
+  ["k2r4/1p5p/p1n2Q2/8/5B2/6P1/qPP4P/2K1R3 w - - 0 31", "c2c3 a2a1 c1c2 a1e1 f6d8 c6d8", 950, 2, 0, "残局 · 串击"],
+  ["3r2bk/R6p/6p1/6b1/P7/7P/5PP1/2R3K1 w - - 1 40", "c1c7 d8d1 g1h2 g5f4 g2g3 f4c7", 953, 2, 0, "残局 · 捉双"],
+  ["8/3b2r1/k6p/p4p2/4pr2/P5R1/1R3P1N/7K b - - 3 39", "g7g3 f2g3 f4f3 h2f3", 973, 2, 0, "残局 · 困子"],
+  ["4k3/7R/1pp3r1/8/P3r2p/1B3K2/1PP5/8 b - - 2 50", "e4b4 b3f7 e8e7 f7g6", 982, 2, 0, "残局 · 捉双 · 闪击"],
+  ["r7/5pk1/5q1n/1QPp4/pP1PpNp1/P3P1P1/5KP1/8 b - - 0 35", "h6f5 f4h5 g7g6 h5f6", 985, 2, 0, "残局 · 捉双"],
+  ["8/5p2/6p1/1p1N1k2/1PbK4/2P3P1/8/8 b - - 0 48", "c4f1 d5e3 f5e6 e3f1", 989, 2, 0, "残局 · 捉双"],
+  ["7R/5p2/4b2p/4P3/4K1Pk/7P/7b/8 b - - 6 48", "h4h3 h8h6 h3g4 h6h2", 994, 2, 0, "残局 · 引离 · 串击"],
+  ["8/7k/pR5p/3p4/5r2/2P1p2P/P5P1/6K1 w - - 0 40", "b6a6 e3e2 a6e6 f4f1", 1041, 2, 1, "车残局"],
+  ["8/p1p4p/4Pk2/2PP1p1P/1r3r2/5B2/P3RK2/8 b - - 3 38", "f6e7 d5d6 c7d6 c5d6 e7d6 e6e7", 1100, 2, 1, "残局 · 王位暴露"],
+  ["8/7Q/3p1kp1/1p6/2b5/2P4P/5PPK/4q3 b - - 8 36", "e1c3 h7h8 f6e6 h8c3", 1129, 2, 1, "残局 · 串击"],
+  ["8/8/2B2p1p/P4Pp1/3p1kP1/1b1Pb2P/8/4K3 b - - 0 50", "f4g3 a5a6 b3c4 a6a7", 1132, 2, 1, "象残局"],
+  ["8/4R1k1/p5pp/3B4/5q2/8/5P1P/6K1 b - - 5 40", "g7f6 e7f7 f6e5 f7f4", 1163, 2, 1, "残局 · 串击"],
+  ["4k3/1R6/6p1/4Np1p/7P/2r3PK/5b2/8 w - - 11 47", "e5g6 c3g3 h3h2 g3g6", 1163, 2, 1, "残局 · 捉双"],
+  ["4r3/p5k1/2p2R1p/2Pp4/1P1pr1P1/P6P/8/3R3K w - - 1 35", "f6c6 e4e1 d1e1 e8e1 h1g2 d4d3", 1175, 2, 1, "车残局 · 王位暴露"],
+  ["6k1/p4p2/1p5p/4r3/P3B3/1P3P2/2PK2PP/8 w - - 0 29", "d2e3 f7f5 g2g4 f5e4", 1186, 2, 1, "残局"],
+  ["3r4/4kp1p/1PQ1p1p1/p3b3/1p2P2P/1P6/6PK/8 w - - 1 36", "h2h3 d8d3 g2g3 d3g3 h3h2 g3c3", 1289, 2, 1, "残局 · 闪击"],
+  ["r7/p2k1pp1/p1p1pn2/3p4/3P4/P3PQp1/1PP2P1q/2K4R w - - 0 20", "h1h2 g3h2 f3h3 f6g4", 1331, 2, 1, "残局"],
+  ["5rr1/3pk1q1/p2Rp3/1pP4p/1P3p2/2P2QP1/1P3P1P/5RK1 w - - 1 26", "d6d4 f4g3 d4d7 e7d7 f3b7 d7e8", 1336, 2, 1, "残局"],
+  ["5Q2/8/1b1kp1p1/5p2/3p4/5qPK/7P/8 b - - 1 51", "d6c6 f8a8 c6d6 a8f3", 1354, 2, 1, "残局 · 串击"],
+  ["2K5/3P4/5b2/p1B5/P7/3k4/6p1/8 w - - 7 77", "d7d8q f6d8 c8d8 d3c4", 1455, 2, 2, "残局"],
+  ["5rk1/1p3ppp/pq3b2/8/8/1P1Q1N2/P4PPP/3R2K1 w - - 2 27", "d3d6 f8d8 d6d8 f6d8", 1460, 2, 2, "残局"],
+  ["7k/8/4PKR1/3r4/6P1/6b1/8/8 b - - 2 46", "g3h4 g4g5 h4g5 g6g5 d5g5 f6g5", 1468, 2, 2, "残局"],
+  ["r7/4kpRp/2p2p1P/p1P1n3/Pp6/1B6/5PP1/6K1 b - - 2 35", "a8h8 f2f4 e5d7 g7f7", 1475, 2, 2, "残局"],
+  ["2Q2bk1/5p1p/p5p1/2p3P1/2r1B3/7P/qPQ2P2/2K4R b - - 0 32", "c4c2 e4c2 a2a1 c2b1", 1563, 2, 2, "残局"],
+  ["2rr2k1/p5p1/1p5p/2pP1p1P/2q5/P4QR1/5PP1/4R1K1 b - - 3 31", "c4d5 e1e8 g8f7 f3d5 d8d5 e8c8", 1637, 2, 2, "残局"],
+  ["5Rbk/6pp/8/p3P3/Pp1pq3/8/1P4PP/3Q2K1 w - - 1 35", "d1b3 e4e1 f8f1 e1f1 g1f1 g8b3", 1657, 2, 2, "残局"],
+  ["4k2r/1p2b1p1/p1q1Rp2/2p4p/8/1Q4B1/PP3PpP/6K1 b k - 1 22", "c6d7 g3d6 d7d6 e6d6", 1702, 2, 2, "残局"],
+  ["5r1k/4n1pp/1p6/pP5Q/P2pB2K/6P1/2P4P/4q3 b - - 4 37", "g7g6 h5e5 h8g8 e4d5 e7d5 e5e1", 1717, 2, 2, "残局 · 捉双 · 闪击"],
+  ["7R/1K3p2/6k1/PP4p1/8/6rp/8/8 b - - 2 47", "g5g4 a5a6 h3h2 h8h2", 1766, 2, 2, "车残局"],
+  ["8/6p1/8/6k1/4P3/5KpP/8/8 b - - 3 46", "g5h4 f3g2 h4g5 g2g3", 1772, 2, 2, "兵残局 · 迫走"],
+  ["1r3k2/5p1p/2p1pp2/P2n4/2r1N3/P4PK1/2R2P1P/2R5 b - - 9 29", "c4a4 e4c5 a4a5 c5d7 f8g7 d7b8", 1783, 2, 2, "残局 · 捉双"],
+  ["8/p7/6P1/4p3/R4pK1/1r2k2P/8/8 b - - 0 47", "f4f3 g6g7 b3b8 a4a3", 1801, 2, 3, "车残局"],
+  ["8/7p/p1p4k/1p1p4/3Qpq2/2P2NpP/PP4K1/8 w - - 0 44", "f3d2 c6c5 d4c5 f4d2", 1805, 2, 3, "残局 · 引离"],
+  ["8/5pp1/p4n1p/1p2k3/8/1PK1P3/P1B2P1P/8 w - - 2 31", "h2h3 f6e4 c2e4 e5e4", 1839, 2, 3, "残局"],
+  ["8/pp1r2kp/q2P1ppb/4p3/2N1P3/1Q5P/PPR2PP1/6K1 w - - 3 32", "c4e5 f6e5 c2c7 a6d6", 1877, 2, 3, "残局 · 悬子"],
+  ["5rk1/ppqb1p1p/2p2Bp1/3p4/8/2P2Q2/PP3PPP/4R1K1 b - - 0 19", "f8e8 e1e8 d7e8 f3e3 c7d6 e3e8", 1896, 2, 3, "残局"],
+  ["6k1/7p/6p1/5p2/5PP1/7P/1p6/1K6 w - - 0 42", "b1b2 f5g4 h3g4 h7h5 g4h5 g6h5", 1957, 2, 3, "兵残局"],
+  ["8/7R/B2k4/2pnp3/P7/3KP3/1r6/8 w - - 1 43", "a6c4 e5e4 d3e4 d5f6", 1985, 2, 3, "残局 · 吸引"],
+  ["2r1kb2/5p1p/p3p3/1p2P1Q1/1Pq5/P1p3P1/2P4P/2KR1R2 w - - 0 28", "g5f4 f8h6 c1b1 h6f4", 2061, 2, 3, "残局 · 牵制"],
+  ["8/7R/8/5p2/4bk1P/8/2r2K2/6R1 w - - 7 51", "f2f1 f4f3 f1e1 c2c1 e1d2 c1g1", 2087, 2, 3, "残局 · 串击 · 王位暴露"],
+  ["8/2p1pk1p/Pp4p1/8/p1P2P2/3r2P1/3PR2P/3K4 b - - 1 33", "a4a3 a6a7 d3d8 e2e3 a3a2 e3a3", 2144, 2, 3, "车残局"],
+  ["6k1/5p2/4p2p/3pPP2/1R5P/7r/2B5/2b2K2 b - - 0 46", "h3c3 b4b8 g8h7 f5e6 c3c2 e6e7", 2285, 2, 3, "残局 · 弃子 · 闪击"],
+  ["8/5k2/7p/p1P1bPpP/Pp2P3/1P1pBK2/8/8 w - - 1 47", "e3f2 g5g4 f3e3 e5d4 e3d3 d4f2", 2378, 2, 3, "象残局 · 引离 · 串击"],
+  ["8/4k3/7R/P3p3/1K2P3/P4rpp/8/8 w - - 0 50", "h6h3 g3g2 h3f3 g2g1q", 903, 3, 0, "升变"],
+  ["6k1/5ppp/r4n2/2b5/5P2/2P1p1P1/PP2Q2P/6K1 w - - 0 33", "e2a6 e3e2 g1g2 e2e1q", 916, 3, 0, "升变 · 闪击"],
+  ["8/5pk1/6r1/1P4Q1/P7/8/7p/1K6 w - - 12 59", "g5h5 g6g1 b1c2 h2h1q h5h1 g1h1", 959, 3, 0, "升变"],
+  ["6k1/P4p1p/6p1/2r5/3R1P2/2p3P1/7P/6K1 b - - 0 38", "c5a5 d4d8 g8g7 a7a8q a5a8 d8a8", 964, 3, 0, "升变"],
+  ["8/1bP2kpp/8/P7/8/8/2K2pBP/8 w - - 2 38", "c2d3 b7g2 c7c8q f2f1q", 973, 3, 0, "升变 · 悬子"],
+  ["7r/pb6/1p1PkpPP/1K6/5B2/8/8/8 b - - 0 38", "e6f5 g6g7 h8g8 h6h7 g8g7 h7h8q", 984, 3, 0, "升变"],
+  ["8/8/5P2/3pP3/b2P2P1/1NK3P1/p7/1k6 w - - 2 54", "b3a1 b1a1 f6f7 a1b1 f7f8q a2a1q", 993, 3, 0, "升变 · 腾挪 · 悬子"],
+  ["8/8/8/P1k3p1/1N1p4/3K1p1P/8/8 w - - 2 53", "b4c2 f3f2 d3e2 d4d3 e2d3 f2f1q", 1020, 3, 1, "升变 · 引离 · 吸引"],
+  ["N1b4r/pp2kppp/4p3/8/3P4/2q1P3/2pN1PPP/R1Q1KB1R w KQ - 6 19", "c1a3 c3a3 a1a3 c2c1q", 1051, 3, 1, "升变"],
+  ["1R1nr1k1/3P2p1/5p1p/p7/P3p3/6K1/8/8 b - - 0 49", "e8e7 b8d8 g8f7 d8f8 f7f8 d7d8q", 1129, 3, 1, "升变 · 吸引 · 悬子"],
+  ["1bK5/pP3p2/B7/1P4p1/6k1/7p/8/8 b - - 1 43", "h3h2 c8b8 h2h1q b8a7 h1d1 b7b8q", 1134, 3, 1, "升变"],
+  ["1rq1n1k1/2P1rpp1/1P4p1/8/8/4PQ2/5PPP/1RR3K1 b - - 0 30", "b8b7 f3b7 c8b7 c7c8q", 1148, 3, 1, "升变"],
+  ["Rr3r1k/1P5p/1p6/1PbB4/2Pq4/4pPP1/Q3R2P/6K1 w - - 3 31", "a2b2 d4b2 e2b2 e3e2 g1g2 e2e1q", 1171, 3, 1, "升变 · 闪击"],
+  ["8/3P4/8/1kP2pbP/8/5K2/8/8 b - - 0 51", "b5c5 h5h6 c5c6 h6h7 c6d7 h7h8q", 1265, 3, 1, "升变"],
+  ["4B3/P4p1p/6p1/2pb4/2p5/2K2k1P/8/8 b - - 0 42", "f3g3 e8f7 d5f7 a7a8q", 1330, 3, 1, "升变 · 引离"],
+  ["R7/P4p2/5k1p/q5n1/5R2/7P/5PK1/8 b - - 2 46", "f6e5 a8e8 e5f4 a7a8q a5a8 e8a8", 1354, 3, 1, "升变 · 腾挪"],
+  ["4k3/6Bb/3P1p1P/p1N2p2/8/2K3p1/r7/8 b - - 0 46", "g3g2 d6d7 e8e7 g7f6 e7f6 d7d8q", 1368, 3, 1, "升变 · 引离 · 吸引"],
+  ["4k3/R5R1/5pKp/1Pp3r1/8/6P1/4p2P/8 w - - 3 53", "g6f6 g5g7 f6g7 e2e1q", 1370, 3, 1, "升变"],
+  ["1r6/p2kp1P1/3p4/2pP4/2P2B2/pN6/5PK1/8 b - - 1 41", "a3a2 b3c5 d6c5 f4b8 a2a1q g7g8q", 1372, 3, 1, "升变"],
+  ["8/3B4/8/p5KP/Pr6/6k1/8/8 b - - 0 54", "b4h4 h5h6 h4d4 h6h7 d4d7 h7h8q", 1460, 3, 2, "升变"],
+  ["8/1B1K4/p4k2/8/1P4p1/5p2/P7/8 w - - 0 46", "b7a6 g4g3 b4b5 g3g2 b5b6 g2g1q", 1481, 3, 2, "升变"],
+  ["8/5KP1/R1k5/8/2pp4/8/8/6r1 b - - 1 50", "c6c5 a6g6 g1g6 f7g6 d4d3 g7g8q", 1514, 3, 2, "升变"],
+  ["2b5/p4p1k/3q1Pp1/2p5/3p1p1P/1R3P2/PQ4P1/6K1 w - - 0 48", "b3b8 d4d3 b8c8 d3d2 b2b3 d2d1q", 1581, 3, 2, "升变 · 弃子"],
+  ["8/5p2/4pP2/4P3/R5Pk/5K2/pr6/8 w - - 5 57", "f3f4 b2b4 a4b4 a2a1q", 1613, 3, 2, "升变 · 引离"],
+  ["4k3/5p1q/4p2P/4PPQ1/7K/3p4/6P1/8 b - - 0 47", "h7f5 g5f5 e6f5 h6h7 d3d2 h7h8q", 1654, 3, 2, "升变"],
+  ["8/8/1P1P2bp/4k1p1/6P1/4pP1P/7b/5K2 b - - 0 42", "e5d4 d6d7 g6d3 f1g2 e3e2 d7d8q", 1660, 3, 2, "升变"],
+  ["r2r2k1/4R1pp/3q4/3P4/2P5/p7/3Q1PPP/4R1K1 w - - 2 32", "e7e6 d6e6 e1e6 a3a2 e6e1 a2a1q", 1662, 3, 2, "升变 · 弃子"],
+  ["8/4kp1p/4p2P/2Pb2P1/3K4/8/8/8 b - - 2 38", "f7f5 g5g6 h7g6 h6h7 e7f6 h7h8q", 1675, 3, 2, "升变"],
+  ["8/8/4p2p/2R1P2P/3pK1P1/2pP4/1b1k4/8 w - - 2 58", "e4d4 c3c2 d4e4 b2c3 c5c6 c2c1q", 1697, 3, 2, "升变 · 闪击 · 腾挪"],
+  ["4k3/8/8/4N3/1pPP4/pK5P/3n2P1/8 w - - 2 51", "b3c2 b4b3 c2d2 a3a2 d2c3 a2a1q", 1776, 3, 2, "升变 · 弃子"],
+  ["8/P7/8/8/8/5p1k/1KP3pp/7Q w - - 0 55", "h1g2 h3g2 a7a8q h2h1q", 1776, 3, 2, "升变 · 悬子"],
+  ["8/8/8/8/2n4P/2K3P1/p1N5/1k6 w - - 1 63", "h4h5 c4e3 c2e3 a2a1q", 1821, 3, 3, "升变 · 引离"],
+  ["8/5R1P/3k2p1/4p3/4P1P1/8/p4p1K/r7 w - - 0 46", "h7h8q a1h1 h2h1 a2a1q h1g2 a1g1", 1835, 3, 3, "升变 · 吸引 · 王位暴露"],
+  ["8/b1k2B2/8/3p1nPP/P7/2P5/6K1/8 b - - 0 48", "c7d6 h5h6 d5d4 h6h7 d4c3 h7h8q", 1886, 3, 3, "升变"],
+  ["8/4bk2/P3p3/3p1p1P/3P4/1pr1PK2/R3B3/8 w - - 0 47", "a6a7 b3a2 a7a8q c3a3 a8h8 a2a1q", 1888, 3, 3, "升变"],
+  ["8/8/8/3KPk2/p7/1pP5/1P6/8 w - - 0 45", "d5d6 a4a3 e5e6 a3b2 e6e7 b2b1q", 1916, 3, 3, "升变"],
+  ["5r1k/3P2b1/4B2p/2Q5/Kp6/P7/1rP5/8 b - - 1 44", "b4a3 c5f8 g7f8 d7d8q b2b4 a4a5", 1921, 3, 3, "升变 · 牵制"],
+  ["2rqr1k1/p2n1p2/1p2P2Q/2p2p1P/3p4/3P2P1/PPP2PK1/R3R3 b - - 0 24", "d8f6 e6d7 f6h6 e1e8 c8e8 d7e8q", 1960, 3, 3, "升变 · 捉双 · 闪击"],
+  ["2Q5/5ppk/P2p2qp/2pP4/8/2b1BP2/4r1PP/6RK b - - 0 32", "e2e3 a6a7 g6d3 a7a8q e3e1 g1e1", 1961, 3, 3, "升变"],
+  ["8/8/6RP/2k5/1p2r3/4p3/4K3/8 b - - 0 60", "c5d4 h6h7 e4h4 g6g4 h4g4 h7h8q", 1968, 3, 3, "升变 · 引离"],
+  ["2R2bk1/5p2/4n2P/3npNPK/5p2/5P2/2p5/8 b - - 1 48", "e6c5 c8f8 g8f8 h6h7 f8e8 h7h8q", 2168, 3, 3, "升变 · 弃子"],
+  ["7k/p6p/1p1rrp2/3P4/2P1b3/1P2R1P1/P4p1P/K4R2 b - - 1 37", "e4g2 d5e6 g2f1 e6e7 f1c4 e7e8q", 2223, 3, 3, "升变"],
+  ["4kb2/8/5P2/P3K2p/7P/1p6/b7/2B5 b - - 1 50", "f8h6 a5a6 e8f7 a6a7 h6c1 a7a8q", 2480, 3, 3, "升变"],
+];
+
+var OPENING_DATA = [
+  { name: "意大利开局", eco: "C50–C57",
+    idea: "抢占中心、快速出子。先以 c3+d4 争中心，或走 d3 摆出平稳阵形，是初学最稳的 1.e4 e5 体系。",
+    lines: [
+      { name: "平稳变例（Giuoco Pianissimo）", moves: "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6 e1g1 e8g8 f1e1 a7a6 c4b3 c5a7" },
+      { name: "古典变例（Giuoco Piano）", moves: "e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4 c3d4 c5b4 b1c3 f6e4 e1g1 b4c3" },
+      { name: "双马防御（Two Knights）", moves: "e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 f3g5 d7d5 e4d5 f6d5 g5f7" },
+    ] },
+  { name: "西班牙开局", eco: "C60–C99",
+    idea: "用象压住 c6 马，长期施压 e5。封闭体系中白方稳步推进 c3、d4，是局面型棋手的必修课。",
+    lines: [
+      { name: "封闭变例（Closed）", moves: "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7 f1e1 b7b5 a4b3 d7d6 c2c3 e8g8" },
+      { name: "柏林防御（Berlin Wall）", moves: "e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 d2d4 e4d6 b5c6 d7c6 d4e5 d6f5 d1d8 e8d8" },
+      { name: "交换变例（Exchange）", moves: "e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5c6 d7c6 b1c3" },
+    ] },
+  { name: "西西里防御", eco: "B20–B99",
+    idea: "最锋利的一路应手：不对称结构，黑方用 c 兵换中心兵，靠反击争胜。",
+    lines: [
+      { name: "纳伊多夫 · 英国式攻击", moves: "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6 c1e3 e7e5 d4b3 c8e6 f2f3" },
+      { name: "龙式 · 南斯拉夫攻击", moves: "e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 g7g6 c1e3 f8g7 f2f3 e8g8 d1d2 b8c6" },
+      { name: "阿拉平变例", moves: "e2e4 c7c5 c2c3 d7d5 e4d5 d8d5 d2d4 b8c6 g1f3 c5d4 c3d4 e7e5 b1c3 f8b4 f1e2" },
+    ] },
+  { name: "法兰西防御", eco: "C00–C19",
+    idea: "黑方用 e6、d5 筑起坚固兵链，局面封闭，双方各自在王翼与后翼谋划。",
+    lines: [
+      { name: "古典 · 斯坦尼茨变例", moves: "e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 e4e5 f6d7 f2f4 c7c5 g1f3 b8c6 c1e3" },
+      { name: "塔拉什变例", moves: "e2e4 e7e6 d2d4 d7d5 b1d2 c7c5 e4d5 d8d5 g1f3 c5d4 f1c4 d5d8" },
+      { name: "推进变例", moves: "e2e4 e7e6 d2d4 d7d5 e4e5 c7c5 c2c3 b8c6 g1f3 d8b6 a2a3" },
+    ] },
+  { name: "卡罗-康防御", eco: "B10–B19",
+    idea: "牢固可靠：先走 c6 再 d5，白方推进时黑方用 Bf5 保住 c5 反击。",
+    lines: [
+      { name: "推进变例", moves: "e2e4 c7c6 d2d4 d7d5 e4e5 c8f5 b1c3 e7e6 g2g4 f5g6 g1e2 c6c5 h2h4" },
+      { name: "交换变例", moves: "e2e4 c7c6 d2d4 d7d5 e4d5 c6d5 f1d3 b8c6 c2c3 g8f6 c1f4" },
+    ] },
+  { name: "后翼弃兵", eco: "D06–D69",
+    idea: "以 c4 兵换取中心：白方格局舒展，黑方则需在西西里式的耐心防守中寻找均势。",
+    lines: [
+      { name: "正统防御", moves: "d2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8 g1f3 b8d7 d1c2" },
+      { name: "接受弃兵", moves: "d2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5 e1g1 b8c6" },
+      { name: "斯拉夫防御", moves: "d2d4 d7d5 c2c4 c7c6 g1f3 g8f6 b1c3 d5c4 a2a4" },
+    ] },
+  { name: "王翼印度防御", eco: "E60–E99",
+    idea: "黑方让白方占满中心，再用 e5 反击。封闭中心后，双方各攻一翼，战斗激烈。",
+    lines: [
+      { name: "正统变例 · 主变", moves: "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7" },
+      { name: "正统变例 · 刺刀攻击", moves: "d2d4 g8f6 c2c4 g7g6 b1c3 f8g7 e2e4 d7d6 g1f3 e8g8 f1e2 e7e5 e1g1 b8c6 d4d5 c6e7" },
+    ] },
+  { name: "尼姆佐-印度防御", eco: "E20–E59",
+    idea: "用象牵制 c3 马，争夺 e4 格。白方以 a3、e3 等办法争优势，局面拼的是理解。",
+    lines: [
+      { name: "格利戈里奇体系", moves: "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 b8d7" },
+      { name: "交换变例", moves: "d2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5 g1f3 c7c5 e1g1 d5c4 d3c4" },
+    ] },
+  { name: "英国式开局", eco: "A10–A39",
+    idea: "以 c4 抢先控制 d5，节奏灵活，可随时转成反向西西里或后翼弃兵的阵形。",
+    lines: [
+      { name: "四马变例 · 侧翼象", moves: "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 f8b4 f1g2 b4c3 d2c3 d7d6 e1g1 e8g8" },
+      { name: "四马变例 · 双象出动", moves: "c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 f8c5 d2d3 d7d6 f1g2 e8g8 e1g1" },
+    ] },
+  { name: "斯堪的纳维亚防御", eco: "B01",
+    idea: "1...d5 直接挑战中心，后会被追但阵形简单，适合想快速简洁的棋手。",
+    lines: [
+      { name: "主线", moves: "e2e4 d7d5 e4d5 d8d5 b1c3 d5a5 d2d4 g8f6" },
+      { name: "布朗斯坦变例", moves: "e2e4 d7d5 e4d5 d8d5 b1c3 d5d6 d2d4 g8f6 g1f3 a7a6" },
+    ] },
+  { name: "荷兰防御", eco: "A80–A99",
+    idea: "以 f5 控制 e4，向王翼施压。列宁格勒变例把象放到 g7，走成\"反向\"结构。",
+    lines: [
+      { name: "列宁格勒变例", moves: "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 c2c4 d7d6 b1c3 c7c6" },
+      { name: "列宁格勒 · 马图洛维奇", moves: "d2d4 f7f5 g2g3 g8f6 f1g2 g7g6 g1f3 f8g7 e1g1 e8g8 c2c4 d7d6 b1c3 b8c6" },
+    ] },
+];
+
+var ENDGAME_DATA = [
+  { name: "单后杀王", goal: "mate", you: 0, max: 16, stars: 1,
+    fen: "4k3/8/8/8/8/8/8/KQ6 w - - 0 1",
+    desc: "用后把黑王限制在边线，再把自己的王走上来帮忙，最后在己王保护下将杀。",
+    tip: "先收小\"盒子\"：后与王配合把黑王逼到边线，再把王走近（保持马步距离），最后用后贴脸将杀。" },
+  { name: "单车杀王", goal: "mate", you: 0, max: 26, stars: 1,
+    fen: "4k3/8/8/8/8/8/8/KR6 w - - 0 1",
+    desc: "王与车分守两线，逐行压缩，用王护住车完成将杀。",
+    tip: "先让王靠近黑王，王与黑王形成\"对王\"，再让车在另一条线上收缩。" },
+  { name: "双象杀王", goal: "mate", you: 0, max: 30, stars: 2,
+    fen: "4k3/8/8/8/8/8/8/K1BB4 w - - 0 1",
+    desc: "双象并排推进，把王逼到角上，己王跟上控制逃跑格。",
+    tip: "两象并排（相邻斜线）逐步把黑王赶向角；王的距离对方王两格，走到\"马步\"再逼。" },
+  { name: "马象杀王", goal: "mate", you: 0, max: 44, stars: 3,
+    fen: "4k3/8/8/8/8/8/8/K1NB4 w - - 0 1",
+    desc: "把王逼到与象同色的角，再用马封锁，最后以象将杀。",
+    tip: "先把黑王赶到与象同色的角（如白象走黑格就逼向 a8/h1），再用马补上最后几格。" },
+  { name: "王兵升变", goal: "promote", you: 0, max: 14, stars: 1,
+    fen: "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    desc: "王占六路、兵在五路：直接顶兵前进即可升变。",
+    tip: "王在前、兵在后，一路向前；升变时注意别把对方逼成和棋。" },
+  { name: "王兵残局 · 守和", goal: "hold", you: 1, max: 16, stars: 2,
+    fen: "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+    desc: "你执黑，单王对王兵：抢到兵前的关键格与对王，就能守和。",
+    tip: "黑王要抢在兵前面：对方王走到哪条线，就用对王正面顶住，别让他占到六路。" },
+  { name: "车兵残局 · 卢塞纳", goal: "promote", you: 0, max: 24, stars: 3,
+    fen: "3K4/3P1k2/8/8/8/8/2r5/4R3 w - - 0 1",
+    desc: "车兵残局最经典的胜法：把车放到第四横线\"搭桥\"，用它将挡住侧翼将军。",
+    tip: "先把车走到第四横线（f4），再让王沿 d7–e6–d6–e5 走出来；被将军时用第四横线的车垫住。" },
+  { name: "车兵残局 · 菲利多尔守和", goal: "hold", you: 1, max: 20, stars: 3,
+    fen: "4k3/7R/r7/4PK2/8/8/8/8 w - - 0 1",
+    desc: "你执黑守和：王占升变格，车守第六横线；白兵一推进，立刻转到后面将军。",
+    tip: "车先守住第六横线（a6–h6 巡逻）；白兵走到 e6 后，马上把车沉到底线从后面将军。" },
+];
+
+
 /* ============================================================
    界面与交互（ES3/ES5，兼容 Kindle 第八代内置浏览器）
    ============================================================ */
@@ -1670,7 +2125,7 @@ var SET = {
   vsComputer: false, compSide: 1, level: 2, depth: 3,
   cloudEngine: true, cloudAnalysis: true,
   flipped: false,
-  variant: 0, faceToFace: false,
+  variant: 0, faceToFace: false, facePlay: false,
   pendBase: 5, pendInc: 3, pendOn: true
 };
 var MODE = { human: true, compSide: 1, level: 2, cloud: true, variant: 0 };
@@ -1712,12 +2167,13 @@ function createBoard(container, handler) {
     d.appendChild(mk);
     d.onclick = (function (idx) { return function () { handler(idx); }; })(i);
     container.appendChild(d);
-    cells.push({ el: d, img: img, mark: mk, piece: 0 });
+    cells.push({ el: d, img: img, mark: mk, piece: 0, rot: 0 });
   }
   return cells;
 }
 
-function paintBoard(cells, pos, flipped, selected, legal, last, hint, checkSq, dropMap) {
+function paintBoard(cells, pos, flipped, selected, legal, last, hint, checkSq, dropMap, rotateTopColor) {
+  if (typeof rotateTopColor !== 'number') rotateTopColor = -1;
   var selMap = new Array(128), i, j, m;
   for (i = 0; i < 128; i++) selMap[i] = 0;
   if (selected >= 0 && legal) {
@@ -1741,6 +2197,17 @@ function paintBoard(cells, pos, flipped, selected, legal, last, hint, checkSq, d
       if (p) { c.img.src = PIECE_SRC[p]; c.img.style.display = 'block'; }
       else { c.img.style.display = 'none'; }
     }
+    var rot = (rotateTopColor >= 0 && p && pieceColor(p) === rotateTopColor) ? 1 : 0;
+    if (c.rot !== rot) {
+      c.rot = rot;
+      if (rot) {
+        c.img.style.webkitTransform = 'rotate(180deg)';
+        c.img.style.transform = 'rotate(180deg)';
+      } else {
+        c.img.style.webkitTransform = '';
+        c.img.style.transform = '';
+      }
+    }
 
     var mk = 'mark';
     if (selected >= 0 && sq === selected) mk += ' mk-sel';
@@ -1757,18 +2224,18 @@ function paintBoard(cells, pos, flipped, selected, legal, last, hint, checkSq, d
 function renderFaceCoords(flipped) {
   var rb = byId('rankLabelsR'), fb = byId('fileLabelsT');
   if (!rb || !fb) return;
-  var show = SET.faceToFace && !SET.vsComputer && !GAME.intro;
+  var show = isFaceCoords();
   rb.style.display = show ? 'block' : 'none';
   fb.style.display = show ? 'block' : 'none';
   if (!show) return;
   var rh = '', r, rank, fh = '', f, file;
   for (r = 0; r < 8; r++) {
     rank = flipped ? (r + 1) : (7 - r);
-    rh += '<div class="clab" style="top:' + (r * 56) + 'px;transform:rotate(180deg);">' + (rank + 1) + '</div>';
+    rh += '<div class="clab" style="top:' + (r * 56) + 'px;-webkit-transform:rotate(180deg);transform:rotate(180deg);">' + (rank + 1) + '</div>';
   }
   for (f = 0; f < 8; f++) {
     file = 7 - f;
-    fh += '<div class="flab" style="left:' + (f * 56) + 'px;transform:rotate(180deg);">' +
+    fh += '<div class="flab" style="left:' + (f * 56) + 'px;-webkit-transform:rotate(180deg);transform:rotate(180deg);">' +
       String.fromCharCode(97 + file) + '</div>';
   }
   rb.innerHTML = rh;
@@ -1824,6 +2291,7 @@ function renderClocks() {
   if (byId('timeBot').innerHTML !== t2) byId('timeBot').innerHTML = t2;
   setClockActive('clockTop', topColor);
   setClockActive('clockBot', botColor);
+  renderPureBar();
 }
 
 function setClockActive(id, color) {
@@ -1833,7 +2301,7 @@ function setClockActive(id, color) {
 }
 
 function tick() {
-  if (!CLK.run || GAME.result) return;
+  if (PRAC.active || !CLK.run || GAME.result) return;
   var t = nowMs(), d = t - CLK.last;
   var k = clockKey(CLK.active);
   CLK[k] -= d;
@@ -1923,8 +2391,14 @@ function renderStatus() {
 }
 
 function renderMoves() {
-  var box = byId('movesBox');
-  if (!GAME.hist.length) { box.innerHTML = '<span style="font-size:11px">尚未走子</span>'; return; }
+  var box = byId('movesBox'), mb = byId('menuMoves');
+  if (!box) return;
+  if (!GAME.hist.length) {
+    var empty = '<span style="font-size:11px">尚未走子</span>';
+    box.innerHTML = empty;
+    if (mb) mb.innerHTML = empty;
+    return;
+  }
   var out = '', i;
   for (i = 0; i < GAME.hist.length; i++) {
     if (i % 2 === 0) out += (i / 2 + 1) + '. ';
@@ -1932,6 +2406,7 @@ function renderMoves() {
     if (i % 2 === 1) out += '<br>';
   }
   box.innerHTML = out;
+  if (mb) mb.innerHTML = out;
   box.scrollTop = 9999;
 }
 
@@ -1947,8 +2422,9 @@ function renderBoard() {
       if (GAME.legal[i].flag === 8 && GAME.legal[i].drop === GAME.drop) dropMap[GAME.legal[i].t] = 1;
     }
   }
+  var rotTop = isFacePlay() ? (SET.flipped ? 0 : 1) : -1;
   paintBoard(gCells, pos, SET.flipped, GAME.selected, GAME.legal,
-             GAME.last, GAME.hint, checkSq, dropMap);
+             GAME.last, GAME.hint, checkSq, dropMap, rotTop);
 }
 
 function renderHands() {
@@ -1966,8 +2442,11 @@ function renderHands() {
       for (j = 0; j < pos.hand[c].length; j++) if (pos.hand[c][j] === types[t]) cnt++;
       if (!cnt) continue;
       cls = 'handBtn' + (GAME.drop === types[t] && pos.side === c ? ' on' : '');
+      var rot = isFacePlay() && c === (SET.flipped ? 0 : 1);
       html += '<button class="' + cls + '" data-h="' + c + '" data-t="' + types[t] + '">' +
-        '<img src="' + PIECE_SRC[types[t] | (c === 1 ? 8 : 0)] + '" alt=""><span>×' + cnt + '</span></button>';
+        '<img src="' + PIECE_SRC[types[t] | (c === 1 ? 8 : 0)] + '" alt=""' +
+        (rot ? ' style="-webkit-transform:rotate(180deg);transform:rotate(180deg);"' : '') +
+        '><span>×' + cnt + '</span></button>';
     }
     var hasBtn = false;
     for (j = 0; j < types.length; j++) {
@@ -2023,17 +2502,14 @@ function updateButtons() {
 }
 
 function renderAll() {
-  var iv = byId('intro'), mr = byId('mainRow');
-  if (iv && mr) {
-    iv.style.display = GAME.intro ? 'block' : 'none';
-    mr.style.display = GAME.intro ? 'none' : 'block';
-  }
   renderBoard();
   renderHands();
   renderClocks();
   renderStatus();
   renderMoves();
   updateButtons();
+  renderPureBar();
+  if (CUR_VIEW === 'menu') renderMenu();
 }
 
 /* ---------- 对局流程 ---------- */
@@ -2064,6 +2540,7 @@ function resetGame(pos, base, inc, on, quiet) {
   CLK.run = false;
   CLK.active = pos.side;
   CLK.last = nowMs();
+  NAV.clockPaused = false;
   if (!quiet) {
     hidePanel();
     renderAll();
@@ -2191,7 +2668,7 @@ function handleSquare(sq) {
   if (GAME.drop) {
     var dc = movesTo(-1, sq);
     for (i = 0; i < dc.length; i++) if (dc[i].drop === GAME.drop) { d = dc[i]; break; }
-    if (d) { doMove(d); return; }
+    if (d) { userMove(d); return; }
     GAME.drop = 0;
     renderHands();
     if (!p || pieceColor(p) !== pos.side) { GAME.selected = -1; renderBoard(); return; }
@@ -2208,7 +2685,7 @@ function handleSquare(sq) {
       showPromotion();
       return;
     }
-    doMove(cands[0]);
+    userMove(cands[0]);
     return;
   }
   if (p && pieceColor(p) === pos.side) selectSquare(sq);
@@ -2269,7 +2746,7 @@ function undoGame() {
 }
 
 function scheduleComputer() {
-  if (GAME.intro) return;
+  if (PRAC.active || CUR_VIEW !== 'game') return;
   if (!SET.vsComputer || GAME.result) return;
   if (GAME.pos.side !== SET.compSide) return;
   var gen = GAME.gen;
@@ -2277,7 +2754,7 @@ function scheduleComputer() {
   renderStatus();
   updateButtons();
   setTimeout(function () {
-    if (gen !== GAME.gen || GAME.result || GAME.pos.side !== SET.compSide) {
+    if (gen !== GAME.gen || GAME.result || GAME.pos.side !== SET.compSide || PRAC.active || CUR_VIEW !== 'game') {
       GAME.thinking = false;
       renderStatus();
       updateButtons();
@@ -2286,7 +2763,7 @@ function scheduleComputer() {
     if (SET.cloudEngine && !cloudDown() && GAME.pos.variant === VAR_STD) {
       /* 云 Stockfish 只取当前局面的云端最佳着法；未收录/断网回退本地档位 */
       cloudLookup(clonePosition(GAME.pos), 1, 5000, function (res, err) {
-        if (gen !== GAME.gen || GAME.result || GAME.pos.side !== SET.compSide) {
+        if (gen !== GAME.gen || GAME.result || GAME.pos.side !== SET.compSide || PRAC.active || CUR_VIEW !== 'game') {
           GAME.thinking = false;
           renderStatus();
           updateButtons();
@@ -2309,13 +2786,14 @@ function scheduleComputer() {
 
 function startFresh() {
   GAME.intro = false;
+  GAME.started = true;
+  PRAC.active = null;
   if (SET.vsComputer) SET.flipped = (SET.compSide === 0);
   resetGame(newPosition(SET.variant), SET.pendBase, SET.pendInc, SET.pendOn, false);
 }
 
 /* ---------- 面板 ---------- */
 function showPanel(html) {
-  byId('toolbar').style.display = 'none';
   var p = byId('actionPanel');
   p.style.display = 'block';
   p.innerHTML = html;
@@ -2324,9 +2802,7 @@ function showPanel(html) {
 
 function hidePanel() {
   var p = byId('actionPanel');
-  if (p) p.style.display = 'none';
-  var t = byId('toolbar');
-  if (t) t.style.display = 'block';
+  if (p) { p.style.display = 'none'; p.innerHTML = ''; }
   fitScreen();
 }
 
@@ -2419,7 +2895,7 @@ function bindPromo(type) {
     if (!pend) return;
     var cands = movesTo(pend.f, pend.t), i, m = null;
     for (i = 0; i < cands.length; i++) if (cands[i].p === type) m = cands[i];
-    if (m) doMove(m);
+    if (m) userMove(m);
     else closePanel();
   };
 }
@@ -2547,12 +3023,44 @@ function showAnalysisResult(res, pos, model, note) {
 }
 
 /* ---------- 视图切换 ---------- */
+var CUR_VIEW = 'home';
+var NAV = { editorReturn: 'home', setReturn: 'home', modeReturn: 'home', clockPaused: false };
+var VIEW_IDS = {
+  home: 'viewHome', game: 'viewGame', menu: 'viewMenu', editor: 'viewEditor',
+  mode: 'viewMode', settings: 'viewSettings', puzzle: 'viewPuzzle',
+  opening: 'viewOpening', endgame: 'viewEndgame'
+};
+function facePlayOn() {
+  return !!SET.facePlay && !SET.vsComputer && !PRAC.active;
+}
+function isFacePlay() {
+  return facePlayOn() && CUR_VIEW === 'game';
+}
+function isFaceCoords() {
+  return (SET.faceToFace || SET.facePlay) && !SET.vsComputer && !PRAC.active && CUR_VIEW === 'game';
+}
 function showView(v) {
-  byId('viewGame').style.display = v === 'game' ? 'block' : 'none';
-  byId('viewEditor').style.display = v === 'editor' ? 'block' : 'none';
-  byId('viewMode').style.display = v === 'mode' ? 'block' : 'none';
-  byId('viewSettings').style.display = v === 'settings' ? 'block' : 'none';
+  if (!PRAC.active && CLK.run && !GAME.result &&
+      (v === 'home' || v === 'puzzle' || v === 'opening' || v === 'endgame')) {
+    tickOnce();
+    CLK.run = false;
+    NAV.clockPaused = true;
+  }
+  if (v === 'game' && !PRAC.active && NAV.clockPaused) {
+    NAV.clockPaused = false;
+    if (SET.clockOn && !GAME.result) { CLK.run = true; CLK.last = nowMs(); }
+  }
+  CUR_VIEW = v;
+  var k;
+  for (k in VIEW_IDS) {
+    if (!VIEW_IDS.hasOwnProperty(k)) continue;
+    var el = byId(VIEW_IDS[k]);
+    if (el) el.style.display = (k === v) ? 'block' : 'none';
+  }
+  byId('app').className = (v === 'game') ? 'pure' : '';
   if (v !== 'game') hidePanel();
+  if (v === 'menu') { renderMenu(); renderMoves(); updateButtons(); }
+  if (v === 'home') updateHomeMenu();
   fitScreen();
 }
 
@@ -2561,6 +3069,8 @@ var PAL_ORDER = [KING, QUEEN, ROOK, BISHOP, KNIGHT, PAWN,
                  KING | 8, QUEEN | 8, ROOK | 8, BISHOP | 8, KNIGHT | 8, PAWN | 8];
 
 function openEditor() {
+  NAV.editorReturn = (CUR_VIEW === 'menu') ? 'menu' : 'home';
+  byId('edBack').innerHTML = NAV.editorReturn === 'menu' ? '返回对局' : '返回首页';
   EDIT.pos = clonePosition(GAME.pos);
   EDIT.brush = PAWN;
   EDIT.flipped = SET.flipped;
@@ -2688,17 +3198,21 @@ function renderSettings() {
     segRow('棋钟刷新', [['rf1', '1 秒', SET.refresh === 1], ['rf5', '5 秒', SET.refresh === 5], ['rf10', '10 秒', SET.refresh === 10]]) +
     segRow('本地深度', [['dp2', '2 层 快', SET.depth === 2], ['dp3', '3 层', SET.depth === 3], ['dp4', '4 层 深', SET.depth === 4]]) +
     segRow('云分析', [['ca1', '优先', SET.cloudAnalysis], ['ca0', '仅本地', !SET.cloudAnalysis]]) +
-    segRow('双人面对面', [['ff1', '两侧坐标', SET.faceToFace], ['ff0', '关闭', !SET.faceToFace]]) +
+    segRow('两侧坐标', [['ff1', '开启', SET.faceToFace], ['ff0', '关闭', !SET.faceToFace]]) +
+    segRow('面对面对弈', [['fp1', '开启', SET.facePlay], ['fp0', '关闭', !SET.facePlay]]) +
     '<div style="margin-top:6px"><button class="btn w180" id="cloudTest">测试云连接</button></div><div class="clr"></div>' +
     '<div class="note" id="cloudTestMsg">云分析使用 Lichess Cloud Eval；未收录或断网时自动回退本地。</div>' +
     '<div class="note">云分析优先；本地深度仅在云端未收录/断网回退时使用。深度 3–4 更准但明显更慢。</div></div>';
 
   html += '<div class="sect"><div class="sectTitle">说明</div><div class="helpText">' +
     '点自己的棋子选中，再点目标格落子；升变会弹出选择。不支持拖动。' +
-    '<br>棋钟在第一次走子后启动；「加时」可给任一方补时，暂停后按「继续棋钟」恢复。' +
+    '<br>进入对局或答题后只显示棋盘、状态栏与「返回」；点「返回」进入对局菜单：悔棋、翻转、加时、暂停/继续棋钟、分析、编辑器、设置、开新局或返回首页。' +
+    '<br>棋钟在第一次走子后启动；「加时」可给任一方补时，菜单里的暂停按钮可暂停/继续棋钟。' +
     '<br>编辑器支持摆子、载入 FEN、设置先手和易位，再按「开始对局」进入。' +
     '<br>分析可用 Lichess 云端 Stockfish，未收录时回退本地浅层搜索；结果仅供参考，也会占用棋钟时间。' +
-    '<br>双人面对面：线下对局时在棋盘上方和右侧再画一套倒过来的横纵坐标，方便对面的人看。' +
+    '<br>题库、开局、残局练习都先在选择页选好分类/难度/线路/定式，进入后只留棋盘与「返回」；进度存在本机。' +
+    '<br>两侧坐标：线下对局时在棋盘上方和右侧再画一套倒过来的横纵坐标，方便对面的人看。' +
+    '<br>面对面对弈：两人把 Kindle 平放桌中、各坐一边；上方玩家的棋子（以及坐标）旋转 180°，两边看自己的棋子都是正的。仅线下双人对局生效。' +
     '<br>核心对局完全离线；云引擎/云分析需要联网，失败会自动回退本地。可放入 Kindle 的 documents 目录，用内置浏览器打开 file:///mnt/us/documents/kindle-chess.html' +
     '<br>棋子图形取自 lichess 的 Cburnett 棋具（CC BY-SA 3.0）。' +
     '</div></div>';
@@ -2729,6 +3243,8 @@ function bindSettings() {
   byId('ca0').onclick = function () { SET.cloudAnalysis = false; renderSettings(); saveState(); };
   byId('ff1').onclick = function () { SET.faceToFace = true; renderSettings(); renderAll(); saveState(); };
   byId('ff0').onclick = function () { SET.faceToFace = false; renderSettings(); renderAll(); saveState(); };
+  byId('fp1').onclick = function () { SET.facePlay = true; renderSettings(); renderAll(); saveState(); };
+  byId('fp0').onclick = function () { SET.facePlay = false; renderSettings(); renderAll(); saveState(); };
   byId('cloudTest').onclick = testCloud;
 }
 
@@ -2757,6 +3273,8 @@ function openMode() {
   MODE.level = SET.level;
   MODE.cloud = SET.cloudEngine;
   MODE.variant = PENDING_POS ? MODE.variant : (SET.variant || 0);
+  NAV.modeReturn = PENDING_POS ? 'editor' : ((CUR_VIEW === 'menu' || CUR_VIEW === 'game') ? 'menu' : 'home');
+  byId('modeBack').innerHTML = PENDING_POS ? '返回编辑器' : (NAV.modeReturn === 'menu' ? '返回对局' : '返回首页');
   showView('mode');
   renderMode();
 }
@@ -2856,6 +3374,8 @@ function applyMode() {
   SET.level = MODE.level;
   SET.cloudEngine = MODE.cloud;
   GAME.intro = false;
+  GAME.started = true;
+  PRAC.active = null;
   showView('game');
   if (pos) resetGame(clonePosition(pos), SET.pendBase, SET.pendInc, SET.pendOn, false);
   else startFresh();
@@ -2905,7 +3425,8 @@ function saveState() {
       (SET.vsComputer ? '1' : '0') + ',' + SET.compSide + ',' + SET.level + ',' +
       SET.refresh + ',' + SET.depth + ',' + (SET.flipped ? '1' : '0') + ',' +
       (SET.cloudEngine ? '1' : '0') + ',' + (SET.cloudAnalysis ? '1' : '0') + ',' +
-      (SET.variant || 0) + ',' + (SET.faceToFace ? '1' : '0');
+      (SET.variant || 0) + ',' + (SET.faceToFace ? '1' : '0') + ',' +
+      (SET.facePlay ? '1' : '0');
     localStorage.setItem(STORE_KEY, s);
   } catch (e) {}
 }
@@ -2934,6 +3455,7 @@ function restoreGame(data) {
   SET.cloudAnalysis = setup[10] !== '0';
   SET.variant = restoreVariant;
   SET.faceToFace = setup[12] === '1';
+  SET.facePlay = setup[13] === '1';
   pos.variant = SET.variant;
 
   resetGame(pos, base, inc, on, true);
@@ -2999,17 +3521,727 @@ function initGame() {
   var data = null;
   try { data = localStorage.getItem(STORE_KEY); } catch (e) {}
   if (data && restoreGame(data)) {
+    GAME.started = true;
     renderAll();
-    scheduleComputer();
     return;
   }
   resetGame(newPosition(SET.variant), 5, 3, true, true);
+  GAME.started = false;
   renderAll();
+}
+
+
+/* ============================================================
+   练习模式：题库 / 开局 / 残局 + 纯净对局栏
+   数据来源：Lichess puzzle database (CC0)、lichess-org/chess-openings (CC0)、
+   残局按基础理论手工整理；规则与解法均由本文件引擎校验。
+   ============================================================ */
+var PRAC = {
+  cat: 0, lvl: 0,
+  opIdx: 0, lineIdx: 0, opSide: 0,
+  egIdx: 0,
+  active: null, saved: null, seq: 0, msg: '',
+  prog: { pz: {}, op: {}, eg: {} }
+};
+var PRAC_KEY = 'kchess_practice_v1';
+var PZ_BUCKETS = (function () {
+  var b = {}, i, k;
+  for (i = 0; i < PUZZLE_DATA.length; i++) {
+    k = PUZZLE_DATA[i][3] + '-' + PUZZLE_DATA[i][4];
+    if (!b[k]) b[k] = [];
+    b[k].push(i);
+  }
+  return b;
+})();
+
+function loadPracticeProgress() {
+  try {
+    var raw = localStorage.getItem(PRAC_KEY);
+    if (!raw) return;
+    var o = JSON.parse(raw);
+    if (o && typeof o === 'object') {
+      PRAC.prog.pz = o.pz || {};
+      PRAC.prog.op = o.op || {};
+      PRAC.prog.eg = o.eg || {};
+    }
+  } catch (e) {}
+}
+function savePracticeProgress() {
+  try { localStorage.setItem(PRAC_KEY, JSON.stringify(PRAC.prog)); } catch (e) {}
+}
+
+function snapshotNormalGame() {
+  return {
+    pos: GAME.pos ? clonePosition(GAME.pos) : null,
+    startFen: GAME.startFen,
+    hist: GAME.hist.slice(),
+    legal: GAME.legal.slice(),
+    selected: GAME.selected,
+    last: GAME.last,
+    result: GAME.result,
+    keys: GAME.keys.slice(),
+    hint: GAME.hint,
+    pending: GAME.pending,
+    drop: GAME.drop,
+    thinking: GAME.thinking,
+    gen: GAME.gen,
+    started: GAME.started,
+    clk: { w: CLK.w, b: CLK.b, run: CLK.run, active: CLK.active, last: CLK.last }
+  };
+}
+function restoreNormalGame(snap) {
+  if (!snap) return;
+  GAME.pos = snap.pos;
+  GAME.startFen = snap.startFen;
+  GAME.hist = snap.hist;
+  GAME.legal = snap.legal;
+  GAME.selected = snap.selected;
+  GAME.last = snap.last;
+  GAME.result = snap.result;
+  GAME.keys = snap.keys;
+  GAME.hint = snap.hint;
+  GAME.pending = snap.pending;
+  GAME.drop = snap.drop;
+  GAME.thinking = false;
+  GAME.gen = snap.gen + 1;
+  GAME.started = snap.started;
+  CLK.w = snap.clk.w;
+  CLK.b = snap.clk.b;
+  CLK.run = snap.clk.run;
+  CLK.active = snap.clk.active;
+  CLK.last = nowMs();
+}
+
+function beginPractice(session, pos) {
+  if (!PRAC.active) {
+    PRAC.saved = snapshotNormalGame();
+    PRAC.sessions = null;
+  }
+  GAME.gen++;
+  session.id = ++PRAC.seq;
+  PRAC.active = session;
+  PRAC.msg = '';
+  GAME.pos = pos;
+  GAME.legal = legalMoves(pos);
+  GAME.hist = [];
+  GAME.keys = [posKey(pos)];
+  GAME.selected = -1;
+  GAME.last = null;
+  GAME.result = null;
+  GAME.hint = null;
+  GAME.pending = null;
+  GAME.drop = 0;
+  GAME.thinking = false;
+  GAME.intro = false;
+  CLK.run = false;
+  showView('game');
+}
+
+function exitPractice() {
+  if (!PRAC.active) return;
+  var type = PRAC.active.type;
+  PRAC.active = null;
+  PRAC.msg = '';
+  restoreNormalGame(PRAC.saved);
+  PRAC.saved = null;
+  showView(type);
+  if (type === 'puzzle') renderPuzzleSetup();
+  else if (type === 'opening') renderOpeningSetup();
+  else renderEndgameSetup();
+}
+
+function uciOfMove(m) {
+  var out = nameOfSq(m.f) + nameOfSq(m.t);
+  if (m.p) out += ' pnbrqk'.charAt(typeOf(m.p));
+  return out;
+}
+function practiceApply(m) {
+  makeMove(GAME.pos, m);
+  GAME.last = { f: m.f, t: m.t };
+  GAME.selected = -1;
+  GAME.hint = null;
+  GAME.pending = null;
+  GAME.drop = 0;
+  GAME.legal = legalMoves(GAME.pos);
+  hidePanel();
+}
+
+/* ---------- 题库 ---------- */
+function startPuzzleFlat(flatIdx) {
+  var p = PUZZLE_DATA[flatIdx];
+  if (!p) return;
+  var pos = parseFen(p[0]);
+  if (!pos) return;
+  pos.variant = 0;
+  var moves = p[1].split(' ');
+  var s = {
+    type: 'puzzle', idx: flatIdx, rating: p[2], cat: p[3], lvl: p[4], tags: p[5],
+    moves: moves, step: 1, total: moves.length, wrong: 0,
+    busy: false, done: false, result: null
+  };
+  beginPractice(s, pos);
+  var m0 = uciToMove(GAME.pos, moves[0]);
+  if (m0) {
+    makeMove(GAME.pos, m0);
+    GAME.last = { f: m0.f, t: m0.t };
+    GAME.legal = legalMoves(GAME.pos);
+  } else {
+    s.result = { title: '题目无效', sub: '首步无法应用' };
+    s.done = true;
+  }
+  if (!s.done) PRAC.msg = '轮到你走 · ' + (s.tags || '最佳着法');
+  renderAll();
+  fitScreen();
+}
+
+function puzzleSolved() {
+  var s = PRAC.active;
+  if (!s || s.type !== 'puzzle') return;
+  s.busy = false;
+  s.done = true;
+  s.result = { title: '完成', sub: s.tags || '已解出' };
+  PRAC.msg = '完成！';
+  if (!PRAC.prog.pz[s.idx]) {
+    PRAC.prog.pz[s.idx] = 1;
+    savePracticeProgress();
+  }
+  renderAll();
+  var sid = s.id;
+  setTimeout(function () {
+    if (!PRAC.active || PRAC.active !== s || PRAC.active.id !== sid || CUR_VIEW !== 'game') return;
+    var list = PZ_BUCKETS[s.cat + '-' + s.lvl] || [];
+    var at = -1, i;
+    for (i = 0; i < list.length; i++) if (list[i] === s.idx) { at = i; break; }
+    if (at < 0 || list.length < 2) return;
+    var nxt = list[(at + 1) % list.length];
+    if (nxt === s.idx) return;
+    startPuzzleFlat(nxt);
+  }, 1200);
+}
+
+function puzzleUserMove(m) {
+  var s = PRAC.active;
+  if (!s || s.type !== 'puzzle' || s.busy || s.done) return;
+  var exp = s.moves[s.step];
+  if (uciOfMove(m) !== exp) {
+    s.wrong++;
+    GAME.pending = null;
+    hidePanel();
+    if (s.wrong >= 2) {
+      var hm = uciToMove(GAME.pos, exp);
+      if (hm) GAME.hint = hm;
+      PRAC.msg = '不对，已标出正确着法';
+    } else {
+      PRAC.msg = '不对，再试一次';
+    }
+    GAME.selected = -1;
+    renderAll();
+    return;
+  }
+  practiceApply(m);
+  s.step++;
+  GAME.hint = null;
+  if (s.step >= s.total) { puzzleSolved(); return; }
+  s.busy = true;
+  PRAC.msg = '对手应着…';
+  renderAll();
+  var sid = s.id;
+  setTimeout(function () {
+    if (!PRAC.active || PRAC.active !== s || PRAC.active.id !== sid || CUR_VIEW !== 'game') return;
+    var rm = uciToMove(GAME.pos, s.moves[s.step]);
+    if (!rm) { puzzleSolved(); return; }
+    practiceApply(rm);
+    s.step++;
+    s.busy = false;
+    if (s.step >= s.total) { puzzleSolved(); return; }
+    PRAC.msg = '轮到你走';
+    renderAll();
+  }, 360);
+}
+
+function renderPuzzleSetup() {
+  var cat = PRAC.cat, lvl = PRAC.lvl, i;
+  var html = '<div class="selRow"><div class="selLabel">分类</div>';
+  for (i = 0; i < 4; i++) {
+    html += '<button class="selChip' + (i === cat ? ' on' : '') + '" id="pzc' + i + '">' +
+      PUZZLE_CAT_NAMES[i] + '</button>';
+  }
+  html += '</div><div class="clr"></div><div class="selRow"><div class="selLabel">难度</div>';
+  for (i = 0; i < 4; i++) {
+    html += '<button class="selChip' + (i === lvl ? ' on' : '') + '" id="pzl' + i + '">' +
+      PUZZLE_LEVEL_NAMES[i] + '</button>';
+  }
+  html += '</div><div class="clr"></div>';
+  var list = PZ_BUCKETS[cat + '-' + lvl] || [];
+  var done = 0;
+  for (i = 0; i < list.length; i++) if (PRAC.prog.pz[list[i]]) done++;
+  html += '<div class="selInfo">' + PUZZLE_CAT_NAMES[cat] + ' · ' + PUZZLE_LEVEL_NAMES[lvl] +
+    '：已解 ' + done + ' / ' + list.length + '。点题号进入；答题时只留棋盘与返回按钮。</div>';
+  html += '<div class="pickGrid">';
+  for (i = 0; i < list.length; i++) {
+    var idx = list[i], pz = PUZZLE_DATA[idx], ok = !!PRAC.prog.pz[idx];
+    html += '<button class="pickItem' + (ok ? ' done' : '') + '" id="pzi' + i + '">#' +
+      (i + 1) + '  ' + pz[2] + (ok ? ' 已解' : '') + '</button>';
+  }
+  html += '</div><div class="clr"></div>';
+  html += '<div class="pickNote">答错两次会标出提示；解出后自动进入同组下一题。进度存在本机。</div>';
+  html += '<button class="btn w400" id="pzStart">开始下一题</button><div class="clr"></div>';
+  byId('pzBody').innerHTML = html;
+  for (i = 0; i < 4; i++) {
+    (function (n) { byId('pzc' + n).onclick = function () { PRAC.cat = n; renderPuzzleSetup(); }; })(i);
+    (function (n) { byId('pzl' + n).onclick = function () { PRAC.lvl = n; renderPuzzleSetup(); }; })(i);
+  }
+  for (i = 0; i < list.length; i++) {
+    (function (flat) { byId('pzi' + i).onclick = function () { startPuzzleFlat(flat); }; })(list[i]);
+  }
+  byId('pzStart').onclick = function () {
+    var l = PZ_BUCKETS[PRAC.cat + '-' + PRAC.lvl] || [];
+    var pick = -1, k;
+    for (k = 0; k < l.length; k++) if (!PRAC.prog.pz[l[k]]) { pick = l[k]; break; }
+    if (pick < 0 && l.length) pick = l[0];
+    if (pick >= 0) startPuzzleFlat(pick);
+  };
+  fitScreen();
+}
+
+/* ---------- 开局 ---------- */
+function openingSans(opIdx, lineIdx) {
+  var op = OPENING_DATA[opIdx], line = op && op.lines[lineIdx];
+  if (!line) return [];
+  var moves = line.moves.split(' '), out = [], tmp = newPosition(0);
+  var list = legalMoves(tmp), i, m;
+  for (i = 0; i < moves.length; i++) {
+    m = uciToMove(tmp, moves[i]);
+    if (!m) { out.push(moves[i]); continue; }
+    out.push(moveToSan(tmp, m, list));
+    makeMove(tmp, m);
+    list = legalMoves(tmp);
+  }
+  return out;
+}
+
+function startOpening(opIdx, lineIdx, side) {
+  var op = OPENING_DATA[opIdx];
+  if (!op) return;
+  var line = op.lines[lineIdx];
+  if (!line) return;
+  var moves = line.moves.split(' ');
+  var s = {
+    type: 'opening', op: opIdx, line: lineIdx, moves: moves,
+    sans: openingSans(opIdx, lineIdx), you: side ? 1 : 0,
+    step: 0, total: moves.length, wrong: 0, clean: true,
+    busy: false, done: false, result: null
+  };
+  var pos = newPosition(0);
+  beginPractice(s, pos);
+  if (s.you === 1) {
+    s.busy = true;
+    PRAC.msg = '对手走棋…';
+    renderAll();
+    fitScreen();
+    var sid = s.id;
+    setTimeout(function () {
+      if (!PRAC.active || PRAC.active !== s || PRAC.active.id !== sid || CUR_VIEW !== 'game') return;
+      var m = uciToMove(GAME.pos, s.moves[0]);
+      if (m) { practiceApply(m); s.step = 1; }
+      s.busy = false;
+      PRAC.msg = '轮到你走';
+      renderAll();
+    }, 380);
+  } else {
+    PRAC.msg = '';
+    renderAll();
+    fitScreen();
+  }
+}
+
+function openingDone() {
+  var s = PRAC.active;
+  if (!s || s.type !== 'opening') return;
+  s.busy = false;
+  s.done = true;
+  s.result = { title: '完成', sub: s.clean ? '零失误' : ('走错 ' + s.wrong + ' 次') };
+  PRAC.msg = s.clean ? '完成！零失误' : ('完成！走错 ' + s.wrong + ' 次');
+  if (s.clean) {
+    var key = s.op + '-' + s.line;
+    if (!PRAC.prog.op[key]) {
+      PRAC.prog.op[key] = 1;
+      savePracticeProgress();
+    }
+  }
+  renderAll();
+}
+
+function openingUserMove(m) {
+  var s = PRAC.active;
+  if (!s || s.type !== 'opening' || s.busy || s.done) return;
+  var exp = s.moves[s.step];
+  if (uciOfMove(m) !== exp) {
+    s.wrong++;
+    s.clean = false;
+    GAME.pending = null;
+    hidePanel();
+    GAME.selected = -1;
+    PRAC.msg = '谱着：' + (s.sans[s.step] || exp);
+    renderAll();
+    return;
+  }
+  practiceApply(m);
+  s.step++;
+  PRAC.msg = '';
+  if (s.step >= s.total) { openingDone(); return; }
+  if ((s.step % 2) !== s.you) {
+    s.busy = true;
+    renderAll();
+    var sid = s.id;
+    setTimeout(function () {
+      if (!PRAC.active || PRAC.active !== s || PRAC.active.id !== sid || CUR_VIEW !== 'game') return;
+      var rm = uciToMove(GAME.pos, s.moves[s.step]);
+      if (rm) { practiceApply(rm); s.step++; }
+      s.busy = false;
+      if (s.step >= s.total) { openingDone(); return; }
+      renderAll();
+    }, 360);
+  } else {
+    renderAll();
+  }
+}
+
+function renderOpeningSetup() {
+  var i, html = '<div class="pickGrid">';
+  for (i = 0; i < OPENING_DATA.length; i++) {
+    html += '<button class="pickItem opItem' + (i === PRAC.opIdx ? ' done' : '') + '" id="opi' + i + '">' +
+      OPENING_DATA[i].name + '</button>';
+  }
+  html += '</div><div class="clr"></div>';
+  var op = OPENING_DATA[PRAC.opIdx] || OPENING_DATA[0];
+  if (!op) return;
+  html += '<div class="pickDesc"><b>' + op.name + ' · ' + op.eco + '</b><br>' + op.idea + '</div>';
+  var lines = op.lines || [];
+  if (PRAC.lineIdx >= lines.length) PRAC.lineIdx = 0;
+  html += '<div style="margin-top:4px">';
+  for (i = 0; i < lines.length; i++) {
+    var done = !!PRAC.prog.op[PRAC.opIdx + '-' + i];
+    html += '<button class="lineBtn' + (i === PRAC.lineIdx ? ' on' : '') + '" id="opln' + i + '">' +
+      lines[i].name + (done ? '　已练' : '') + '</button>';
+  }
+  html += '</div>';
+  html += '<div class="selRow"><div class="selLabel">我执</div>' +
+    '<button class="selChip' + (PRAC.opSide === 0 ? ' on' : '') + '" id="ops0">白方</button>' +
+    '<button class="selChip' + (PRAC.opSide === 1 ? ' on' : '') + '" id="ops1">黑方</button></div><div class="clr"></div>';
+  html += '<div class="pickNote">按谱着顺序走；走错会提示正确记谱。零失误背完记为已练，进度存在本机。</div>';
+  html += '<button class="btn w400" id="opGo">开始背谱</button><div class="clr"></div>';
+  byId('opBody').innerHTML = html;
+  for (i = 0; i < OPENING_DATA.length; i++) {
+    (function (n) {
+      byId('opi' + n).onclick = function () { PRAC.opIdx = n; PRAC.lineIdx = 0; renderOpeningSetup(); };
+    })(i);
+  }
+  for (i = 0; i < lines.length; i++) {
+    (function (n) { byId('opln' + n).onclick = function () { PRAC.lineIdx = n; renderOpeningSetup(); }; })(i);
+  }
+  byId('ops0').onclick = function () { PRAC.opSide = 0; renderOpeningSetup(); };
+  byId('ops1').onclick = function () { PRAC.opSide = 1; renderOpeningSetup(); };
+  byId('opGo').onclick = function () { startOpening(PRAC.opIdx, PRAC.lineIdx, PRAC.opSide); };
+  fitScreen();
+}
+
+/* ---------- 残局 ---------- */
+function egGoalText(eg) {
+  if (eg.goal === 'mate') return '将杀' + colorName(1 - eg.you);
+  if (eg.goal === 'promote') return '把兵升变';
+  return '守和 · 撑满 ' + eg.max + ' 回合';
+}
+function hasPawn(pos, color) {
+  var i, p, c = color === 0 ? PAWN : (PAWN | 8);
+  for (i = 0; i < 128; i++) {
+    if (i & 0x88) continue;
+    p = pos.board[i];
+    if (p === c) return true;
+  }
+  return false;
+}
+function repCount(keys) {
+  var last = keys[keys.length - 1], n = 0, i;
+  for (i = 0; i < keys.length; i++) if (keys[i] === last) n++;
+  return n;
+}
+
+function startEndgame(idx) {
+  var eg = ENDGAME_DATA[idx];
+  if (!eg) return;
+  var pos = parseFen(eg.fen);
+  if (!pos) return;
+  pos.variant = 0;
+  var s = {
+    type: 'endgame', idx: idx, eg: eg, you: eg.you,
+    plies: 0, busy: false, done: false, result: null,
+    keys: [posKey(pos)]
+  };
+  beginPractice(s, pos);
+  PRAC.msg = '';
+  renderAll();
+  fitScreen();
+  if (GAME.pos.side !== s.you) {
+    s.busy = true;
+    renderAll();
+    scheduleEndgameEngine(s, 420);
+  }
+}
+
+function scheduleEndgameEngine(s, delay) {
+  var sid = s.id;
+  setTimeout(function () {
+    if (!PRAC.active || PRAC.active !== s || PRAC.active.id !== sid || CUR_VIEW !== 'game' || s.done) return;
+    var res = null;
+    try { res = searchPosition(clonePosition(GAME.pos), 4, 500); } catch (e) { res = null; }
+    var mv = res && res.best ? res.best.move : null;
+    if (!mv) {
+      var raw = legalMoves(GAME.pos);
+      if (raw.length) mv = raw[Math.floor(Math.random() * raw.length)];
+    }
+    if (mv) {
+      practiceApply(mv);
+      s.plies++;
+      s.keys.push(posKey(GAME.pos));
+    }
+    s.busy = false;
+    if (!endgameCheck(s)) renderAll();
+  }, delay);
+}
+
+function endgameResult(s, win, reason) {
+  s.busy = false;
+  s.done = true;
+  s.result = { title: win ? '目标达成' : '未完成', sub: reason };
+  PRAC.msg = (win ? '达成：' : '未达成：') + reason;
+  if (win && !PRAC.prog.eg[s.idx]) {
+    PRAC.prog.eg[s.idx] = 1;
+    savePracticeProgress();
+  }
+  renderAll();
+}
+
+function endgameCheck(s) {
+  var eg = s.eg, pos = GAME.pos, side = pos.side;
+  if (!GAME.legal.length) {
+    var mated = inCheck(pos, side);
+    if (mated) {
+      if (side === s.you) endgameResult(s, false, '被将杀');
+      else endgameResult(s, true, '将杀成功');
+    } else {
+      if (eg.goal === 'hold') endgameResult(s, true, '守和成功');
+      else endgameResult(s, false, '逼和，没能取胜');
+    }
+    return true;
+  }
+  if (eg.goal === 'hold') {
+    if (pos.half >= 100 || insufficientMaterial(pos) || repCount(s.keys) >= 3) {
+      endgameResult(s, true, '守和成功');
+      return true;
+    }
+    if (s.plies >= eg.max * 2) {
+      endgameResult(s, true, '撑满 ' + eg.max + ' 回合');
+      return true;
+    }
+  } else {
+    if (pos.half >= 100 || repCount(s.keys) >= 3) {
+      endgameResult(s, false, '五十回合未分胜负');
+      return true;
+    }
+    if (s.plies >= eg.max * 2) {
+      endgameResult(s, false, '超过 ' + eg.max + ' 回合上限');
+      return true;
+    }
+    if (eg.goal === 'promote' && !hasPawn(pos, s.you)) {
+      endgameResult(s, false, '兵被吃掉了');
+      return true;
+    }
+  }
+  return false;
+}
+
+function endgameUserMove(m) {
+  var s = PRAC.active;
+  if (!s || s.type !== 'endgame' || s.busy || s.done) return;
+  practiceApply(m);
+  s.plies++;
+  s.keys.push(posKey(GAME.pos));
+  PRAC.msg = '';
+  if (m.p && s.eg.goal === 'promote') {
+    endgameResult(s, true, '升变成功');
+    return;
+  }
+  if (endgameCheck(s)) return;
+  s.busy = true;
+  renderAll();
+  scheduleEndgameEngine(s, 80);
+}
+
+function renderEndgameSetup() {
+  var i, html = '<div class="pickGrid">';
+  for (i = 0; i < ENDGAME_DATA.length; i++) {
+    var eg = ENDGAME_DATA[i], ok = !!PRAC.prog.eg[i];
+    html += '<button class="pickItem egItem' + (i === PRAC.egIdx ? ' done' : '') + '" id="egi' + i + '">' +
+      '<b>' + eg.name + '</b>　' + eg.stars + ' 星' + (ok ? '　已过' : '') +
+      '<br>' + egGoalText(eg) + '</button>';
+  }
+  html += '</div><div class="clr"></div>';
+  var cur = ENDGAME_DATA[PRAC.egIdx] || ENDGAME_DATA[0];
+  if (!cur) return;
+  html += '<div class="pickDesc"><b>' + cur.name + '</b><br>' + cur.desc +
+    '<br><b>思路</b>：' + cur.tip + '</div>';
+  html += '<button class="btn w400" id="egGo">开始练习</button><div class="clr"></div>';
+  byId('egBody').innerHTML = html;
+  for (i = 0; i < ENDGAME_DATA.length; i++) {
+    (function (n) { byId('egi' + n).onclick = function () { PRAC.egIdx = n; renderEndgameSetup(); }; })(i);
+  }
+  byId('egGo').onclick = function () { startEndgame(PRAC.egIdx); };
+  fitScreen();
+}
+
+/* ---------- 统一落子分发 ---------- */
+function userMove(m) {
+  if (!PRAC.active) { doMove(m); return; }
+  var s = PRAC.active;
+  if (s.busy || s.done) return;
+  if (s.type === 'puzzle') puzzleUserMove(m);
+  else if (s.type === 'opening') openingUserMove(m);
+  else if (s.type === 'endgame') endgameUserMove(m);
+}
+
+/* ---------- 纯净对局栏 / 首页 / 菜单 ---------- */
+function updateHomeMenu() {
+  var r = byId('homeResume');
+  if (!r) return;
+  r.style.display = GAME.started ? 'block' : 'none';
+  if (GAME.started) r.innerHTML = '继续上次对局（第 ' + GAME.pos.full + ' 回合）';
+  fitScreen();
+}
+
+function renderMenu() {
+  var st = byId('menuStatus');
+  if (!st) return;
+  var html = '<b>' + modeLabel() + '</b>';
+  if (GAME.result) {
+    html += ' · ' + GAME.result.title + '（' + GAME.result.sub + '）';
+  } else {
+    html += ' · ' + colorName(GAME.pos.side) + '走棋';
+    if (inCheck(GAME.pos, GAME.pos.side)) html += ' · 将军';
+    html += '<br>第 ' + GAME.pos.full + ' 回合 · ' + tcLabel();
+    if (SET.clockOn) {
+      html += ' · 白 ' + clockText(0) + ' / 黑 ' + clockText(1);
+    }
+    if (facePlayOn()) html += ' · 面对面对弈';
+    if (GAME.thinking) html += ' · 电脑思考中';
+  }
+  st.innerHTML = html;
+  var pb = byId('bPause');
+  if (pb) {
+    pb.disabled = (!SET.clockOn || !!GAME.result);
+    pb.innerHTML = CLK.run ? '暂停棋钟' : '继续棋钟';
+  }
+}
+
+function renderPureBar() {
+  var m = byId('pureMain'), sub = byId('pureSub');
+  if (!m || !sub || !GAME.pos) return;
+  var a = PRAC.active, main = '', s2 = '';
+  if (a) {
+    if (a.type === 'puzzle') {
+      main = PUZZLE_CAT_NAMES[a.cat] + ' · ' + PUZZLE_LEVEL_NAMES[a.lvl] + ' · 难度 ' + a.rating;
+      if (a.result) main = a.result.title + ' · ' + PUZZLE_CAT_NAMES[a.cat];
+      if (a.result) {
+        s2 = a.result.sub + (PRAC.msg ? ' · ' + PRAC.msg : '');
+      } else {
+        var cur = Math.ceil(a.step / 2), tot = Math.floor(a.total / 2);
+        if (cur > tot) cur = tot;
+        s2 = '第 ' + cur + ' / ' + tot + ' 着' + (PRAC.msg ? ' · ' + PRAC.msg : '');
+      }
+    } else if (a.type === 'opening') {
+      var op = OPENING_DATA[a.op], ln = op ? op.lines[a.line] : null;
+      main = (op ? op.name : '开局') + (a.result ? ' · ' + a.result.title : '');
+      var lname = ln ? ln.name.replace(/（[^）]*）/g, '') : '';
+      s2 = (lname ? lname + ' · ' : '') + '你执' + (a.you === 0 ? '白' : '黑') +
+        ' · ' + a.step + '/' + a.total + ' 步' + (PRAC.msg ? ' · ' + PRAC.msg : '');
+    } else if (a.type === 'endgame') {
+      main = a.eg.name + (a.result ? ' · ' + a.result.title : '');
+      s2 = (a.result ? a.result.sub + ' · 已用 ' + a.plies + '/' + (a.eg.max * 2) + ' 半回合'
+            : '目标：' + egGoalText(a.eg) + ' · ' + a.plies + '/' + (a.eg.max * 2) + ' 半回合' +
+              (PRAC.msg ? ' · ' + PRAC.msg : ''));
+    }
+  } else if (GAME.result) {
+    main = GAME.result.title;
+    s2 = GAME.result.sub;
+  } else {
+    main = colorName(GAME.pos.side) + '走棋' + (inCheck(GAME.pos, GAME.pos.side) ? ' · 将军' : '');
+    s2 = '第 ' + GAME.pos.full + ' 回合 · ' + tcLabel();
+    if (SET.clockOn) s2 += ' · 白 ' + clockText(0) + ' 黑 ' + clockText(1);
+    var v = GAME.pos.variant || 0;
+    if (v !== VAR_STD) s2 += ' · ' + varShort(v);
+    if (isFacePlay()) s2 += ' · 面对面';
+  }
+  if (m.innerHTML !== main) m.innerHTML = main;
+  if (sub.innerHTML !== s2) sub.innerHTML = s2;
+}
+
+function bindExtra() {
+  byId('homeResume').onclick = function () {
+    if (!GAME.started) return;
+    showView('game');
+    renderAll();
+    fitScreen();
+    if (SET.vsComputer && !GAME.result) scheduleComputer();
+  };
+  byId('homePlay').onclick = function () { PENDING_POS = null; openMode(); };
+  byId('homePuzzle').onclick = function () { showView('puzzle'); renderPuzzleSetup(); };
+  byId('homeOpening').onclick = function () { showView('opening'); renderOpeningSetup(); };
+  byId('homeEndgame').onclick = function () { showView('endgame'); renderEndgameSetup(); };
+  byId('homeEdit').onclick = function () { NAV.editorReturn = 'home'; openEditor(); };
+  byId('homeSet').onclick = function () {
+    NAV.setReturn = 'home';
+    byId('setBack').innerHTML = '返回首页';
+    showView('settings');
+    renderSettings();
+  };
+  byId('pureBack').onclick = function () {
+    if (PRAC.active) { exitPractice(); return; }
+    GAME.pending = null;
+    GAME.hint = null;
+    GAME.selected = -1;
+    hidePanel();
+    showView('menu');
+    renderMenu();
+    renderMoves();
+    updateButtons();
+    renderBoard();
+  };
+  byId('menuBack').onclick = function () {
+    showView('game');
+    renderAll();
+    fitScreen();
+    if (!PRAC.active && SET.vsComputer && !GAME.result) scheduleComputer();
+  };
+  byId('bHome').onclick = function () {
+    if (!PRAC.active) saveState();
+    showView('home');
+    updateHomeMenu();
+  };
+  byId('bPause').onclick = function () {
+    if (!SET.clockOn || GAME.result) return;
+    togglePause();
+    renderMenu();
+  };
+  byId('pzBack').onclick = function () { showView('home'); };
+  byId('opBack').onclick = function () { showView('home'); };
+  byId('egBack').onclick = function () { showView('home'); };
 }
 
 /* ---------- 事件与启动 ---------- */
 function gameClick(idx) {
-  if (GAME.thinking || GAME.pending || GAME.result) return;
+  if (PRAC.active) {
+    if (PRAC.active.busy || PRAC.active.result || GAME.pending) return;
+  } else if (GAME.thinking || GAME.pending || GAME.result) return;
   var row = Math.floor(idx / 8), col = idx % 8;
   var rank = SET.flipped ? row : 7 - row;
   var file = SET.flipped ? 7 - col : col;
@@ -3022,18 +4254,30 @@ function bindStatic() {
     PENDING_POS = null;
     openMode();
   };
-  byId('bUndo').onclick = undoGame;
+  byId('bUndo').onclick = function () { undoGame(); if (CUR_VIEW === 'menu') renderMenu(); };
   byId('bFlip').onclick = function () {
     SET.flipped = !SET.flipped;
     renderAll();
     saveState();
   };
   byId('bTime').onclick = function () { if (SET.clockOn) showAddTime(); };
-  byId('bEdit').onclick = openEditor;
-  byId('bAnalyse').onclick = runAnalysis;
-  byId('bSet').onclick = function () { showView('settings'); renderSettings(); };
+  byId('bEdit').onclick = function () { openEditor(); };
+  byId('bAnalyse').onclick = function () { showView('game'); runAnalysis(); };
+  byId('bSet').onclick = function () {
+    NAV.setReturn = 'menu';
+    byId('setBack').innerHTML = '返回对局';
+    showView('settings');
+    renderSettings();
+  };
 
-  byId('modeBack').onclick = function () { PENDING_POS = null; showView('game'); };
+  byId('modeBack').onclick = function () {
+    var hadPending = !!PENDING_POS;
+    PENDING_POS = null;
+    var to = hadPending ? 'editor' : (NAV.modeReturn || 'home');
+    showView(to);
+    if (to === 'editor') renderEditor();
+    if (to === 'menu') { renderMenu(); renderMoves(); updateButtons(); }
+  };
   byId('modeHuman').onclick = function () { MODE.human = true; renderMode(); };
   byId('modeCpu').onclick = function () { MODE.human = false; renderMode(); };
   byId('msWhite').onclick = function () { MODE.compSide = 1; renderMode(); };
@@ -3051,7 +4295,11 @@ function bindStatic() {
   byId('modeStart').onclick = applyMode;
   byId('btnPause').onclick = togglePause;
 
-  byId('edBack').onclick = function () { showView('game'); };
+  byId('edBack').onclick = function () {
+    var to = NAV.editorReturn || 'home';
+    showView(to);
+    if (to === 'menu') { renderMenu(); renderMoves(); updateButtons(); }
+  };
   byId('edSideW').onclick = function () { EDIT.pos.side = 0; renderEditor(); };
   byId('edSideB').onclick = function () { EDIT.pos.side = 1; renderEditor(); };
   byId('edCW').onclick = function () { toggleCastle(1); };
@@ -3079,7 +4327,11 @@ function bindStatic() {
     renderEditor();
     setEditMsg('已恢复初始局面。');
   };
-  byId('setBack').onclick = function () { showView('game'); };
+  byId('setBack').onclick = function () {
+    var to = NAV.setReturn || 'home';
+    showView(to);
+    if (to === 'menu') { renderMenu(); renderMoves(); updateButtons(); }
+  };
 }
 
 function toggleCastle(bit) {
@@ -3108,11 +4360,16 @@ function fitScreen() {
 }
 
 function init() {
-  GAME.intro = true;
+  GAME.intro = false;
+  GAME.started = false;
   gCells = createBoard(byId('board'), gameClick);
   eCells = createBoard(byId('editBoard'), editClick);
   bindStatic();
+  loadPracticeProgress();
+  bindExtra();
   initGame();
+  showView('home');
+  updateHomeMenu();
   fitScreen();
   setInterval(tick, 250);
 }
