@@ -349,6 +349,201 @@ button {
 .eloChip { width:44px; min-width:44px; padding:0; margin-right:4px; }
 .eloPreset { width:44px; min-width:44px; padding:0; margin-right:6px; font-size:11px; }
 #pzMsg { clear:both; font-size:11px; line-height:16px; height:18px; }
+
+/* ============================================================
+   视觉皮肤：圆角、层次、纯 CSS 图标（Kindle WebKit 531 兼容）
+   ============================================================ */
+button {
+  -webkit-border-radius: 9px; border-radius: 9px;
+  border: 1px solid #333;
+}
+.btn, .homeBtn, .gbtn, .mbtn, .segBtn, .selChip, .pickItem, .lineBtn,
+.pbtn, .tbtn, .vback, .homeBtn.tile, .icBtn, #pureBack, #bPause {
+  -webkit-border-radius: 10px; border-radius: 10px;
+  border: 1px solid #333;
+}
+.btn:active, .homeBtn:active, .gbtn:active, .mbtn:active, .segBtn:active,
+.selChip:active, .pickItem:active, .lineBtn:active, .pbtn:active, .tbtn:active,
+.vback:active, .icBtn:active, #pureBack:active {
+  background: #000; color: #fff;
+}
+.btn[disabled], .icBtn[disabled], .pbtn[disabled], .tbtn[disabled], .mbtn[disabled], .gbtn[disabled] {
+  border-color: #ccc; color: #aaa;
+}
+
+/* 页头与分隔 */
+#hdr { border-bottom: 1px solid #cfcfcf; }
+#hdr h1 { font-size: 26px; letter-spacing: 3px; }
+#hdrSub { color: #666; font-size: 9px; }
+.vhead { border-bottom: 1px solid #cfcfcf; height: 42px; }
+.vtitle { font-size: 20px; letter-spacing: 1px; }
+.vback { height: 34px; line-height: 32px; font-size: 12px; }
+
+/* 棋盘：柔和灰度、圆角外框、克制标记 */
+#board, #editBoard {
+  border: 2px solid #000;
+  -webkit-border-radius: 7px; border-radius: 7px;
+}
+.clab, .flab { color: #666; font-size: 10px; }
+.mk-sel { border: 3px solid #000; -webkit-border-radius: 4px; border-radius: 4px; }
+.mk-last { border: 2px dotted #555; -webkit-border-radius: 4px; border-radius: 4px; }
+.mk-hint { border: 3px dashed #000; -webkit-border-radius: 4px; border-radius: 4px; }
+.mk-dot { -webkit-border-radius: 50%; border-radius: 50%; width: 11px; height: 11px; left: 22px; top: 22px; }
+.mk-ring { -webkit-border-radius: 50%; border-radius: 50%; width: 18px; height: 18px; left: 17px; top: 17px; border-width: 3px; }
+.mk-check { -webkit-border-radius: 3px; border-radius: 3px; left: 2px; top: 46px; width: 52px; height: 8px; }
+
+/* 卡片与按钮层次 */
+.clock, #statusBox, .panel, #intro, #menuStatus, .pickDesc {
+  -webkit-border-radius: 11px; border-radius: 11px;
+}
+.clock { border: 1px solid #999; }
+.clabel { -webkit-border-radius: 8px 8px 0 0; border-radius: 8px 8px 0 0; background: #222; }
+#modeText { -webkit-border-radius: 8px; border-radius: 8px; background: #222; }
+.modeCard, .pal, .pbtn, #fenInput, #pzEloInput {
+  -webkit-border-radius: 10px; border-radius: 10px;
+}
+.modeCard { border: 1px solid #333; }
+.modeCard.on { background: #000; color: #fff; }
+.modeCard .mcTitle { font-size: 17px; letter-spacing: 1px; }
+.modeCard .mcDesc { color: #555; }
+.modeCard.on .mcDesc { color: #ddd; }
+.selChip.on, .pickItem.on, .pickItem.done, .lineBtn.on, .mbtn.on, .segBtn.on, .gbtn.on, .tbtn.on {
+  background: #000; color: #fff; border-color: #000;
+}
+.pickDesc { border: 1px solid #d4d4d4; background: #f7f7f7; padding: 7px 10px; }
+.pickNote, .menuNote, .mnote, .note { color: #555; }
+#menuStatus { border: 1px solid #d4d4d4; background: #f7f7f7; padding: 7px 10px; }
+.pbtn:active { background: #000; color: #fff; }
+.pbtn:active img { -webkit-filter: invert(100%); filter: invert(100%); }
+
+/* 首页：卡片式入口 */
+#viewHome #intro {
+  border: 1px solid #d4d4d4; background: #fafafa;
+  padding: 16px 18px 12px 18px; margin-bottom: 14px;
+}
+#viewHome #intro h3 { font-size: 24px; letter-spacing: 3px; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px; }
+#viewHome #intro p { color: #333; }
+#viewHome #intro p.small { color: #777; }
+#viewHome .homeBtn.big { height: 52px; line-height: 50px; margin-bottom: 12px; }
+.homeBtn.big { background: #000; color: #fff; border-color: #000; font-size: 18px; letter-spacing: 2px; }
+.homeBtn.big:active { background: #333; color: #fff; }
+#viewHome .homeBtn.half { height: 52px; line-height: 50px; }
+.homeBtn.half { background: #fafafa; border-color: #bbb; }
+.homeBtn.tile {
+  float: left; width: 188px; height: 100px; margin: 0 8px 12px 0; padding: 0;
+  background: #fff; border: 1px solid #bbb; text-align: center;
+}
+.homeBtn.tile.last { margin-right: 0; }
+.homeBtn.tile .tileIco { display: block; height: 30px; margin-top: 16px; }
+.homeBtn.tile .tileName { display: block; font-size: 16px; font-weight: bold; line-height: 24px; }
+.homeBtn.tile .tileSub { display: block; font-size: 11px; line-height: 15px; color: #666; }
+.homeBtn.tile:active { background: #000; color: #fff; }
+.homeBtn.tile:active .tileSub { color: #ddd; }
+
+/* 纯净栏：图标返回 + 圆角信息卡 */
+#pureBar { height: 46px; margin-bottom: 6px; }
+#pureBack { width: 46px; height: 44px; line-height: 42px; padding: 0; background: #fff; }
+#pureBack:active { background: #000; color: #fff; }
+#pureInfo {
+  width: 426px; margin-left: 8px; height: 44px;
+  border: 1px solid #d4d4d4; background: #f7f7f7;
+  -webkit-border-radius: 10px; border-radius: 10px;
+  padding: 3px 8px; -webkit-box-sizing: border-box; box-sizing: border-box;
+}
+#pureMain { font-size: 14px; line-height: 20px; letter-spacing: .3px; }
+#pureSub { font-size: 10px; line-height: 14px; color: #555; }
+
+/* 对局图标栏：纯图标，无文字 */
+#pureIcons { width: 480px; height: 48px; margin: 0 auto 6px auto; }
+.icBtn {
+  float: left; width: 76px; height: 46px; margin-right: 4px;
+  padding: 0; background: #fff; color: #000; border: 1px solid #333;
+  -webkit-border-radius: 11px; border-radius: 11px;
+}
+.icBtn.last { margin-right: 0; }
+.icBtn:active { background: #000; color: #fff; }
+.icBtn[disabled] { border-color: #d0d0d0; color: #b5b5b5; }
+
+/* 纯 CSS 图标（currentColor，反白自动适配） */
+.ico { display: block; position: relative; width: 24px; height: 24px; margin: 0 auto; }
+.ico i { display: block; position: absolute; }
+.icBtn .ico { margin-top: 10px; }
+#pureBack .ico { margin-top: 10px; }
+.homeBtn.tile .ico { margin-top: 2px; }
+
+/* 左箭头 */
+.ico-back .ln { left: 5px; top: 11px; width: 15px; height: 2px; background: currentColor; }
+.ico-back .hd { left: 3px; top: 6px; width: 9px; height: 9px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; -webkit-transform: rotate(45deg); transform: rotate(45deg); }
+
+/* 悔棋：回转箭头 */
+.ico-undo .arc { left: 4px; top: 4px; width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; -webkit-border-radius: 50%; border-radius: 50%; -webkit-transform: rotate(-30deg); transform: rotate(-30deg); }
+.ico-undo .tip { left: 1px; top: 7px; width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 7px solid currentColor; }
+
+/* 翻转：上下箭头 */
+.ico-flip .u { left: 8px; top: 2px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-bottom: 6px solid currentColor; }
+.ico-flip .d { left: 8px; top: 16px; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 6px solid currentColor; }
+.ico-flip .l1 { left: 3px; top: 11px; width: 18px; height: 2px; background: currentColor; }
+.ico-flip .l2 { display: none; }
+
+/* 棋钟：表盘与指针 */
+.ico-clock .face { left: 2px; top: 2px; width: 20px; height: 20px; border: 2px solid currentColor; -webkit-border-radius: 50%; border-radius: 50%; }
+.ico-clock .h1 { left: 11px; top: 6px; width: 2px; height: 7px; background: currentColor; }
+.ico-clock .h2 { left: 11px; top: 11px; width: 6px; height: 2px; background: currentColor; }
+.ico-clock .knob { left: 10px; top: 0; width: 4px; height: 3px; background: currentColor; }
+
+/* 新局：加号 */
+.ico-plus .p1 { left: 3px; top: 11px; width: 18px; height: 2px; background: currentColor; -webkit-border-radius: 1px; border-radius: 1px; }
+.ico-plus .p2 { left: 11px; top: 3px; width: 2px; height: 18px; background: currentColor; -webkit-border-radius: 1px; border-radius: 1px; }
+
+/* 设置：滑块 */
+.ico-set .s1 { left: 2px; top: 4px; width: 20px; height: 2px; background: currentColor; }
+.ico-set .s2 { left: 2px; top: 11px; width: 20px; height: 2px; background: currentColor; }
+.ico-set .s3 { left: 2px; top: 18px; width: 20px; height: 2px; background: currentColor; }
+.ico-set .k1 { left: 14px; top: 1px; width: 8px; height: 8px; border: 2px solid currentColor; background: #fff; -webkit-border-radius: 50%; border-radius: 50%; }
+.ico-set .k2 { left: 4px; top: 8px; width: 8px; height: 8px; border: 2px solid currentColor; background: #fff; -webkit-border-radius: 50%; border-radius: 50%; }
+.ico-set .k3 { left: 13px; top: 15px; width: 8px; height: 8px; border: 2px solid currentColor; background: #fff; -webkit-border-radius: 50%; border-radius: 50%; }
+.icBtn:active .ico-set .k1, .icBtn:active .ico-set .k2, .icBtn:active .ico-set .k3,
+.homeBtn.tile:active .ico-set .k1, .homeBtn.tile:active .ico-set .k2, .homeBtn.tile:active .ico-set .k3 { background: #000; }
+
+/* 菜单：三横线 */
+.ico-menu .m1 { left: 2px; top: 4px; width: 20px; height: 2px; background: currentColor; }
+.ico-menu .m2 { left: 2px; top: 11px; width: 20px; height: 2px; background: currentColor; }
+.ico-menu .m3 { left: 2px; top: 18px; width: 20px; height: 2px; background: currentColor; }
+
+/* 首页卡片图标 */
+.ico-quiz .q1 { left: 4px; top: 3px; width: 16px; height: 18px; border: 2px solid currentColor; -webkit-border-radius: 3px; border-radius: 3px; }
+.ico-quiz .q2 { left: 8px; top: 8px; width: 8px; height: 2px; background: currentColor; }
+.ico-quiz .q3 { left: 8px; top: 12px; width: 8px; height: 2px; background: currentColor; }
+.ico-quiz .q4 { left: 8px; top: 16px; width: 5px; height: 2px; background: currentColor; }
+.ico-book .b1 { left: 2px; top: 3px; width: 9px; height: 18px; border: 2px solid currentColor; border-right: 0; -webkit-border-radius: 3px 0 0 3px; border-radius: 3px 0 0 3px; }
+.ico-book .b2 { left: 13px; top: 3px; width: 9px; height: 18px; border: 2px solid currentColor; border-left: 0; -webkit-border-radius: 0 3px 3px 0; border-radius: 0 3px 3px 0; }
+.ico-book .b3 { left: 11px; top: 3px; width: 2px; height: 18px; background: currentColor; }
+.ico-crown .c1 { left: 3px; top: 14px; width: 18px; height: 6px; border: 2px solid currentColor; -webkit-border-radius: 2px; border-radius: 2px; }
+.ico-crown .c2 { left: 4px; top: 5px; width: 4px; height: 9px; border: 2px solid currentColor; border-bottom: 0; }
+.ico-crown .c3 { left: 10px; top: 3px; width: 4px; height: 11px; border: 2px solid currentColor; border-bottom: 0; }
+.ico-crown .c4 { left: 16px; top: 5px; width: 4px; height: 9px; border: 2px solid currentColor; border-bottom: 0; }
+.ico-edit .e1 { left: 2px; top: 3px; width: 9px; height: 9px; border: 2px solid currentColor; -webkit-border-radius: 2px; border-radius: 2px; }
+.ico-edit .e2 { left: 13px; top: 3px; width: 9px; height: 9px; border: 2px solid currentColor; -webkit-border-radius: 2px; border-radius: 2px; }
+.ico-edit .e3 { left: 2px; top: 14px; width: 9px; height: 9px; border: 2px solid currentColor; -webkit-border-radius: 2px; border-radius: 2px; }
+.ico-edit .e4 { left: 13px; top: 14px; width: 9px; height: 9px; border: 2px solid currentColor; -webkit-border-radius: 2px; border-radius: 2px; }
+
+.ico-clock .pp1, .ico-clock .pp2 { display:none; left:6px; top:3px; width:4px; height:18px; background:currentColor; -webkit-border-radius:1px; border-radius:1px; }
+.ico-clock .pp2 { left:14px; }
+.ico-clock.paused .face, .ico-clock.paused .h1, .ico-clock.paused .h2, .ico-clock.paused .knob { display:none; }
+.ico-clock.paused .pp1, .ico-clock.paused .pp2 { display:block; }
+
+/* 输入框与进度条 */
+#pzEloInput, #fenInput { -webkit-border-radius: 9px; border-radius: 9px; border: 1px solid #333; }
+.eloChip, .eloPreset { -webkit-border-radius: 8px; border-radius: 8px; }
+.wrBar { -webkit-border-radius: 4px; border-radius: 4px; }
+.wrFill { -webkit-border-radius: 2px; border-radius: 2px; }
+
+/* 残局/开局引导标注 */
+.guideBox {
+  border: 1px solid #bbb; background: #f7f7f7;
+  -webkit-border-radius: 10px; border-radius: 10px;
+  padding: 6px 10px; margin: 3px 0 5px 0; font-size: 11px; line-height: 16px;
+}
 </style>
 </head>
 <body>
@@ -364,18 +559,18 @@ button {
   <div id="viewHome">
     <div id="intro">
       <h3>国际象棋</h3>
-      <p>Kindle 第八代黑白墨水屏单文件版：完整规则（易位、吃过路兵、升变、三次重复与五十回合）、弃子棋等六种特殊玩法、棋钟与加时、棋盘编辑器、断点续局、本地/云引擎与云分析。</p>
-      <p>另含<b>题库</b>（输入 Elo，按水平随机出题、每题更新 Elo）、<b>开局</b>（先学习讲解再检验背诵）、<b>残局</b>三种练习，以及设置里的<b>面对面对弈</b>。选项先在这里选好；对局中只留棋盘、返回、状态栏和一排图标按钮，答题时只留棋盘与返回。</p>
-      <p class="small">作者 yelina123 · 核心离线 · 云分析可选</p>
+      <p>完整规则（易位、吃过路兵、升变、重复与五十回合）、六种特殊玩法、棋钟与加时、棋盘编辑器、断点续局、本地/云引擎与分析。</p>
+      <p><b>题库</b>按 Elo 出题 · <b>开局</b>先学后背 · <b>残局</b>引导与检验 · 设置里可开<b>面对面对弈</b>。选项先在这里选好，对局中只留棋盘与图标。</p>
+      <p class="small">作者 yelina123 · Kindle 黑白墨水屏单文件 · 核心离线</p>
     </div>
     <div id="homeMenu">
       <button class="homeBtn big" id="homeResume" style="display:none">继续上次对局</button>
       <button class="homeBtn big" id="homePlay">开始对弈</button>
-      <button class="homeBtn third" id="homePuzzle">题库练习</button>
-      <button class="homeBtn third" id="homeOpening">开局练习</button>
-      <button class="homeBtn third last" id="homeEndgame">残局练习</button>
-      <button class="homeBtn half" id="homeEdit">棋盘编辑器</button>
-      <button class="homeBtn half last" id="homeSet">设置</button>
+      <button class="homeBtn tile" id="homePuzzle"><span class="tileIco"><span class="ico ico-quiz"><i class="q1"></i><i class="q2"></i><i class="q3"></i><i class="q4"></i></span></span><span class="tileName">题库练习</span><span class="tileSub">按 Elo 出题</span></button>
+      <button class="homeBtn tile" id="homeOpening"><span class="tileIco"><span class="ico ico-book"><i class="b1"></i><i class="b2"></i><i class="b3"></i></span></span><span class="tileName">开局练习</span><span class="tileSub">先学后背</span></button>
+      <button class="homeBtn tile last" id="homeEndgame"><span class="tileIco"><span class="ico ico-crown"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i></span></span><span class="tileName">残局练习</span><span class="tileSub">定式与引导</span></button>
+      <button class="homeBtn half" id="homeEdit"><span class="ico ico-edit" style="float:left;margin:10px 10px 0 14px"><i class="e1"></i><i class="e2"></i><i class="e3"></i><i class="e4"></i></span>棋盘编辑器</button>
+      <button class="homeBtn half last" id="homeSet"><span class="ico ico-set" style="float:left;margin:10px 10px 0 14px"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></span>设置</button>
       <div class="clr"></div>
     </div>
   </div>
@@ -383,7 +578,7 @@ button {
   <!-- ===== 纯净对局 / 答题 ===== -->
   <div id="viewGame" style="display:none">
     <div id="pureBar">
-      <button id="pureBack">返回</button>
+      <button id="pureBack" title="返回"><span class="ico ico-back"><i class="ln"></i><i class="hd"></i></span></button>
       <div id="pureInfo">
         <div id="pureMain"></div>
         <div id="pureSub"></div>
@@ -391,12 +586,12 @@ button {
       <div class="clr"></div>
     </div>
     <div id="pureIcons" style="display:none">
-      <button class="icBtn" id="ibUndo"><span class="icG">悔</span><span class="icL">悔棋</span></button>
-      <button class="icBtn" id="ibFlip"><span class="icG">翻</span><span class="icL">翻转</span></button>
-      <button class="icBtn" id="ibPause"><span class="icG" id="ibPauseG">停</span><span class="icL">棋钟</span></button>
-      <button class="icBtn" id="ibNew"><span class="icG">新</span><span class="icL">新局</span></button>
-      <button class="icBtn" id="ibSet"><span class="icG">设</span><span class="icL">设置</span></button>
-      <button class="icBtn last" id="ibMenu"><span class="icBars"><i></i><i></i><i></i></span><span class="icL">菜单</span></button>
+      <button class="icBtn" id="ibUndo" title="悔棋"><span class="ico ico-undo"><i class="arc"></i><i class="tip"></i></span></button>
+      <button class="icBtn" id="ibFlip" title="翻转棋盘"><span class="ico ico-flip"><i class="u"></i><i class="l1"></i><i class="l2"></i><i class="d"></i></span></button>
+      <button class="icBtn" id="ibPause" title="暂停 / 继续棋钟"><span class="ico ico-clock" id="ibClockIco"><i class="knob"></i><i class="face"></i><i class="h1"></i><i class="h2"></i><i class="pp1"></i><i class="pp2"></i></span></button>
+      <button class="icBtn" id="ibNew" title="新局 / 换模式"><span class="ico ico-plus"><i class="p1"></i><i class="p2"></i></span></button>
+      <button class="icBtn" id="ibSet" title="设置"><span class="ico ico-set"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="k1"></i><i class="k2"></i><i class="k3"></i></span></button>
+      <button class="icBtn last" id="ibMenu" title="更多菜单"><span class="ico ico-menu"><i class="m1"></i><i class="m2"></i><i class="m3"></i></span></button>
       <div class="clr"></div>
     </div>
     <div id="mainRow">
@@ -456,7 +651,7 @@ button {
       </div>
       <div class="clr"></div>
     </div>
-    <div class="menuNote">对局中只显示棋盘和「返回」按钮；悔棋、翻转、加时、分析、编辑器、设置都在这里。</div>
+    <div class="menuNote">棋盘上方的图标可快速悔棋、翻转、暂停棋钟、开新局、进设置；加时、分析、编辑器与返回首页都在这里。</div>
     <div id="menuMovesHead">着法</div>
     <div id="menuMoves"></div>
   </div>
@@ -2692,7 +2887,7 @@ function createBoard(container, handler) {
     d.appendChild(mk);
     d.onclick = (function (idx) { return function () { handler(idx); }; })(i);
     container.appendChild(d);
-    cells.push({ el: d, img: img, mark: mk, piece: 0, rot: 0 });
+    cells.push({ el: d, img: img, mark: mk, piece: 0, rot: 0, bg: "", mk: "", shown: false });
   }
   return cells;
 }
@@ -2714,13 +2909,18 @@ function paintBoard(cells, pos, flipped, selected, legal, last, hint, checkSq, d
     var sq = rank * 16 + file;
     var c = cells[i];
     var light = ((rank + file) % 2 === 1);
-    c.el.style.backgroundColor = light ? '#ffffff' : '#c9c9c9';
+    var bg = light ? '#ffffff' : '#d8d8d8';
+    if (c.bg !== bg) { c.bg = bg; c.el.style.backgroundColor = bg; }
 
     var p = pos.board[sq];
     if (c.piece !== p) {
       c.piece = p;
-      if (p) { c.img.src = PIECE_SRC[p]; c.img.style.display = 'block'; }
-      else { c.img.style.display = 'none'; }
+      if (p) {
+        c.img.src = PIECE_SRC[p];
+        if (!c.shown) { c.shown = true; c.img.style.display = 'block'; }
+      } else if (c.shown) {
+        c.shown = false; c.img.style.display = 'none';
+      }
     }
     var rot = (rotateTopColor >= 0 && p && pieceColor(p) === rotateTopColor) ? 1 : 0;
     if (c.rot !== rot) {
@@ -2741,7 +2941,7 @@ function paintBoard(cells, pos, flipped, selected, legal, last, hint, checkSq, d
     else if (checkSq >= 0 && sq === checkSq) mk += ' mk-check';
     else if (hint && (sq === hint.f || sq === hint.t)) mk += ' mk-hint';
     else if (last && (sq === last.f || sq === last.t)) mk += ' mk-last';
-    c.mark.className = mk;
+    if (c.mk !== mk) { c.mk = mk; c.mark.className = mk; }
 
   }
 }
@@ -2750,8 +2950,11 @@ function renderFaceCoords(flipped) {
   var rb = byId('rankLabelsR'), fb = byId('fileLabelsT');
   if (!rb || !fb) return;
   var show = isFaceCoords();
+  var key = (show ? '1' : '0') + '-' + (flipped ? 'f' : 'n');
+  if (rb.getAttribute('data-k') === key) return;
   rb.style.display = show ? 'block' : 'none';
   fb.style.display = show ? 'block' : 'none';
+  rb.setAttribute('data-k', key);
   if (!show) return;
   var rh = '', r, rank, fh = '', f, file;
   for (r = 0; r < 8; r++) {
@@ -2920,8 +3123,11 @@ function renderMoves() {
   if (!box) return;
   if (!GAME.hist.length) {
     var empty = '<span style="font-size:11px">尚未走子</span>';
-    box.innerHTML = empty;
-    if (mb) mb.innerHTML = empty;
+    if (renderMoves.last !== empty) {
+      renderMoves.last = empty;
+      box.innerHTML = empty;
+      if (mb) mb.innerHTML = empty;
+    }
     return;
   }
   var out = '', i;
@@ -2930,9 +3136,12 @@ function renderMoves() {
     out += GAME.hist[i].san + ' ';
     if (i % 2 === 1) out += '<br>';
   }
-  box.innerHTML = out;
-  if (mb) mb.innerHTML = out;
-  box.scrollTop = 9999;
+  if (renderMoves.last !== out) {
+    renderMoves.last = out;
+    box.innerHTML = out;
+    if (mb) mb.innerHTML = out;
+    box.scrollTop = 9999;
+  }
 }
 
 function renderBoard() {
@@ -2981,16 +3190,24 @@ function renderHands() {
     if (!hasBtn) html += '<span class="handEmpty">暂无（吃子后进手里）</span>';
     html += '</div>';
   }
-  row.innerHTML = html;
-  var btns = row.getElementsByTagName('button'), k;
+  if (renderHands.last !== html) {
+    renderHands.last = html;
+    row.innerHTML = html;
+    var freshBtns = row.getElementsByTagName('button'), q;
+    for (q = 0; q < freshBtns.length; q++) {
+      freshBtns[q].onclick = (function (type) {
+        return function () { selectHand(type); };
+      })(parseInt(freshBtns[q].getAttribute('data-t'), 10));
+    }
+  }
+  var btns = row.getElementsByTagName('button'), k, dis;
   for (k = 0; k < btns.length; k++) {
-    btns[k].disabled = (pos.side !== parseInt(btns[k].getAttribute('data-h'), 10)) ||
+    dis = (pos.side !== parseInt(btns[k].getAttribute('data-h'), 10)) ||
       GAME.thinking || !!GAME.result;
-    btns[k].onclick = (function (type) {
-      return function () { selectHand(type); };
-    })(parseInt(btns[k].getAttribute('data-t'), 10));
+    if (btns[k].disabled !== dis) btns[k].disabled = dis;
   }
 }
+
 
 function selectHand(type) {
   if (!GAME.pos || GAME.pos.variant !== VAR_CRAZY) return;
@@ -3328,8 +3545,7 @@ function showPanel(html) {
 
 function hidePanel() {
   var p = byId('actionPanel');
-  if (p) { p.style.display = 'none'; p.innerHTML = ''; }
-  fitScreen();
+  if (p && p.style.display !== 'none') { p.style.display = 'none'; p.innerHTML = ''; }
 }
 
 function closePanel() {
@@ -4065,9 +4281,9 @@ function initGame() {
    ============================================================ */
 var PRAC = {
   opIdx: 0, lineIdx: 0, opSide: 0, opMode: 0,
-  egIdx: 0,
+  egIdx: 0, egMode: 0,
   active: null, saved: null, seq: 0, msg: '',
-  prog: { pz: { elo: 1200, solved: 0, failed: 0, recent: [] }, op: {}, opl: {}, eg: {} }
+  prog: { pz: { elo: 1200, solved: 0, failed: 0, recent: [] }, op: {}, opl: {}, eg: {}, egl: {} }
 };
 var PRAC_KEY = 'kchess_practice_v1';
 
@@ -4088,6 +4304,7 @@ function loadPracticeProgress() {
       PRAC.prog.op = o.op || {};
       PRAC.prog.opl = o.opl || {};
       PRAC.prog.eg = o.eg || {};
+      PRAC.prog.egl = o.egl || {};
     }
   } catch (e) {}
 }
@@ -4558,6 +4775,68 @@ function renderOpeningSetup() {
   fitScreen();
 }
 
+
+/* ---------- 残局分步引导（学习模式） ---------- */
+var EG_GUIDE = [
+  { intro: "收小盒子：后与王配合，先把黑王逼到边线，再贴脸将杀",
+    steps: ["用后切断退路，把黑王压到边线", "白王逐步靠近，与黑王保持马步距离", "白王护住后，走到将杀位置"],
+    warn: "小心别把黑王逼成逼和，留一个逃格" },
+  { intro: "王先靠近形成对王，车在另一条线逐行压缩",
+    steps: ["先把白王走到黑王正面（对王）", "车守住横线，不让黑王往回退", "逐行缩小，最后由王护车将杀"],
+    warn: "别让黑王贴近车，保持安全距离" },
+  { intro: "两象并排推进，把黑王赶向角上，己王跟上",
+    steps: ["两象走相邻斜线，封住一侧", "白王跟上，与黑王保持马步", "把黑王逼到角上，由象完成将杀"],
+    warn: "两象尽量并排，别互相挡路" },
+  { intro: "白象在黑格：先把黑王逼向黑格角（a8 或 h1）",
+    steps: ["王与象配合，把黑王赶向同色角", "马补上象管不到的格子", "锁死角落，用象将杀"],
+    warn: "逼到异色角将无法将杀，须改道同色角" },
+  { intro: "白王在前开路，兵一路向前升变",
+    steps: ["先顶兵，白王挡住黑王靠近兵", "保持白王在兵前方", "兵到底线升变为后"],
+    warn: "别让黑王抢到兵前的关键格" },
+  { intro: "你执黑：抢在白兵之前，用对王正面顶住",
+    steps: ["黑王先占 e7/e8，挡住白王", "白王进到哪条线，黑王就对王顶住", "白兵到 e6 时，正面拦截"],
+    warn: "绝不能让白王先占 e6" },
+  { intro: "卢塞纳搭桥：车到第四横线挡住侧翼将军",
+    steps: ["白车先走到第四横线（如 Re4）", "白王沿 d7–e6–d6 绕出去", "被将军时用第四横线的车垫住，推兵升变"],
+    warn: "第四横线是搭桥关键，别急着动车" },
+  { intro: "菲利多尔守和：车守第六横线，王占升变格",
+    steps: ["黑车在第六横线巡逻，挡住白王", "白兵推到 e6 时，车沉底线从背后将军", "继续巡逻撑满回合即守和"],
+    warn: "别离开第六横线，也别让白王压上来" }
+];
+
+function egStage(s) {
+  var g = EG_GUIDE[s.idx];
+  if (!g || !g.steps || !g.steps.length) return '';
+  var n = g.steps.length;
+  var each = Math.max(2, Math.ceil((s.eg.max * 2) / n));
+  var k = Math.floor(s.plies / each);
+  if (k >= n) k = n - 1;
+  return g.steps[k];
+}
+function egMoveSan(m) {
+  var tmp = clonePosition(GAME.pos), list = GAME.legal;
+  var san = moveToSan(tmp, m, list);
+  return san;
+}
+function egHintMove(s) {
+  var res = null;
+  try { res = searchPosition(clonePosition(GAME.pos), 3, 240); } catch (e) { res = null; }
+  return res && res.best ? res.best.move : null;
+}
+function egGuide(s, afterOpp) {
+  if (!PRAC.active || PRAC.active !== s || CUR_VIEW !== 'game' || s.done) return;
+  var g = EG_GUIDE[s.idx];
+  if (s.mode !== 'learn' || !g) { GAME.hint = null; return; }
+  var mv = egHintMove(s);
+  s.hint = mv;
+  GAME.hint = mv;
+  var lead = afterOpp ? ('对手 ' + (s.lastSan || '应着') + '。') : '';
+  var san = mv ? egMoveSan(mv) : '';
+  var tip = san ? ('建议 ' + san + '：' + egStage(s)) : egStage(s);
+  PRAC.msg = lead + tip;
+  renderAll();
+}
+
 /* ---------- 残局 ---------- */
 function egGoalText(eg) {
   if (eg.goal === 'mate') return '将杀' + colorName(1 - eg.you);
@@ -4579,7 +4858,7 @@ function repCount(keys) {
   return n;
 }
 
-function startEndgame(idx) {
+function startEndgame(idx, mode) {
   var eg = ENDGAME_DATA[idx];
   if (!eg) return;
   var pos = parseFen(eg.fen);
@@ -4587,6 +4866,7 @@ function startEndgame(idx) {
   pos.variant = 0;
   var s = {
     type: 'endgame', idx: idx, eg: eg, you: eg.you,
+    mode: mode || 'test', hint: null, lastSan: '', wrong: 0,
     plies: 0, busy: false, done: false, result: null,
     keys: [posKey(pos)]
   };
@@ -4598,6 +4878,8 @@ function startEndgame(idx) {
     s.busy = true;
     renderAll();
     scheduleEndgameEngine(s, 420);
+  } else if (s.mode === 'learn') {
+    egGuide(s, false);
   }
 }
 
@@ -4613,12 +4895,16 @@ function scheduleEndgameEngine(s, delay) {
       if (raw.length) mv = raw[Math.floor(Math.random() * raw.length)];
     }
     if (mv) {
+      if (s.mode === 'learn') s.lastSan = egMoveSan(mv);
       practiceApply(mv);
       s.plies++;
       s.keys.push(posKey(GAME.pos));
     }
     s.busy = false;
-    if (!endgameCheck(s)) renderAll();
+    if (!endgameCheck(s)) {
+      if (s.mode === 'learn') egGuide(s, true);
+      else renderAll();
+    }
   }, delay);
 }
 
@@ -4627,10 +4913,16 @@ function endgameResult(s, win, reason) {
   s.done = true;
   s.result = { title: win ? '目标达成' : '未完成', sub: reason };
   PRAC.msg = (win ? '达成：' : '未达成：') + reason;
-  if (win && !PRAC.prog.eg[s.idx]) {
-    PRAC.prog.eg[s.idx] = 1;
-    savePracticeProgress();
+  GAME.hint = null;
+  s.hint = null;
+  var changed = false;
+  if (win && s.mode === 'learn' && !PRAC.prog.egl[s.idx]) {
+    PRAC.prog.egl[s.idx] = 1; changed = true;
   }
+  if (win && s.mode !== 'learn' && !PRAC.prog.eg[s.idx]) {
+    PRAC.prog.eg[s.idx] = 1; changed = true;
+  }
+  if (changed) savePracticeProgress();
   renderAll();
 }
 
@@ -4676,6 +4968,18 @@ function endgameCheck(s) {
 function endgameUserMove(m) {
   var s = PRAC.active;
   if (!s || s.type !== 'endgame' || s.busy || s.done) return;
+  if (s.mode === 'learn' && s.hint && uciOfMove(m) !== uciOfMove(s.hint)) {
+    s.wrong++;
+    GAME.selected = -1;
+    var g = EG_GUIDE[s.idx];
+    PRAC.msg = '建议 ' + (s.hint ? egMoveSan(s.hint) : '') + '：' + egStage(s) +
+      (g ? '（' + g.warn + '）' : '');
+    GAME.hint = s.hint;
+    renderAll();
+    return;
+  }
+  GAME.hint = null;
+  s.hint = null;
   practiceApply(m);
   s.plies++;
   s.keys.push(posKey(GAME.pos));
@@ -4693,22 +4997,32 @@ function endgameUserMove(m) {
 function renderEndgameSetup() {
   var i, html = '<div class="pickGrid">';
   for (i = 0; i < ENDGAME_DATA.length; i++) {
-    var eg = ENDGAME_DATA[i], ok = !!PRAC.prog.eg[i];
+    var eg = ENDGAME_DATA[i];
+    var ok = !!PRAC.prog.eg[i], learned = !!PRAC.prog.egl[i];
     html += '<button class="pickItem egItem' + (i === PRAC.egIdx ? ' done' : '') + '" id="egi' + i + '">' +
-      '<b>' + eg.name + '</b>　' + eg.stars + ' 星' + (ok ? '　已过' : '') +
+      '<b>' + eg.name + '</b>　' + eg.stars + ' 星' + (learned ? '　已学' : '') + (ok ? '　已过' : '') +
       '<br>' + egGoalText(eg) + '</button>';
   }
   html += '</div><div class="clr"></div>';
   var cur = ENDGAME_DATA[PRAC.egIdx] || ENDGAME_DATA[0];
   if (!cur) return;
+  html += '<div class="selRow"><div class="selLabel">方式</div>' +
+    '<button class="selChip' + (PRAC.egMode === 0 ? ' on' : '') + '" id="ega0">学习引导</button>' +
+    '<button class="selChip' + (PRAC.egMode === 1 ? ' on' : '') + '" id="ega1">自主检验</button></div><div class="clr"></div>';
   html += '<div class="pickDesc"><b>' + cur.name + '</b><br>' + cur.desc +
-    '<br><b>思路</b>：' + cur.tip + '</div>';
-  html += '<button class="btn w400" id="egGo">开始练习</button><div class="clr"></div>';
+    '<br><b>思路</b>：' + cur.tip +
+    (PRAC.egMode === 0 && EG_GUIDE[PRAC.egIdx] ? '<br><b>引导</b>：' + EG_GUIDE[PRAC.egIdx].intro : '') + '</div>';
+  html += '<div class="pickNote">' + (PRAC.egMode === 0
+    ? '学习引导：每步高亮推荐着法并给出分阶段提示，走错会告诉正确着法与常见误区；走完记「已学」。'
+    : '自主检验：不给提示，自己按目标完成定式；达成记「已过」。') + '进度存在本机。</div>';
+  html += '<button class="btn w400" id="egGo">' + (PRAC.egMode === 0 ? '开始学习引导' : '开始自主检验') + '</button><div class="clr"></div>';
   byId('egBody').innerHTML = html;
   for (i = 0; i < ENDGAME_DATA.length; i++) {
     (function (n) { byId('egi' + n).onclick = function () { PRAC.egIdx = n; renderEndgameSetup(); }; })(i);
   }
-  byId('egGo').onclick = function () { startEndgame(PRAC.egIdx); };
+  byId('ega0').onclick = function () { PRAC.egMode = 0; renderEndgameSetup(); };
+  byId('ega1').onclick = function () { PRAC.egMode = 1; renderEndgameSetup(); };
+  byId('egGo').onclick = function () { startEndgame(PRAC.egIdx, PRAC.egMode === 0 ? 'learn' : 'test'); };
   fitScreen();
 }
 
@@ -4777,10 +5091,9 @@ function renderPureBar() {
       if (a.result) s2 = a.result.sub;
       else s2 = '第 ' + (a.step + 1) + '/' + a.total + ' 步' + (PRAC.msg ? ' · ' + PRAC.msg : '');
     } else if (a.type === 'endgame') {
-      main = a.eg.name + (a.result ? ' · ' + a.result.title : '');
-      s2 = (a.result ? a.result.sub + ' · 已用 ' + a.plies + '/' + (a.eg.max * 2) + ' 半回合'
-            : '目标：' + egGoalText(a.eg) + ' · ' + a.plies + '/' + (a.eg.max * 2) + ' 半回合' +
-              (PRAC.msg ? ' · ' + PRAC.msg : ''));
+      main = a.eg.name + (a.mode === 'learn' ? ' · 引导' : '') + (a.result ? ' · ' + a.result.title : '');
+      if (a.result) s2 = a.result.sub + ' · 已用 ' + a.plies + '/' + (a.eg.max * 2) + ' 半回合';
+      else s2 = (PRAC.msg || ('目标：' + egGoalText(a.eg))) + ' · ' + a.plies + '/' + (a.eg.max * 2) + ' 半回合';
     }
   } else if (GAME.result) {
     main = GAME.result.title;
@@ -4801,11 +5114,17 @@ function renderIcons() {
   var bar = byId('pureIcons');
   if (!bar) return;
   var show = !PRAC.active;
-  bar.style.display = show ? 'block' : 'none';
+  if (bar.style.display !== (show ? 'block' : 'none')) bar.style.display = show ? 'block' : 'none';
   if (!show) return;
-  byId('ibUndo').disabled = (GAME.hist.length === 0 || GAME.thinking);
-  byId('ibPause').disabled = (!SET.clockOn || !!GAME.result);
-  byId('ibPauseG').innerHTML = CLK.run ? '停' : '续';
+  var u = byId('ibUndo'), p = byId('ibPause'), ic = byId('ibClockIco');
+  var ud = (GAME.hist.length === 0 || GAME.thinking);
+  if (u.disabled !== ud) u.disabled = ud;
+  var pd = (!SET.clockOn || !!GAME.result);
+  if (p.disabled !== pd) p.disabled = pd;
+  if (ic) {
+    var cls = CLK.run ? 'ico ico-clock' : 'ico ico-clock paused';
+    if (ic.className !== cls) ic.className = cls;
+  }
 }
 
 function bindExtra() {
@@ -5012,14 +5331,25 @@ function toggleCastle(bit) {
   renderEditor();
 }
 
+/* 检测 offsetWidth 是否已为未缩放布局尺寸，避免重设 zoom=1 造成整页闪烁 */
+var FIT_RAW = (function () {
+  var app = byId('app'), z, a, b;
+  if (!app) return true;
+  z = app.style.zoom;
+  app.style.zoom = 1; a = app.offsetWidth;
+  app.style.zoom = 1.05; b = app.offsetWidth;
+  app.style.zoom = z;
+  return a === b;
+})();
+
 function fitScreen() {
   var app = byId('app');
   if (!app) return;
-  /* 先回到 1:1 量当前视图的真实内容，再按视口等比缩放；
-     这样模式栏、分析面板、设置页变高时也不会顶出屏幕。 */
-  app.style.zoom = 1;
-  var sw = Math.max(app.scrollWidth || 0, app.offsetWidth || 0);
-  var sh = Math.max(app.scrollHeight || 0, app.offsetHeight || 0);
+  var cur = parseFloat(app.style.zoom);
+  if (!(cur > 0)) cur = 1;
+  var factor = FIT_RAW ? 1 : cur;
+  var sw = Math.max(app.scrollWidth || 0, app.offsetWidth || 0) / factor;
+  var sh = Math.max(app.scrollHeight || 0, app.offsetHeight || 0) / factor;
   var w = window.innerWidth || document.documentElement.clientWidth || 568;
   var h = window.innerHeight || document.documentElement.clientHeight || 660;
   if (screen && screen.width && screen.width < w) w = screen.width;
@@ -5028,8 +5358,9 @@ function fitScreen() {
   var sy = (h - 2) / (sh || 660);
   var s = sx < sy ? sx : sy;
   if (!(s > 0)) s = 1;
-  /* 留 1% 余量，避免老浏览器取整后多出 1px 滚动条 */
-  app.style.zoom = s * 0.99;
+  s = s * 0.99;
+  /* 比例未变化就不碰 zoom：走子时画面其他部分完全不动 */
+  if (Math.abs(s - cur) > 0.004) app.style.zoom = s;
 }
 
 function init() {
