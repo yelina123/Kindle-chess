@@ -231,6 +231,7 @@ button[disabled] {
 }
 .trow .btn.last { margin-right: 0; }
 .trow .btn.w2 { width: 268px; }
+.trow.five .btn { width: 107px; letter-spacing: 0; }
 .btn.off { border-style: dashed; }
 
 /* ---------- 无棋钟 / 回看 / 分析 ---------- */
@@ -333,6 +334,13 @@ button[disabled] {
 }
 #panelTitle { font-size: 15px; line-height: 22px; font-weight: bold; border-bottom: 1px solid #000; padding-bottom: 3px; }
 #panelBody { font-size: 11px; line-height: 17px; padding: 6px 0 2px 0; }
+#notationText {
+  width: 100%; height: 230px; font-size: 13px; line-height: 20px;
+  border: 1px solid #000; background: #fff; color: #000;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  padding: 6px; resize: none;
+}
+.expHint { font-size: 11px; line-height: 16px; margin-top: 5px; }
 #panelBtns { min-height: 44px; }
 #panelBtns .btn {
   float: left; height: 44px; font-size: 12px; margin: 4px 4px 0 0;
@@ -402,11 +410,12 @@ button[disabled] {
         <button id="btnUndo" type="button" class="btn">悔棋</button>
         <button id="btnLive" type="button" class="btn last">当前局面</button>
       </div>
-      <div class="trow">
+      <div class="trow five">
         <button id="btnAnalyse" type="button" class="btn">分析</button>
         <button id="btnHint" type="button" class="btn">提示</button>
         <button id="btnFlip" type="button" class="btn">翻转</button>
-        <button id="btnClock" type="button" class="btn last">棋钟</button>
+        <button id="btnClock" type="button" class="btn">棋钟</button>
+        <button id="btnExport" type="button" class="btn last">导出棋谱</button>
       </div>
       <div class="trow">
         <button id="btnNew" type="button" class="btn w2">新局 / 换模式</button>
@@ -1305,6 +1314,52 @@ function moveShort(pos, m) {
   var f2 = colOf(m.t) + 1, r2 = rowOf(m.t) + 1;
   return (p ? pieceName(p) : '') + f1 + ',' + r1 + '-' + f2 + ',' + r2;
 }
+
+/* ---------- 传统中文记谱 ---------- */
+var XQ_CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九'];
+function xqFileNo(color, col) { return color === RED ? 9 - col : col + 1; }
+function xqNum(color, n) { return color === RED ? (XQ_CN_NUM[n - 1] || String(n)) : String(n); }
+function xqRankLabel(same, idx, color) {
+  var n = same.length;
+  if (n === 2) { return idx === 0 ? '前' : '后'; }
+  if (n === 3) { return idx === 0 ? '前' : (idx === 1 ? '中' : '后'); }
+  if (n > 3) {
+    if (idx === 0) { return '前'; }
+    if (idx === n - 1) { return '后'; }
+    return '中' + (n > 4 ? xqNum(color, idx) : '');
+  }
+  return '';
+}
+function moveNotation(pos, m) {
+  var p = pos.board[m.f];
+  if (!p) { return moveShort(pos, m); }
+  var side = pieceColor(p), type = pieceType(p);
+  var fr = rowOf(m.f), fc = colOf(m.f), tr = rowOf(m.t), tc = colOf(m.t);
+  var same = [], i, sq;
+  for (i = 0; i < 90; i++) {
+    sq = pos.board[i];
+    if (sq && pieceColor(sq) === side && pieceType(sq) === type && colOf(i) === fc) { same.push(i); }
+  }
+  same.sort(function (a, b) { return side === RED ? rowOf(a) - rowOf(b) : rowOf(b) - rowOf(a); });
+  var idx = -1;
+  for (i = 0; i < same.length; i++) { if (same[i] === m.f) { idx = i; break; } }
+  var head = same.length > 1 && idx >= 0
+    ? xqRankLabel(same, idx, side) + pieceName(p)
+    : pieceName(p) + xqNum(side, xqFileNo(side, fc));
+  var act;
+  if (tr === fr) {
+    act = '平' + xqNum(side, xqFileNo(side, tc));
+  } else {
+    var forward = side === RED ? (tr < fr) : (tr > fr);
+    act = forward ? '进' : '退';
+    if (type === ADVISOR || type === ELEPHANT || type === HORSE) {
+      act += xqNum(side, xqFileNo(side, tc));
+    } else {
+      act += xqNum(side, Math.abs(tr - fr));
+    }
+  }
+  return head + act;
+}
 function fmtClock(ms) {
   if (ms < 0) ms = 0;
   var s = Math.floor(ms / 1000);
@@ -1539,7 +1594,7 @@ function renderStatus() {
   if (r) setText('noteText', r.reason);
   else if (review) setText('noteText', GAME.review === 0 ? '初始局面' : ('第' + GAME.review + '手 ' + GAME.hist[GAME.review - 1].san));
   else if (GAME.hintThinking) setText('noteText', '本地搜索');
-  else if (GAME.hintMove) setText('noteText', '建议 ' + moveShort(view, GAME.hintMove));
+  else if (GAME.hintMove) setText('noteText', '建议 ' + moveNotation(view, GAME.hintMove));
   else if (GAME.paused) setText('noteText', '已暂停');
   else if (GAME.thinking) setText('noteText', '本机引擎');
   else if (check) setText('noteText', '将军');
@@ -1583,11 +1638,11 @@ function renderClocks() {
   var cb = $('btnClock');
   if (cb) {
     if (onClk) {
-      cb.className = 'btn last';
+      cb.className = 'btn';
       cb.disabled = false;
       cb.innerHTML = '棋钟';
     } else {
-      cb.className = 'btn last off';
+      cb.className = 'btn off';
       cb.disabled = true;
       cb.innerHTML = '无限时';
     }
@@ -1620,14 +1675,14 @@ function renderMoves() {
   }
 }
 function syncIntroButtons() {
-  var ids = ['btnPrev', 'btnNext', 'btnUndo', 'btnLive', 'btnAnalyse', 'btnHint', 'btnFlip', 'btnClock'],
+  var ids = ['btnPrev', 'btnNext', 'btnUndo', 'btnLive', 'btnAnalyse', 'btnHint', 'btnFlip', 'btnClock', 'btnExport'],
       i;
   for (i = 0; i < ids.length; i++) {
     if ($(ids[i])) $(ids[i]).disabled = true;
   }
 }
 function enableGameButtons() {
-  var ids = ['btnPrev', 'btnNext', 'btnUndo', 'btnLive', 'btnAnalyse', 'btnHint', 'btnFlip'],
+  var ids = ['btnPrev', 'btnNext', 'btnUndo', 'btnLive', 'btnAnalyse', 'btnHint', 'btnFlip', 'btnClock', 'btnExport'],
       i;
   for (i = 0; i < ids.length; i++) {
     if ($(ids[i])) $(ids[i]).disabled = false;
@@ -1856,7 +1911,7 @@ function executeMove(m, byAI) {
   if (!flushClock()) { render(); return; }
   var side = GAME.pos.side;
   var before = { red: GAME.clocks.red, black: GAME.clocks.black };
-  var san = moveShort(GAME.pos, m);
+  var san = moveNotation(GAME.pos, m);
   var u = makeMove(GAME.pos, m);
   GAME.hist.push({
     m: m, u: u, san: san, side: side,
@@ -2135,13 +2190,13 @@ function showAnalysis(pos, res, prof, wall) {
   html += '<div class="anScore">红方视角 ' + scoreText(redScore) + '　深度 ' + res.depth + '</div>';
   html += '<div class="wrLab">红方胜率 ' + rp + '%　黑方 ' + bp + '%</div>';
   html += '<div class="wrWrap"><div class="wrFill" style="width:' + rp + '%"></div></div>';
-  if (res.best) html += '<div class="anBest">最佳着法　' + esc(moveShort(pos, res.best)) + '</div>';
+  if (res.best) html += '<div class="anBest">最佳着法　' + esc(moveNotation(pos, res.best)) + '</div>';
   var arr = res.results || [];
   for (i = 0; i < arr.length && i < 4; i++) {
     m = arr[i].m;
     sc = side === RED ? arr[i].s : -arr[i].s;
     html += '<div class="anLine">' + (i === 0 ? '首选' : ('候选' + i)) + '　' +
-      esc(moveShort(pos, m)) + '　' + scoreText(sc) + '</div>';
+      esc(moveNotation(pos, m)) + '　' + scoreText(sc) + '</div>';
   }
   html += '<div class="anSep"></div>';
   html += '<div class="anMeta">' + (GAME.review >= 0 ? ('回看局面 第 ' + GAME.review + ' 手') : '当前对局局面') +
@@ -2354,7 +2409,8 @@ function loadState() {
     }
     if (!m) return false;
     side = pos.side;
-    san = e.san || moveShort(pos, m);
+    /* 旧存档的坐标式着法在加载时统一升级为中文记谱 */
+    san = moveNotation(pos, m);
     u = makeMove(pos, m);
     hist.push({
       m: m, u: u, san: san, side: side,
@@ -2423,6 +2479,80 @@ function openPanel(title, body, buttons) {
 }
 function closePanel() {
   $('panel').style.display = 'none';
+}
+
+/* ---------- 棋谱与导出 ---------- */
+function notationResultText() {
+  if (!GAME.result) { return '对局进行中'; }
+  return GAME.result.title + (GAME.result.sub ? '（' + GAME.result.sub + '）' : '');
+}
+function gameNotationText() {
+  var arr = GAME.hist, lines = [], i, red, black;
+  for (i = 0; i < arr.length; i += 2) {
+    red = arr[i] ? arr[i].san : '';
+    black = arr[i + 1] ? arr[i + 1].san : '';
+    lines.push((i / 2 + 1) + '. ' + red + (black ? '  ' + black : ''));
+  }
+  var mode = GAME.mode === 'ai'
+    ? '人机对弈（执' + sideName(GAME.humanSide) + '，档位 ' + (GAME.level + 1) + '）'
+    : '线下双人';
+  var clock = SET.clockOn ? ('有棋钟 ' + Math.round(SET.base / 60) + ' 分 + ' + SET.inc + ' 秒') : '无棋钟';
+  return '中国象棋棋谱\n模式：' + mode + '\n计时：' + clock + '\n结果：' + notationResultText() +
+    '\n\n' + lines.join('\n') + '\n\nFEN：' + toFen(GAME.pos) + '\n';
+}
+function xqTriggerDownload(text, filename) {
+  try {
+    if (window.Blob && window.URL && window.URL.createObjectURL) {
+      var blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      var url = window.URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function () { try { window.URL.revokeObjectURL(url); } catch (e) {} }, 1000);
+      return true;
+    }
+  } catch (e) {}
+  try {
+    var a2 = document.createElement('a');
+    a2.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(text);
+    a2.download = filename;
+    document.body.appendChild(a2); a2.click(); document.body.removeChild(a2);
+    return true;
+  } catch (e2) { return false; }
+}
+function downloadNotationText() {
+  var txt = gameNotationText(), d = new Date();
+  var stamp = pad2(d.getMonth() + 1) + pad2(d.getDate()) + '-' + pad2(d.getHours()) + pad2(d.getMinutes());
+  var filename = '中国象棋棋谱-' + stamp + '.txt';
+  var ok = xqTriggerDownload(txt, filename);
+  var msg = $('notationMsg');
+  if (msg) { msg.textContent = ok ? '已发起下载：' + filename : '下载不可用，请点「复制 / 全选」后手动保存'; }
+}
+function copyNotationText() {
+  var ta = $('notationText'), msg = $('notationMsg'), ok = false;
+  if (ta) {
+    try {
+      ta.focus(); ta.select();
+      if (ta.setSelectionRange) { ta.setSelectionRange(0, ta.value.length); }
+    } catch (e) {}
+    try { ok = document.execCommand('copy'); } catch (e2) {}
+  }
+  if (msg) {
+    msg.textContent = ok ? '已复制到剪贴板，也可长按文本手动复制' : '已全选棋谱文本，请长按或点「复制」手动复制';
+  }
+}
+function openNotationPanel() {
+  var txt = gameNotationText();
+  var msg = '共 ' + GAME.hist.length + ' 手 · 中文记谱。可「复制 / 全选」后手动复制，或「下载 TXT」。';
+  openPanel('棋谱与导出',
+    '<textarea id="notationText" readonly="readonly"></textarea><div class="expHint" id="notationMsg">' + esc(msg) + '</div>',
+    [
+      { label: '复制 / 全选', fn: copyNotationText },
+      { label: '下载 TXT', fn: downloadNotationText },
+      { label: '关闭', cls: 'last', fn: closePanel }
+    ]);
+  var ta = $('notationText');
+  if (ta) { ta.value = txt; ta.scrollTop = 0; }
 }
 function askNewGame() {
   openModeView();
@@ -2528,6 +2658,10 @@ function bindUI() {
     if (GAME.view !== 'game') return;
     if (!SET.clockOn) return;          /* 无限时：没有棋钟面板 */
     openClockPanel();
+  });
+  on($('btnExport'), 'click', function () {
+    if (GAME.view !== 'game') return;
+    openNotationPanel();
   });
   on($('btnHint'), 'click', doHint);
   on($('btnRules'), 'click', function () { showView('rules'); });

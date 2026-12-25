@@ -1567,13 +1567,19 @@ function evalSide(pos) {
 
 function nowMs() { return new Date().getTime(); }
 
-function orderMoves(moves, b) {
-  var i, m, s, arr = [];
+function orderMoves(moves, b, ttMove, ply, ctx) {
+  var i, m, s, arr = [], kl = ctx && ctx.killers ? ctx.killers[ply] : null;
   for (i = 0; i < moves.length; i++) {
     m = moves[i];
     s = 0;
-    if (m.cap) s = 1000 + MAT[typeOf(m.cap)] * 10 - MAT[typeOf(b[m.f])];
-    if (m.p) s += 800;
+    if (ttMove && m.f === ttMove.f && m.t === ttMove.t && (m.p || 0) === (ttMove.p || 0)) s = 20000;
+    else {
+      if (m.cap) s = 1000 + MAT[typeOf(m.cap)] * 10 - MAT[typeOf(b[m.f])];
+      if (m.p) s += 800;
+      if (!s && kl && kl[0] && kl[0].f === m.f && kl[0].t === m.t) s = 600;
+      else if (!s && kl && kl[1] && kl[1].f === m.f && kl[1].t === m.t) s = 500;
+      if (!s && ctx && ctx.hist) s += ctx.hist[(m.f << 7) | m.t] || 0;
+    }
     arr.push({ m: m, s: s });
   }
   arr.sort(function (a, c) { return c.s - a.s; });
@@ -1582,67 +1588,180 @@ function orderMoves(moves, b) {
   return out;
 }
 
+/* ---------- 有界置换表与搜索启发 ---------- */
+var TT = {}, TT_N = 0, TT_LIMIT = 60000;
+var TT_EXACT = 0, TT_LOWER = 1, TT_UPPER = 2;
+/* 根 alpha 收窄可再省约 5 倍节点，但会让被剪枝候选的分数变成上界；
+   默认关闭以保持候选分数精确（分析面板与 AI 随机选着都依赖这些分数）。 */
+var SEARCH_ROOT_ALPHA = false;
+
+function searchKey(pos) {
+  var k = posKey(pos) + '|' + (pos.variant || 0);
+  if (pos.variant === VAR_CRAZY) {
+    k += '|' + pos.hand[0].join(',') + '/' + pos.hand[1].join(',');
+  }
+  if (pos.variant === VAR_THREE) k += '|' + pos.checks[0] + ',' + pos.checks[1];
+  return k;
+}
+function ttPackScore(s, ply) {
+  if (s > MATE - 200) return s + ply;
+  if (s < -MATE + 200) return s - ply;
+  return s;
+}
+function ttUnpackScore(s, ply) {
+  if (s > MATE - 200) return s - ply;
+  if (s < -MATE + 200) return s + ply;
+  return s;
+}
+function ttStore(key, depth, score, flag, move) {
+  var old = TT[key];
+  if (old && old.d > depth && TT_N < TT_LIMIT && (TT_N & 7) !== 0) return;
+  if (!old) TT_N++;
+  TT[key] = { d: depth, s: score, f: flag, m: move };
+  if (TT_N > TT_LIMIT) { TT = {}; TT_N = 0; }
+}
+function newSearchCtx(budgetMs) {
+  var t = nowMs();
+  return { start: t, deadline: t + budgetMs, nodes: 0, aborted: false, killers: [], hist: [] };
+}
+function clearTT() { TT = {}; TT_N = 0; }
+
+var QSEARCH_MAX_PLY = 10;
+
 function qsearch(pos, alpha, beta, ply, ctx) {
   if ((ctx.nodes++ & 255) === 0 && nowMs() > ctx.deadline) { ctx.aborted = true; return 0; }
-  var stand = evalSide(pos);
-  if (stand >= beta) return beta;
-  if (stand > alpha) alpha = stand;
-  if (ply >= 4) return alpha;
-  var caps = orderMoves(genMoves(pos, true), pos.board);
-  var i, m, u, score;
-  for (i = 0; i < caps.length; i++) {
-    m = caps[i];
+  var chkB = inCheck(pos, pos.side);
+  if (!chkB) {
+    if (pos.variant === VAR_HILL && kingDistToHill(pos.king[pos.side]) === 0) return MATE - ply;
+    if (pos.variant === VAR_THREE && (pos.checks[0] >= 3 || pos.checks[1] >= 3)) {
+      return pos.checks[pos.side] >= 3 ? -MATE + ply : MATE - ply;
+    }
+    var stand = evalSide(pos);
+    if (stand >= beta) return beta;
+    if (stand > alpha) alpha = stand;
+    if (ply >= QSEARCH_MAX_PLY) return alpha;
+  } else if (ply >= QSEARCH_MAX_PLY) {
+    return evalSide(pos);
+  }
+  /* 被将军时必须考虑所有应将着法，不能只做 stand-pat 或只看吃子 */
+  var moves = orderMoves(genMoves(pos, !chkB), pos.board);
+  var i, m, u, score, legalCount = 0;
+  for (i = 0; i < moves.length; i++) {
+    m = moves[i];
     if (!isLegal(pos, m)) continue;
     u = makeMove(pos, m);
+    legalCount++;
     score = -qsearch(pos, -beta, -alpha, ply + 1, ctx);
     undoMove(pos, u);
     if (ctx.aborted) return 0;
     if (score >= beta) return beta;
     if (score > alpha) alpha = score;
   }
+  if (chkB && legalCount === 0) {
+    if (pos.variant === VAR_ANTI) return MATE - ply;
+    if (pos.variant === VAR_ATOMIC) return 0;
+    return -MATE + ply;
+  }
   return alpha;
 }
 
 function negamax(pos, depth, alpha, beta, ply, ctx) {
   if ((ctx.nodes++ & 255) === 0 && nowMs() > ctx.deadline) { ctx.aborted = true; return 0; }
-  if (depth <= 0) return qsearch(pos, alpha, beta, 0, ctx);
+  if (depth <= 0) return qsearch(pos, alpha, beta, ply, ctx);
 
-  var moves = orderMoves(genMoves(pos, false), pos.board);
-  var legalCount = 0, best = -INF, i, m, u, score;
+  var alpha0 = alpha, key = searchKey(pos), e = TT[key], ttMove = null;
+  if (e) {
+    ttMove = e.m;
+    if (e.d >= depth) {
+      var ts = ttUnpackScore(e.s, ply);
+      if (e.f === TT_EXACT) return ts;
+      if (e.f === TT_LOWER && ts > alpha) alpha = ts;
+      else if (e.f === TT_UPPER && ts < beta) beta = ts;
+      if (alpha >= beta) return ts;
+    }
+  }
+  var chkB = inCheck(pos, pos.side);
+  var moves = orderMoves(genMoves(pos, false), pos.board, ttMove, ply, ctx);
+  var legalCount = 0, best = -INF, bestMove = null, cutoff = false;
+  var i, m, u, score, quiet, givesCheck, red;
   for (i = 0; i < moves.length; i++) {
     m = moves[i];
     if (!isLegal(pos, m)) continue;
     u = makeMove(pos, m);
     legalCount++;
-    score = -negamax(pos, depth - 1, -beta, -alpha, ply + 1, ctx);
+    givesCheck = inCheck(pos, pos.side);
+    quiet = !m.cap && !m.p && !(m.flag & 1) && !chkB && !givesCheck;
+    if (legalCount === 1) {
+      score = -negamax(pos, depth - 1, -beta, -alpha, ply + 1, ctx);
+    } else {
+      /* LMR：仅对安静着法减层，且不减在将军/被将/吃子/升变/吃过路兵上 */
+      red = (quiet && depth >= 3 && legalCount >= 4) ? (legalCount >= 8 && depth >= 5 ? 2 : 1) : 0;
+      score = -negamax(pos, depth - 1 - red, -alpha - 1, -alpha, ply + 1, ctx);
+      if (!ctx.aborted && score > alpha && (red > 0 || score < beta)) {
+        score = -negamax(pos, depth - 1, -beta, -alpha, ply + 1, ctx);
+      }
+    }
     undoMove(pos, u);
     if (ctx.aborted) return 0;
-    if (score > best) best = score;
+    if (score > best) { best = score; bestMove = m; }
     if (score > alpha) alpha = score;
-    if (alpha >= beta) break;
+    if (alpha >= beta) {
+      cutoff = true;
+      if (quiet) {
+        if (!ctx.killers[ply]) ctx.killers[ply] = [null, null];
+        if (!ctx.killers[ply][0] || ctx.killers[ply][0].f !== m.f || ctx.killers[ply][0].t !== m.t) {
+          ctx.killers[ply][1] = ctx.killers[ply][0];
+          ctx.killers[ply][0] = m;
+        }
+        var hi = (m.f << 7) | m.t;
+        ctx.hist[hi] = (ctx.hist[hi] || 0) + depth * depth;
+      }
+      break;
+    }
   }
   if (legalCount === 0) {
     if (pos.variant === VAR_ANTI) return MATE - ply;
     if (pos.variant === VAR_ATOMIC) return 0;
     return inCheck(pos, pos.side) ? -MATE + ply : 0;
   }
+  ttStore(key, depth, ttPackScore(best, ply), cutoff ? TT_LOWER : (best <= alpha0 ? TT_UPPER : TT_EXACT), bestMove);
   return best;
 }
 
 /* 根节点搜索：逐深度迭代，返回每个根的分数，便于显示候选着法 */
 function searchPosition(pos, maxDepth, budgetMs) {
-  var ctx = { start: nowMs(), deadline: nowMs() + budgetMs, nodes: 0, aborted: false };
+  clearTT();
+  var ctx = newSearchCtx(budgetMs);
   var rootMoves = legalMoves(pos);
   if (!rootMoves.length) return { best: null, results: [], depth: 0, nodes: 0, time: 0, mate: false };
   var bestList = null, completed = 0, d, i, m, u, score, results;
+  var rootAlpha = -INF;
   for (d = 1; d <= maxDepth; d++) {
     results = [];
+    /* 上一深度的最佳着法先搜，让根 alpha 尽早收窄 */
+    if (bestList && bestList.length) {
+      var rank = {}, order = [], k;
+      for (i = 0; i < bestList.length; i++) rank[bestList[i].move.f + ',' + bestList[i].move.t + ',' + (bestList[i].move.p || 0)] = i;
+      for (i = 0; i < rootMoves.length; i++) {
+        m = rootMoves[i];
+        k = rank[m.f + ',' + m.t + ',' + (m.p || 0)];
+        order.push({ m: m, k: k === undefined ? 9999 : k });
+      }
+      order.sort(function (a, b) { return a.k - b.k; });
+      for (i = 0; i < order.length; i++) rootMoves[i] = order[i].m;
+    }
+    rootAlpha = -INF;
     for (i = 0; i < rootMoves.length; i++) {
       m = rootMoves[i];
       u = makeMove(pos, m);
-      score = -negamax(pos, d - 1, -INF, INF, 1, ctx);
+      score = -negamax(pos, d - 1, -INF, SEARCH_ROOT_ALPHA ? -rootAlpha : INF, 1, ctx);
+      /* 超过当前根最佳时用全窗口重搜，保证最佳着法分数精确 */
+      if (SEARCH_ROOT_ALPHA && !ctx.aborted && score > rootAlpha && rootAlpha > -INF) {
+        score = -negamax(pos, d - 1, -INF, INF, 1, ctx);
+      }
       undoMove(pos, u);
       if (ctx.aborted) break;
+      if (score > rootAlpha) rootAlpha = score;
       results.push({ move: m, score: score });
     }
     if (ctx.aborted) {
