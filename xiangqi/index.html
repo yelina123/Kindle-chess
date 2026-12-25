@@ -208,7 +208,7 @@ button[disabled] {
 }
 #moves {
   height: 226px; border-top: 1px solid #000; padding: 3px 1px 0 1px;
-  overflow: hidden;
+  overflow-x: hidden; overflow-y: auto;
   -webkit-box-sizing: border-box; box-sizing: border-box;
 }
 #movesTitle {
@@ -216,8 +216,8 @@ button[disabled] {
   border-bottom: 1px solid #000; margin-bottom: 2px;
 }
 .mv {
-  font-size: 8px; line-height: 11px;
-  white-space: nowrap; overflow: hidden;
+  font-size: 11px; line-height: 15px;
+  white-space: normal; overflow: hidden;
   font-family: "Songti SC", "STSong", "SimSun", serif;
 }
 .mv.ai { font-style: italic; }
@@ -1602,14 +1602,22 @@ function renderMoves() {
     setHTML('moveList', '点选棋子开始');
     return;
   }
-  from = cur > 14 ? cur - 14 : 0;
-  if (from > arr.length - 15) from = Math.max(0, arr.length - 15);
-  for (i = from; i < arr.length; i++) {
+  from = 0;
+  for (i = from; i < cur; i++) {
     html += '<div class="mv' + (arr[i].ai ? ' ai' : '') + '">' +
       (review && i + 1 === cur ? '&gt; ' : '') +
       (i + 1) + '.' + sideMark(arr[i].side) + ' ' + esc(arr[i].san) + '</div>';
   }
   setHTML('moveList', html);
+  var box = $('moves');
+  if (box) {
+    var list = $('moveList');
+    if (!review) box.scrollTop = box.scrollHeight;
+    else if (list) {
+      var active = list.getElementsByTagName('div');
+      if (active.length) box.scrollTop = active[active.length - 1].offsetTop;
+    }
+  }
 }
 function syncIntroButtons() {
   var ids = ['btnPrev', 'btnNext', 'btnUndo', 'btnLive', 'btnAnalyse', 'btnHint', 'btnFlip', 'btnClock'],
@@ -2624,6 +2632,8 @@ function init() {
     SET.level = GAME.level;
   }
   GAME.view = 'game';
+  /* 恢复有效存档时直接显示对局；无存档仍显示介绍页。 */
+  if (loaded) GAME.intro = false;
   hideViews();
   $('viewGame').className = '';
   positionCells();
