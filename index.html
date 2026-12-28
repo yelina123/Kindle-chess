@@ -5,6 +5,547 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Kindle 棋类 · 国际象棋 / 中国象棋</title>
 <style>
+#ic-root .clr { clear: both; height: 0; line-height: 0; font-size: 0; }
+#ic-root #ic-app { width: 584px; margin: 0 auto; padding: 10px 0 16px 0; }
+#ic-root #ic-hdr { height: 44px; border-bottom: 2px solid #000; margin-bottom: 10px; position: relative; }
+#ic-root #ic-logo { position: absolute; left: 0; top: 3px; width: 32px; height: 32px; }
+#ic-root #ic-hdr h1 { margin: 0 0 0 40px;
+  font: normal 27px/34px Georgia, "Songti SC", "Times New Roman", serif;
+  letter-spacing: 2px; }
+#ic-root #ic-hdrSub { position: absolute; right: 0; top: 7px;
+  font-size: 12px; line-height: 16px; text-align: right; }
+#ic-root #ic-mainRow { height: 482px; }
+#ic-root #ic-boardSide { float: left; width: 480px; height: 482px; position: relative; }
+#ic-root #ic-rankLabels { position: absolute; left: 0; top: 15px; width: 14px; height: 448px; }
+#ic-root #ic-rankLabelsR { position: absolute; left: 466px; top: 15px; width: 14px; height: 448px; display: none; }
+#ic-root #ic-fileLabelsT { position: absolute; left: 16px; top: 0; width: 448px; height: 14px; display: none; }
+#ic-root #ic-board { position: absolute; left: 14px; top: 14px; width: 448px; height: 448px; border: 2px solid #000; }
+#ic-root #ic-fileLabels { position: absolute; left: 16px; top: 468px; width: 448px; height: 14px; }
+#ic-root #ic-handRow { display: none; height: 44px; margin-top: 4px; border-top: 1px solid #000; padding-top: 4px; font-size: 12px; }
+#ic-root .handBox { float: left; width: 244px; height: 38px; }
+#ic-root .handLab { float: left; width: 20px; line-height: 38px; font-size: 12px; }
+#ic-root .handBtn { float: left; width: 46px; height: 38px; margin-right: 2px; border: 1px solid #000; background: #fff; position: relative; }
+#ic-root .handBtn.on { background: #000; }
+#ic-root .handBtn img { position: absolute; left: 2px; top: 2px; width: 22px; height: 22px; }
+#ic-root .handBtn span { position: absolute; right: 2px; bottom: 0; font-size: 12px; line-height: 13px; }
+#ic-root .handBtn[disabled] { border-color: #bbb; opacity: 0.45; }
+#ic-root .handEmpty { float: left; font-size: 12px; line-height: 38px; color: #666; }
+#ic-root .cell { position: absolute; width: 56px; height: 56px; overflow: hidden; }
+#ic-root .cell img { position: absolute; left: 3px; top: 3px; width: 50px; height: 50px; }
+#ic-root .mark { position: absolute; left: 0; top: 0; width: 56px; height: 56px; }
+#ic-root .mk-sel { left: 0; top: 0; width: 48px; height: 48px; border: 4px solid #000; }
+#ic-root .mk-check { left: 0; top: 46px; width: 56px; height: 10px; background: #000; }
+#ic-root .mk-last { left: 1px; top: 1px; width: 50px; height: 50px; border: 2px dotted #000; }
+#ic-root .mk-dot { left: 23px; top: 23px; width: 10px; height: 10px; background: #000; }
+#ic-root .mk-ring { left: 18px; top: 18px; width: 16px; height: 16px; border: 3px solid #000; }
+#ic-root .mk-hint { left: 2px; top: 2px; width: 48px; height: 48px; border: 3px dashed #000; }
+#ic-root .clab { position: absolute; left: 0; width: 14px; height: 56px; line-height: 56px; text-align: center; font-size: 12px; }
+#ic-root .flab { position: absolute; top: 0; width: 56px; height: 14px; line-height: 14px; text-align: center; font-size: 12px; }
+#ic-root #ic-panelSide { float: left; width: 96px; margin-left: 6px; }
+#ic-root .clock { border: 1px solid #000; height: 58px; margin-bottom: 8px; }
+#ic-root .clabel { height: 17px; line-height: 17px; padding-left: 5px;
+  background: #000; color: #fff; font-size: 12px; }
+#ic-root .ctime { height: 41px; line-height: 41px; text-align: center;
+  font: bold 27px "Courier New", Courier, monospace; }
+#ic-root .clock.on .ctime { background: #000; color: #fff; }
+#ic-root #ic-statusBox { border-top: 1px solid #000; padding-top: 0; }
+#ic-root #ic-modeText { height: 20px; line-height: 20px; margin-bottom: 3px;
+  background: #000; color: #fff; font-size: 12px; text-align: center; }
+#ic-root #ic-turnText { font-size: 14px; font-weight: bold; line-height: 18px; }
+#ic-root #ic-metaText { font-size: 12px; line-height: 16px; }
+#ic-root #ic-noteText { font-size: 12px; line-height: 16px; height: 13px; font-weight: bold; }
+#ic-root #ic-btnPause { width: 94px; height: 40px; font-size: 12px; margin-top: 3px; }
+#ic-root #ic-movesHead { font-size: 12px; line-height: 17px; border-bottom: 1px solid #000; margin-top: 8px; }
+#ic-root #ic-movesBox { height: 140px; overflow-x: hidden; overflow-y: auto; font: 14px/19px Georgia, "Songti SC", serif; padding-top: 2px; }
+#ic-root #ic-hintBox { margin-top: 10px; border-top: 1px solid #000; padding-top: 3px; font-size: 12px; line-height: 12px; }
+#ic-root .btn { display: block; float: left;
+  height: 42px; line-height: 42px;
+  font-size: 15px; text-align: center;
+  background: #fff; color: #000; }
+#ic-root .btn:active { background: #000; color: #fff; }
+#ic-root .btn[disabled] { color: #999; border-color: #999; }
+#ic-root .btn.w135 { width: 135px; margin: 0 5px 6px 0; }
+#ic-root .btn.w270 { width: 270px; margin: 0 5px 6px 0; }
+#ic-root #ic-intro { display: none; height: 482px; border: 1px solid #000;
+  padding: 20px 18px 0 18px; -webkit-box-sizing: border-box; box-sizing: border-box; }
+#ic-root #ic-intro h3 { margin: 0 0 10px 0; font-size: 24px; line-height: 32px; letter-spacing: 2px;
+  font-weight: normal; font-family: Georgia, "Songti SC", "STSong", serif;
+  border-bottom: 2px solid #000; padding-bottom: 8px; }
+#ic-root #ic-intro p { margin: 0 0 9px 0; font-size: 12px; line-height: 19px; }
+#ic-root #ic-intro .big { font-size: 16px; line-height: 24px; font-weight: bold; margin: 14px 0 8px 0; }
+#ic-root #ic-intro .small { font-size: 12px; line-height: 17px; }
+#ic-root #ic-intro .tag { display: inline-block; border: 1px solid #000; padding: 0 5px; margin: 0 4px 4px 0; font-size: 12px; line-height: 18px; }
+#ic-root #ic-bTime { margin-right: 0; }
+#ic-root #ic-bSet { margin-right: 0; }
+#ic-root .btn.w182 { width: 182px; margin: 0 8px 6px 0; }
+#ic-root .btn.w90 { width: 90px;  margin: 0 8px 0 0; }
+#ic-root .btn.w120 { width: 120px; margin: 0 8px 0 0; }
+#ic-root .btn.w180 { width: 180px; margin: 0 8px 0 0; }
+#ic-root .trow { height: 48px; }
+#ic-root #ic-toolbar { clear: both; padding-top: 10px; height: 100px; }
+#ic-root #ic-actionPanel { clear: both; padding-top: 10px; min-height: 100px; }
+#ic-root .panel { border-top: 2px solid #000; padding-top: 7px; }
+#ic-root .ptitle { font-size: 13px; font-weight: bold; line-height: 40px; height: 40px; margin-bottom: 4px; }
+#ic-root .ptitle .pclose { float: right; width: 72px; height: 38px; line-height: 38px; font-size: 12px; font-weight: normal; }
+#ic-root .ptext { font-size: 12px; line-height: 17px; }
+#ic-root .prow { height: 50px; }
+#ic-root .pbtn { float: left; width: 72px; height: 54px; margin-right: 8px;
+  border: 1px solid #000; background: #fff; }
+#ic-root .pbtn img { width: 34px; height: 34px; display: block; margin: 2px auto 0 auto; }
+#ic-root .pbtn span { display: block; font-size: 12px; line-height: 12px; text-align: center; }
+#ic-root .pbtn.wide { width: 160px; }
+#ic-root .pbtn:active { background: #000; }
+#ic-root .anRow { font-size: 12px; line-height: 18px; }
+#ic-root .anScore { font: bold 24px/28px Georgia, serif; float: left; width: 96px; }
+#ic-root .anBest { float: left; width: 460px; font-size: 12px; line-height: 18px; }
+#ic-root .anStats { font-size: 12px; line-height: 16px; }
+#ic-root .anTitle { line-height: 18px; }
+#ic-root .anTitle .ptMain { display: block; font-size: 13px; line-height: 18px; }
+#ic-root .anTitle .ptSub { display: block; font-size: 12px; line-height: 11px; font-weight: normal; }
+#ic-root .wrBox { margin: 4px 0 2px 0; }
+#ic-root .wrLabels { font-size: 12px; line-height: 12px; }
+#ic-root .wrLabels .wrR { float: right; }
+#ic-root .wrBar { height: 12px; border: 1px solid #000; background: #fff; position: relative; margin-top: 2px; }
+#ic-root .wrFill { position: absolute; right: 0; top: 0; height: 10px; background: #000; }
+#ic-root #ic-editBoardSide { float: left; width: 466px; height: 468px; position: relative; }
+#ic-root #ic-editBoard { position: absolute; left: 14px; top: 0; width: 448px; height: 448px; border: 2px solid #000; }
+#ic-root #ic-erankLabels { position: absolute; left: 0; top: 2px; width: 14px; height: 448px; }
+#ic-root #ic-efileLabels { position: absolute; left: 16px; top: 454px; width: 448px; height: 14px; }
+#ic-root #ic-palette { float: left; width: 96px; margin-left: 6px; }
+#ic-root .pal { float: left; width: 38px; height: 38px;
+  border: 3px solid #fff; background: #fff; padding: 0;
+  margin: 0 2px 4px 0; }
+#ic-root .pal img { width: 28px; height: 28px; display: block; margin: 2px auto 0 auto; }
+#ic-root .pal.sel { border-color: #000; }
+#ic-root .pal.erase { font-size: 14px; line-height: 32px; text-align: center; }
+#ic-root #ic-editCtrl { clear: both; padding-top: 8px; }
+#ic-root .miniLabel { float: left; width: 34px; font-size: 12px; line-height: 42px; }
+#ic-root .tbtn { float: left; height: 42px; min-width: 38px; padding: 0 4px;
+  font-size: 13px; margin-right: 6px; }
+#ic-root .tbtn.on { background: #000; color: #fff; }
+#ic-root #ic-fenInput { float: left; width: 350px; height: 36px; line-height: 36px;
+  font-size: 16px; padding: 0 4px; border: 1px solid #000;
+  background: #fff; color: #000; }
+#ic-root #ic-edMsg { font-size: 12px; line-height: 17px; min-height: 15px; }
+#ic-root #ic-edRow3 { height: 48px; }
+#ic-root .vhead { height: 40px; border-bottom: 2px solid #000; margin-bottom: 8px; }
+#ic-root .vtitle { float: left; font: 20px/32px Georgia, "Songti SC", serif; }
+#ic-root .vback { float: right; width: 96px; height: 34px; line-height: 34px; font-size: 12px; }
+#ic-root .modeCards { padding-top: 2px; }
+#ic-root .modeCard { display: block; float: left; width: 284px; height: 68px;
+  padding: 0; border: 2px solid #000; background: #fff; color: #000;
+  text-align: left; }
+#ic-root .modeCard.on { background: #000; color: #fff; }
+#ic-root .modeCard .mcTitle { display: block; padding: 9px 10px 0 10px;
+  font: bold 18px/24px Georgia, "Songti SC", serif; }
+#ic-root .modeCard .mcDesc { display: block; padding: 2px 10px 0 10px; font-size: 12px; line-height: 17px; }
+#ic-root #ic-modeHuman { margin-right: 8px; }
+#ic-root #ic-modeCpu { margin-right: 0; }
+#ic-root #ic-modeCpuOpts { display: none; }
+#ic-root .mrow { height: 50px; margin-top: 8px; }
+#ic-root .mlabel { float: left; width: 78px; font-size: 12px; line-height: 44px; }
+#ic-root .mbtn { float: left; width: 90px; height: 44px; line-height: 44px;
+  font-size: 13px; margin-right: 5px; border: 1px solid #000; }
+#ic-root .mbtn.on { background: #000; color: #fff; }
+#ic-root #ic-ml4 { margin-right: 0; }
+#ic-root #ic-modeStart { width: 298px; height: 44px; line-height: 44px; margin-top: 10px; }
+#ic-root .mnote { font-size: 12px; line-height: 16px; margin-top: 4px; }
+#ic-root #ic-modeMsg { font-size: 12px; line-height: 17px; min-height: 15px; margin-top: 4px; }
+#ic-root .sect { border-top: 1px solid #000; padding: 6px 0 4px 0; }
+#ic-root .sectTitle { font-size: 12px; font-weight: bold; line-height: 16px; margin-bottom: 6px; }
+#ic-root .gbtn { float: left; width: 128px; height: 42px; line-height: 42px;
+  font-size: 14px; margin: 0 6px 6px 0; }
+#ic-root .gbtn.on { background: #000; color: #fff; }
+#ic-root .stepLabel { float: left; width: 86px; font-size: 12px; line-height: 42px; }
+#ic-root .stepBtn { float: left; width: 42px; height: 42px; font-size: 14px; margin-right: 6px; }
+#ic-root .stepVal { float: left; width: 66px; height: 42px; line-height: 42px; font: bold 20px Georgia, serif; text-align: center; }
+#ic-root .stepUnit { float: left; width: 36px; font-size: 12px; line-height: 42px; }
+#ic-root .note { font-size: 12px; line-height: 16px; }
+#ic-root .segRow { height: 46px; }
+#ic-root .segLabel { float: left; width: 96px; font-size: 12px; line-height: 42px; }
+#ic-root .segBtn { float: left; height: 42px; min-width: 54px; padding: 0 8px; font-size: 13px; margin-right: 6px; }
+#ic-root .segBtn.on { background: #000; color: #fff; }
+#ic-root .helpText { font-size: 12px; line-height: 16px; margin-top: 4px; }
+#ic-root .helpText b { font-weight: bold; }
+#ic-root #ic-viewHome { display:block; }
+#ic-root #ic-viewHome #ic-intro { display:block; height:auto; border:1px solid #000;
+  padding:12px 14px 10px 14px; margin:0 0 10px 0;
+  -webkit-box-sizing:border-box; box-sizing:border-box; }
+#ic-root #ic-viewHome #ic-intro h3 { font-size:22px; line-height:28px; margin-bottom:7px; padding-bottom:5px; }
+#ic-root #ic-viewHome #ic-intro p { font-size:12px; line-height:18px; margin:0 0 6px 0; }
+#ic-root #ic-viewHome #ic-intro p.small { font-size: 13px; line-height:16px; margin:0; color:#000; }
+#ic-root .homeBtn { float:left; height:46px; line-height:46px; margin:0 8px 8px 0; padding:0;
+  border:1px solid #000; background:#fff; color:#000;
+  font-size:16px; font-weight:bold; text-align:center; }
+#ic-root .homeBtn.big { width:580px; margin-right:0; font-size:18px; }
+#ic-root .homeBtn.third { width:188px; font-size:15px; }
+#ic-root .homeBtn.half { width:286px; font-size:15px; font-weight:normal; }
+#ic-root .homeBtn.last { margin-right:0; }
+#ic-root .homeBtn:active { background:#000; color:#fff; }
+#ic-root #ic-app.pure { width:500px; padding-top:4px; }
+#ic-root #ic-app.pure #ic-hdr { display:none; }
+#ic-root #ic-pureBar { width:480px; margin:0 auto 4px auto; height:42px; }
+#ic-root #ic-pureBack { float:left; width:78px; height:40px; line-height:40px; padding:0;
+  font-size:13px; border:1px solid #000; background:#fff; }
+#ic-root #ic-pureInfo { float:left; width:394px; margin-left:8px; height:40px; overflow:hidden; }
+#ic-root #ic-pureMain { font-size:14px; font-weight:bold; line-height:19px; height:19px; overflow:hidden; }
+#ic-root #ic-pureSub { font-size: 12px; line-height:13px; height:13px; overflow:hidden; white-space:nowrap; }
+#ic-root #ic-viewGame #ic-mainRow { width:480px; margin:0 auto; }
+#ic-root #ic-viewGame #ic-boardSide { float:none; margin:0 auto; }
+#ic-root #ic-viewGame #ic-panelSide { display:none; }
+#ic-root #ic-viewGame #ic-handRow { width:480px; margin:4px auto 0 auto; }
+#ic-root #ic-viewGame .handLab { width:16px; }
+#ic-root #ic-viewGame .handBox { width:224px; }
+#ic-root #ic-viewGame .handBtn { width:44px; margin-right:0; }
+#ic-root #ic-actionPanel { clear:both; width:480px; margin:0 auto; padding-top:6px; min-height:0; }
+#ic-root #ic-viewGame .panel, #ic-root #ic-actionPanel .panel { width:480px; }
+#ic-root #ic-viewGame .anBest, #ic-root #ic-actionPanel .anBest { width:350px; }
+#ic-root #ic-actionPanel .pbtn { width:66px; margin-right:5px; }
+#ic-root #ic-actionPanel .pbtn.wide { width:150px; }
+#ic-root #ic-viewMenu #ic-toolbar { height:auto; padding-top:4px; }
+#ic-root #ic-menuStatus { border-top:1px solid #000; border-bottom:1px solid #000;
+  padding:5px 0; margin-bottom:8px; font-size:12px; line-height:18px; }
+#ic-root #ic-menuStatus b { font-size:14px; }
+#ic-root #ic-menuMovesHead { border-top:1px solid #000; padding-top:4px; font-size: 12px; font-weight:bold; margin-top:4px; }
+#ic-root #ic-menuMoves { font:14px/19px Georgia, "Songti SC", serif; height:92px; overflow-x:hidden; overflow-y:auto; }
+#ic-root .menuNote { font-size: 12px; line-height:14px; color:#333; margin:2px 0 6px 0; }
+#ic-root .selRow { height:48px; }
+#ic-root .selLabel { float:left; width:52px; font-size:12px; line-height:44px; }
+#ic-root .selChip { float:left; height:44px; line-height:42px; min-width:74px; padding:0 8px; margin:0 5px 4px 0;
+  font-size:13px; border:1px solid #000; background:#fff; }
+#ic-root .selChip.on { background:#000; color:#fff; }
+#ic-root .selInfo { font-size: 12px; line-height:16px; margin:1px 0 4px 0; }
+#ic-root .pickGrid { margin-top:2px; }
+#ic-root .pickItem { float:left; width:128px; height:44px; margin:0 6px 6px 0; padding:0;
+  font-size:12px; border:1px solid #000; background:#fff; color:#000; }
+#ic-root .pickItem.on, #ic-root .pickItem.done { background:#000; color:#fff; }
+#ic-root .pickItem:active { background:#000; color:#fff; }
+#ic-root .opItem { width:132px; }
+#ic-root .egItem { width:286px; height:56px; line-height:16px; padding:2px 6px 0 6px; text-align:left; font-size: 12px; }
+#ic-root .lineBtn { display:block; width:405px; height:44px; line-height:42px; padding:0 8px;
+  margin:0 0 4px 0; text-align:left; font-size:12px; border:1px solid #000;
+  background:#fff; color:#000; }
+#ic-root .lineBtn.on { background:#000; color:#fff; }
+#ic-root .pickDesc { border-top:1px solid #000; margin-top:2px; padding:5px 0 3px 0;
+  font-size: 12px; line-height:16px; min-height:30px; }
+#ic-root .pickDesc b { font-size:12px; }
+#ic-root .pickNote { font-size: 12px; line-height:14px; color:#333; margin:2px 0 5px 0; }
+#ic-root .btn.w400 { width:405px; margin-right:0; }
+#ic-root #ic-pureIcons { width:480px; margin:0 auto 4px auto; height:46px; }
+#ic-root .icBtn { float:left; width:76px; height:44px; margin-right:4px; padding:0; border:1px solid #000; background:#fff; color:#000; }
+#ic-root .icBtn.last { margin-right:0; }
+#ic-root .icBtn:active { background:#000; color:#fff; }
+#ic-root .icBtn[disabled] { border-color:#bbb; color:#999; }
+#ic-root .icG { display:block; height:25px; line-height:25px; font-size:17px; font-weight:bold; text-align:center; }
+#ic-root .icL { display:block; height:12px; line-height:12px; font-size: 12px; text-align:center; }
+#ic-root .icBars { display:block; width:18px; height:14px; margin:5px auto 0 auto; }
+#ic-root .icBars i { display:block; height:2px; width:18px; background:#000; margin-bottom:3px; }
+#ic-root .icBtn[disabled] .icBars i { background:#999; }
+#ic-root #ic-pzEloInput { float:left; width:84px; height:40px; line-height:40px; margin:0 6px 0 0; padding:0; border:1px solid #000; background:#fff; color:#000; font-size:20px; font-weight:bold; text-align:center; }
+#ic-root .eloChip { width:44px; min-width:44px; padding:0; margin-right:4px; }
+#ic-root .eloPreset { width:44px; min-width:44px; padding:0; margin-right:6px; font-size: 12px; }
+#ic-root #ic-pzMsg { clear:both; font-size: 12px; line-height:16px; height:18px; }
+#ic-root .btn, #ic-root .homeBtn, #ic-root .gbtn, #ic-root .mbtn, #ic-root .segBtn, #ic-root .selChip, #ic-root .pickItem, #ic-root .lineBtn, #ic-root .pbtn, #ic-root .tbtn, #ic-root .vback, #ic-root .homeBtn.tile, #ic-root .icBtn, #ic-root #ic-pureBack, #ic-root #ic-bPause { -webkit-border-radius: 10px; border-radius: 10px;
+  border: 1px solid #333; }
+#ic-root .btn:active, #ic-root .homeBtn:active, #ic-root .gbtn:active, #ic-root .mbtn:active, #ic-root .segBtn:active, #ic-root .selChip:active, #ic-root .pickItem:active, #ic-root .lineBtn:active, #ic-root .pbtn:active, #ic-root .tbtn:active, #ic-root .vback:active, #ic-root .icBtn:active, #ic-root #ic-pureBack:active { background: #000; color: #fff; }
+#ic-root .btn[disabled], #ic-root .icBtn[disabled], #ic-root .pbtn[disabled], #ic-root .tbtn[disabled], #ic-root .mbtn[disabled], #ic-root .gbtn[disabled] { border-color: #ccc; color: #aaa; }
+#ic-root #ic-hdr { border-bottom: 1px solid #cfcfcf; }
+#ic-root #ic-hdr h1 { font-size: 26px; letter-spacing: 3px; }
+#ic-root #ic-hdrSub { color: #666; font-size: 12px; }
+#ic-root .vhead { border-bottom: 1px solid #cfcfcf; height: 42px; }
+#ic-root .vtitle { font-size: 20px; letter-spacing: 1px; }
+#ic-root .vback { height: 34px; line-height: 32px; font-size: 12px; }
+#ic-root #ic-board, #ic-root #ic-editBoard { border: 2px solid #000;
+  -webkit-border-radius: 7px; border-radius: 7px; }
+#ic-root .clab, #ic-root .flab { color: #666; font-size: 12px; }
+#ic-root .mk-sel { border: 3px solid #000; -webkit-border-radius: 4px; border-radius: 4px; }
+#ic-root .mk-last { border: 2px dotted #555; -webkit-border-radius: 4px; border-radius: 4px; }
+#ic-root .mk-hint { border: 3px dashed #000; -webkit-border-radius: 4px; border-radius: 4px; }
+#ic-root .mk-dot { -webkit-border-radius: 50%; border-radius: 50%; width: 11px; height: 11px; left: 22px; top: 22px; }
+#ic-root .mk-ring { -webkit-border-radius: 50%; border-radius: 50%; width: 18px; height: 18px; left: 17px; top: 17px; border-width: 3px; }
+#ic-root .mk-check { -webkit-border-radius: 3px; border-radius: 3px; left: 2px; top: 46px; width: 52px; height: 8px; }
+#ic-root .clock, #ic-root #ic-statusBox, #ic-root .panel, #ic-root #ic-intro, #ic-root #ic-menuStatus, #ic-root .pickDesc { -webkit-border-radius: 11px; border-radius: 11px; }
+#ic-root .clock { border: 1px solid #999; }
+#ic-root .clabel { -webkit-border-radius: 8px 8px 0 0; border-radius: 8px 8px 0 0; background: #222; }
+#ic-root #ic-modeText { -webkit-border-radius: 8px; border-radius: 8px; background: #222; }
+#ic-root .modeCard, #ic-root .pal, #ic-root .pbtn, #ic-root #ic-fenInput, #ic-root #ic-pzEloInput { -webkit-border-radius: 10px; border-radius: 10px; }
+#ic-root .modeCard { border: 1px solid #333; }
+#ic-root .modeCard.on { background: #000; color: #fff; }
+#ic-root .modeCard .mcTitle { font-size: 17px; letter-spacing: 1px; }
+#ic-root .modeCard .mcDesc { color: #555; }
+#ic-root .modeCard.on .mcDesc { color: #ddd; }
+#ic-root .selChip.on, #ic-root .pickItem.on, #ic-root .pickItem.done, #ic-root .lineBtn.on, #ic-root .mbtn.on, #ic-root .segBtn.on, #ic-root .gbtn.on, #ic-root .tbtn.on { background: #000; color: #fff; border-color: #000; }
+#ic-root .pickDesc { border: 1px solid #d4d4d4; background: #f7f7f7; padding: 7px 10px; }
+#ic-root .pickNote, #ic-root .menuNote, #ic-root .mnote, #ic-root .note { color: #555; }
+#ic-root #ic-menuStatus { border: 1px solid #d4d4d4; background: #f7f7f7; padding: 7px 10px; }
+#ic-root .pbtn:active { background: #000; color: #fff; }
+#ic-root .pbtn:active img { -webkit-filter: invert(100%); filter: invert(100%); }
+#ic-root #ic-viewHome #ic-intro { border: 1px solid #d4d4d4; background: #fafafa;
+  padding: 16px 18px 12px 18px; margin-bottom: 14px; }
+#ic-root #ic-viewHome #ic-intro h3 { font-size: 24px; letter-spacing: 3px; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px; }
+#ic-root #ic-viewHome #ic-intro p { color: #333; }
+#ic-root #ic-viewHome #ic-intro p.small { color: #000; }
+#ic-root #ic-viewHome .homeBtn.big { height: 52px; line-height: 50px; margin-bottom: 12px; }
+#ic-root .homeBtn.big { background: #000; color: #fff; border-color: #000; font-size: 18px; letter-spacing: 2px; }
+#ic-root .homeBtn.big:active { background: #333; color: #fff; }
+#ic-root #ic-viewHome .homeBtn.half { height: 52px; line-height: 50px; }
+#ic-root .homeBtn.half { background: #fafafa; border-color: #bbb; }
+#ic-root .homeBtn.tile { float: left; width: 188px; height: 100px; margin: 0 8px 12px 0; padding: 0;
+  background: #fff; border: 1px solid #bbb; text-align: center; }
+#ic-root .homeBtn.tile.last { margin-right: 0; }
+#ic-root .homeBtn.tile .tileIco { display: block; height: 40px; margin-top: 10px; }
+#ic-root .homeBtn.tile .tileName { display: block; font-size: 16px; font-weight: bold; line-height: 24px; }
+#ic-root .homeBtn.tile .tileSub { display: block; font-size: 12px; line-height: 17px; color: #666; }
+#ic-root .homeBtn.tile:active { background: #000; color: #fff; }
+#ic-root .homeBtn.tile:active .tileSub { color: #ddd; }
+#ic-root #ic-pureBar { height: 46px; margin-bottom: 6px; }
+#ic-root #ic-pureBack { width: 48px; height: 44px; line-height: 42px; padding: 0; background: #fff; }
+#ic-root #ic-pureBack svg { margin-top: 8px; }
+#ic-root #ic-pureBack:active { background: #000; color: #fff; }
+#ic-root #ic-pureInfo { width: 426px; margin-left: 6px; height: 44px;
+  border: 1px solid #d4d4d4; background: #f7f7f7;
+  -webkit-border-radius: 10px; border-radius: 10px;
+  padding: 3px 8px; -webkit-box-sizing: border-box; box-sizing: border-box; }
+#ic-root #ic-pureMain { font-size: 16px; line-height: 22px; letter-spacing: .3px; }
+#ic-root #ic-pureSub { font-size: 13px; line-height: 16px; color: #000; }
+#ic-root #ic-pureClocks { width: 480px; margin: 0 auto 6px auto; height: 48px; }
+#ic-root .pclock { float: left; width: 236px; height: 46px;
+  border: 2px solid #aaa; background: #fff; color: #000;
+  -webkit-border-radius: 11px; border-radius: 11px;
+  padding: 0 10px; -webkit-box-sizing: border-box; box-sizing: border-box; }
+#ic-root .pclock.first { margin-right: 8px; }
+#ic-root .pclock.on { border-color: #000; background: #000; color: #fff; }
+#ic-root .pcLab { float: left; font-size: 14px; font-weight: bold; line-height: 42px; }
+#ic-root .pcTime { float: right; font: bold 26px/42px "Courier New", Courier, monospace; letter-spacing: 1px; }
+#ic-root #ic-pureIcons { width: 480px; height: 48px; margin: 0 auto 6px auto; }
+#ic-root .icBtn { float: left; width: 76px; height: 46px; margin-right: 4px;
+  padding: 0; background: #fff; color: #000; border: 1px solid #333;
+  -webkit-border-radius: 11px; border-radius: 11px; }
+#ic-root .icBtn.last { margin-right: 0; }
+#ic-root .icBtn .svgIco, #ic-root #ic-ibClockIco .svgIco { margin-top: 8px; }
+#ic-root .icBtn:active { background: #000; color: #fff; }
+#ic-root .icBtn[disabled] { border-color: #d0d0d0; color: #b5b5b5; }
+#ic-root .svgIco { display: block; }
+#ic-root .icBtn .svgIco { margin: 0 auto; }
+#ic-root #ic-pureBack .svgIco { margin: 0 auto; }
+#ic-root .homeBtn.tile .svgIco { margin: 0 auto; }
+#ic-root #ic-ibClockIco .icoPause { display: none; }
+#ic-root #ic-ibClockIco.paused .icoRun { display: none; }
+#ic-root #ic-ibClockIco.paused .icoPause { display: block; }
+#ic-root .icBtn[disabled] .svgIco, #ic-root #ic-pureBack[disabled] .svgIco { opacity: .4; }
+#ic-root #ic-pzEloInput, #ic-root #ic-fenInput { -webkit-border-radius: 9px; border-radius: 9px; border: 1px solid #333; }
+#ic-root .eloChip, #ic-root .eloPreset { -webkit-border-radius: 8px; border-radius: 8px; }
+#ic-root .wrBar { -webkit-border-radius: 4px; border-radius: 4px; }
+#ic-root .wrFill { -webkit-border-radius: 2px; border-radius: 2px; }
+#ic-root .guideBox { border: 1px solid #bbb; background: #f7f7f7;
+  -webkit-border-radius: 10px; border-radius: 10px;
+  padding: 6px 10px; margin: 3px 0 5px 0; font-size: 12px; line-height: 16px; }
+#xq-root .clr { clear: both; height: 0; line-height: 0; font-size: 0; }
+#xq-root .hide { display: none; }
+#xq-root #xq-app { width: 568px; margin: 0 auto; padding: 6px 8px 8px 8px;
+  position: relative;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  -webkit-transform-origin: top left; transform-origin: top left;
+  -webkit-touch-callout: none; }
+#xq-root #xq-hdr { height: 54px; border-bottom: 2px solid #000; margin-bottom: 6px;
+  position: relative; }
+#xq-root #xq-logo { position: absolute; left: 0; top: 4px;
+  width: 34px; height: 34px; background: #000; color: #fff;
+  font-size: 21px; line-height: 34px; text-align: center;
+  letter-spacing: 0; }
+#xq-root #xq-hdr h1 { margin: 0 0 0 44px; font-weight: normal;
+  font-size: 25px; line-height: 34px; letter-spacing: 3px;
+  font-family: Georgia, "Songti SC", "STSong", serif; }
+#xq-root #xq-hdr .sub { margin: 0 0 0 44px; font-size: 9px; line-height: 13px;
+  letter-spacing: 1px; color: #000; }
+#xq-root #xq-hdrSub { position: absolute; right: 0; top: 5px; width: 150px;
+  text-align: right; font-size: 9px; line-height: 13px; }
+#xq-root #xq-hdrSub b { font-weight: normal; border-bottom: 1px solid #000; }
+#xq-root #xq-mainRow { height: 518px; position: relative; }
+#xq-root #xq-intro { display: none; height: 518px; border: 1px solid #000;
+  padding: 22px 18px 0 18px; -webkit-box-sizing: border-box; box-sizing: border-box;
+  font-size: 0; }
+#xq-root #xq-intro h3 { margin: 0 0 12px 0; font-size: 24px; line-height: 32px; letter-spacing: 2px;
+  font-weight: normal; font-family: Georgia, "Songti SC", "STSong", serif;
+  border-bottom: 2px solid #000; padding-bottom: 8px; }
+#xq-root #xq-intro p { margin: 0 0 10px 0; font-size: 12px; line-height: 20px; }
+#xq-root #xq-intro .big { font-size: 16px; line-height: 24px; font-weight: bold; margin: 16px 0 10px 0; }
+#xq-root #xq-intro .small { font-size: 10px; line-height: 15px; }
+#xq-root #xq-intro .tag { display: inline-block; border: 1px solid #000; padding: 0 5px; margin: 0 4px 4px 0; font-size: 10px; line-height: 18px; }
+#xq-root #xq-boardSide { float: left; width: 454px; height: 518px;
+  margin-left: 0; position: relative; }
+#xq-root #xq-fileTop { position: absolute; left: 0; top: 0; width: 454px; height: 14px; }
+#xq-root .fileNo { position: absolute; top: 0; width: 50px; height: 14px;
+  line-height: 14px; text-align: center;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 10px; color: #000; }
+#xq-root #xq-board { position: absolute; left: 0; top: 14px;
+  width: 450px; height: 500px;
+  border: 2px solid #000;
+  background: #fff;
+  -webkit-box-sizing: content-box; box-sizing: content-box; }
+#xq-root #xq-lineLayer, #xq-root #xq-diagLayer, #xq-root #xq-river, #xq-root #xq-cellLayer, #xq-root #xq-markLayer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+#xq-root #xq-lineLayer { z-index: 1; }
+#xq-root #xq-diagLayer { z-index: 1; }
+#xq-root #xq-river { z-index: 1; }
+#xq-root #xq-cellLayer { z-index: 2; }
+#xq-root #xq-markLayer { z-index: 4; width: 0; height: 0; }
+#xq-root .hline { position: absolute; height: 1px; background: #000; left: 25px; width: 400px; }
+#xq-root .vline { position: absolute; width: 1px; background: #000; top: 25px; height: 450px; }
+#xq-root .diag { position: absolute; height: 0; border-top: 1px solid #000;
+  width: 141px; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
+#xq-root #xq-river span { position: absolute; top: 235px; font-size: 17px; letter-spacing: 5px;
+  font-family: "Songti SC", "STSong", "SimSun", Georgia, serif; }
+#xq-root #xq-river .r1 { left: 48px; }
+#xq-root #xq-river .r2 { right: 48px; }
+#xq-root .cell { position: absolute; width: 50px; height: 50px;
+  overflow: hidden; cursor: pointer;
+  -webkit-tap-highlight-color: rgba(0,0,0,0); }
+#xq-root .cell img { position: absolute; left: 3px; top: 3px; width: 44px; height: 44px;
+  z-index: 3; }
+#xq-root .mark { position: absolute; width: 50px; height: 50px; left: 0; top: 0;
+  pointer-events: none;
+  -webkit-box-sizing: border-box; box-sizing: border-box; }
+#xq-root .mk-sel { width: 42px; height: 42px; border: 3px dashed #000; margin: 3px 0 0 3px; }
+#xq-root .mk-check { width: 46px; height: 46px; border: 3px solid #000; margin: 1px 0 0 1px; }
+#xq-root .mk-last { width: 46px; height: 46px; border: 2px dotted #000; margin: 1px 0 0 1px; }
+#xq-root .mk-hint { width: 46px; height: 46px; border: 2px dashed #000; margin: 1px 0 0 1px; }
+#xq-root .mk-dot { width: 7px; height: 7px; background: #000; border-radius: 50%;
+  margin: 21px 0 0 21px; }
+#xq-root .mk-ring { width: 14px; height: 14px; border: 2px solid #000; border-radius: 50%;
+  margin: 18px 0 0 18px; }
+#xq-root #xq-rightCol { float: left; width: 96px; height: 518px; margin-left: 2px;
+  border-left: 1px solid #000; padding-left: 4px;
+  -webkit-box-sizing: border-box; box-sizing: border-box; }
+#xq-root #xq-modeText { height: 28px; line-height: 14px; background: #000; color: #fff;
+  text-align: center; font-size: 10px; letter-spacing: 0;
+  overflow: hidden; white-space: nowrap; }
+#xq-root #xq-turnText { height: 20px; line-height: 20px; text-align: center;
+  font-size: 14px; font-weight: bold; margin-top: 3px;
+  white-space: nowrap; }
+#xq-root #xq-metaText, #xq-root #xq-noteText { height: 13px; line-height: 13px; text-align: center;
+  font-size: 9px; white-space: nowrap; overflow: hidden; }
+#xq-root #xq-metaText { font-family: "Courier New", Courier, monospace; }
+#xq-root #xq-noteText { font-weight: bold; }
+#xq-root #xq-pauseBtn { width: 100%; height: 38px; margin: 4px 0 4px 0;
+  font-size: 12px; }
+#xq-root .clock { width: 100%; height: 60px; border: 1px solid #000; background: #fff;
+  margin-bottom: 4px; position: relative;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  overflow: hidden; }
+#xq-root .clock.active { background: #000; color: #fff; }
+#xq-root .clock .clabel { position: absolute; left: 4px; top: 3px; font-size: 9px; line-height: 12px;
+  letter-spacing: 1px; }
+#xq-root .clock .ctime { position: absolute; left: 0; top: 19px; width: 100%;
+  text-align: center; font-family: "Courier New", Courier, monospace;
+  font-size: 23px; line-height: 26px; letter-spacing: 1px; }
+#xq-root #xq-moves { height: 226px; border-top: 1px solid #000; padding: 3px 1px 0 1px;
+  overflow-x: hidden; overflow-y: auto;
+  -webkit-box-sizing: border-box; box-sizing: border-box; }
+#xq-root #xq-movesTitle { font-size: 10px; line-height: 14px; font-weight: bold;
+  border-bottom: 1px solid #000; margin-bottom: 2px; }
+#xq-root .mv { font-size: 11px; line-height: 15px;
+  white-space: normal; overflow: hidden;
+  font-family: "Songti SC", "STSong", "SimSun", serif; }
+#xq-root .mv.ai { font-style: italic; }
+#xq-root #xq-toolbar { height: 150px; margin-left: 0; width: 552px; }
+#xq-root .trow { height: 50px; }
+#xq-root .trow .btn { float: left; width: 133px; height: 50px;
+  margin-right: 4px; font-size: 14px; letter-spacing: 1px; }
+#xq-root .trow .btn.last { margin-right: 0; }
+#xq-root .trow .btn.w2 { width: 268px; }
+#xq-root .trow.five .btn { width: 107px; letter-spacing: 0; }
+#xq-root .btn.off { border-style: dashed; }
+#xq-root #xq-offTips { display: none; height: 183px; border-top: 1px solid #000;
+  padding: 8px 2px 0 2px; font-size: 10px; line-height: 18px;
+  -webkit-box-sizing: border-box; box-sizing: border-box; }
+#xq-root #xq-noClock { height: 22px; line-height: 22px; text-align: center;
+  border: 1px solid #000; font-size: 10px; letter-spacing: 1px;
+  margin: 4px 0; }
+#xq-root .anMeta { font-size: 9px; line-height: 13px; font-family: "Courier New", Courier, monospace; }
+#xq-root .anScore { font-family: "Courier New", Courier, monospace; font-size: 17px; line-height: 23px; }
+#xq-root .wrWrap { height: 20px; border: 1px solid #000; position: relative; margin: 3px 0 3px 0; overflow: hidden; }
+#xq-root .wrFill { position: absolute; left: 0; top: 0; height: 100%; background: #000; }
+#xq-root .wrLab { font-size: 10px; line-height: 13px; }
+#xq-root .anBest { font-size: 13px; line-height: 19px; font-weight: bold; }
+#xq-root .anLine { font-size: 10px; line-height: 15px; white-space: nowrap; overflow: hidden; }
+#xq-root .anSep { border-top: 1px dotted #000; margin: 4px 0 3px 0; }
+#xq-root .view { padding: 4px 8px 0 8px; }
+#xq-root .vhead { border-bottom: 2px solid #000; margin-bottom: 10px; padding-bottom: 6px; }
+#xq-root .vhead h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: normal;
+  letter-spacing: 2px; font-family: Georgia, "Songti SC", "STSong", serif; }
+#xq-root .vhead p { margin: 3px 0 0 0; font-size: 10px; line-height: 14px; }
+#xq-root .modeCard { float: left; width: 264px; height: 92px; margin-right: 8px;
+  border: 1px solid #000; padding: 10px;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  cursor: pointer; -webkit-tap-highlight-color: rgba(0,0,0,0); }
+#xq-root .modeCard.last { margin-right: 0; }
+#xq-root .modeCard.sel { border: 3px solid #000; background: #fff; }
+#xq-root .modeCard b { display: block; font-size: 17px; line-height: 24px; font-weight: normal; letter-spacing: 1px; }
+#xq-root .modeCard span { display: block; font-size: 10px; line-height: 15px; margin-top: 4px; }
+#xq-root .modeCard em { display: block; font-size: 9px; line-height: 12px; font-style: normal; margin-top: 3px; }
+#xq-root #xq-aiOptions { margin-top: 12px; border-top: 1px solid #000; padding-top: 8px; }
+#xq-root .optLabel { font-size: 11px; line-height: 18px; font-weight: bold;
+  margin-top: 4px; }
+#xq-root .optRow { height: 48px; }
+#xq-root .optRow2 { height: 48px; }
+#xq-root .optBtn { float: left; height: 44px; width: 100px; margin-right: 6px;
+  font-size: 12px; }
+#xq-root .optBtn.last { margin-right: 0; }
+#xq-root .optBtn.sel { background: #000; color: #fff; }
+#xq-root .optBtn.work { width: 104px; }
+#xq-root .sideItem { width: 120px; margin-right: 8px; }
+#xq-root .levelItem { width: 174px; margin-right: 4px; }
+#xq-root .levelItem.last { margin-right: 0; }
+#xq-root #xq-levelNotes { clear: both; font-size: 9px; line-height: 13px;
+  border-left: 2px solid #000; padding-left: 6px; margin: 6px 0 2px 0; }
+#xq-root .optRow2 { overflow: hidden; }
+#xq-root .optRow { overflow: hidden; }
+#xq-root #xq-modeNotes { margin-top: 10px; font-size: 10px; line-height: 15px; border-left: 3px solid #000; padding-left: 8px; }
+#xq-root .btnRow { margin-top: 12px; height: 50px; }
+#xq-root .btnRow .btn { float: left; height: 50px; font-size: 14px; margin-right: 6px; }
+#xq-root .btnRow .wide { width: 300px; }
+#xq-root .btnRow .mid { width: 180px; }
+#xq-root .btnRow .small { width: 110px; }
+#xq-root .setBlock { border-bottom: 1px solid #000; padding: 7px 0 9px 0; }
+#xq-root .setBlock .lab { font-size: 11px; line-height: 18px; font-weight: bold; }
+#xq-root .setBlock .hint { font-size: 9px; line-height: 13px; }
+#xq-root .presetBtn { float: left; width: 102px; height: 44px; margin: 4px 4px 0 0;
+  font-size: 12px; }
+#xq-root .presetBtn.sel { background: #000; color: #fff; }
+#xq-root .setInput { height: 26px; line-height: 26px; font-size: 14px; }
+#xq-root .timeInput { width: 56px; }
+#xq-root .setInline { font-size: 11px; line-height: 30px; }
+#xq-root .toggleBtn { float: left; width: 90px; height: 44px; margin: 4px 6px 0 0; font-size: 12px; }
+#xq-root .toggleBtn.sel { background: #000; color: #fff; }
+#xq-root #xq-rulesText { font-size: 11px; line-height: 17px; }
+#xq-root #xq-rulesText b { font-weight: bold; }
+#xq-root #xq-rulesText p { margin: 0 0 7px 0; }
+#xq-root #xq-rulesText .ruleLine { border-bottom: 1px dotted #000; padding-bottom: 5px; margin-bottom: 6px; }
+#xq-root #xq-rulesText .small { font-size: 9px; line-height: 13px; }
+#xq-root #xq-panel { display: none; position: absolute; left: 8px; right: 8px; bottom: 8px;
+  background: #fff; border: 2px solid #000; z-index: 50;
+  padding: 8px;
+  -webkit-box-sizing: border-box; box-sizing: border-box; }
+#xq-root #xq-panelTitle { font-size: 15px; line-height: 22px; font-weight: bold; border-bottom: 1px solid #000; padding-bottom: 3px; }
+#xq-root #xq-panelBody { font-size: 11px; line-height: 17px; padding: 6px 0 2px 0; }
+#xq-root #xq-notationText { width: 100%; height: 230px; font-size: 13px; line-height: 20px;
+  border: 1px solid #000; background: #fff; color: #000;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  padding: 6px; resize: none; }
+#xq-root .expHint { font-size: 11px; line-height: 16px; margin-top: 5px; }
+#xq-root #xq-panelBtns { min-height: 44px; }
+#xq-root #xq-panelBtns .btn { float: left; height: 44px; font-size: 12px; margin: 4px 4px 0 0;
+  width: 126px; }
+#xq-root #xq-panelBtns .btn.wide { width: 260px; }
+#xq-root #xq-panelBtns .btn.small { width: 86px; }
+#xq-root .ptime { font-family: "Courier New", Courier, monospace; font-size: 18px; }
+#xq-root .addRow { margin-top: 4px; }
+#xq-root .addBtn { float: left; width: 82px; height: 44px; margin: 3px 4px 0 0; font-size: 11px; }
+#xq-root .clockMsg { border-left: 3px solid #000; padding-left: 6px; margin-top: 4px; }
+#xq-root .clockTip { clear: both; font-size: 9px; line-height: 13px; margin-top: 6px; }
+#xq-root .aboutRow { font-size: 10px; line-height: 15px; word-break: break-all; word-wrap: break-word; }
+#xq-root #xq-viewSettings a { color: #000; text-decoration: underline; }
 
 /* ============================================================
    Kindle 棋类 · 统一外壳（Astra 动线规范 / 黑白墨水屏 / ES5）
@@ -40,21 +581,22 @@ button:active { background: #000; color: #fff; }
 .topview { display: none; width: 568px; }
 .topview.active { display: block; }
 
-/* ---- 全局顶栏：首页 / 棋种切换 / 唯一设置 ---- */
+/* ---- 全局顶栏：首页 / 当前棋种 / 唯一设置（棋种只在首页选） ---- */
 #topbar {
   height: 48px; border-bottom: 2px solid #000;
   display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
   -webkit-box-sizing: border-box; box-sizing: border-box;
 }
-.tbtn {
-  width: 62px; height: 44px; font-size: 15px; font-weight: bold;
+.topBtn {
+  width: 62px; height: 46px; font-size: 15px; font-weight: bold;
   border: 1px solid #000; border-radius: 6px; margin-right: 6px;
 }
-.gswitch {
-  -webkit-box-flex: 1; flex: 1; height: 44px; font-size: 16px; font-weight: bold;
-  border: 1px solid #000; border-radius: 6px; margin-right: 6px;
+.topBtn.on { background: #000; color: #fff; }
+#topTitle {
+  -webkit-box-flex: 1; flex: 1; text-align: center;
+  font-size: 17px; font-weight: bold; letter-spacing: 1px;
+  white-space: nowrap; overflow: hidden;
 }
-.gswitch.on, .tbtn.on { background: #000; color: #fff; }
 #topSettings { margin-right: 0; }
 
 /* ---- 欢迎页 / 通用页头 ---- */
@@ -103,7 +645,7 @@ button:active { background: #000; color: #fff; }
 #stTitle { font-size: 15px; font-weight: bold; white-space: nowrap; margin-right: 8px; }
 #stSub { font-size: 13px; color: #333; overflow: hidden; white-space: nowrap; -webkit-box-flex: 1; flex: 1; }
 .stBtn {
-  display: none; height: 44px; padding: 0 12px; margin-left: 6px;
+  display: none; height: 46px; padding: 0 12px; margin-left: 6px;
   font-size: 14px; font-weight: bold; border: 1px solid #000; border-radius: 6px;
   white-space: nowrap;
 }
@@ -130,6 +672,7 @@ button:active { background: #000; color: #fff; }
 .game-root { display: none; width: 568px; }
 .game-root.active { display: block; }
 #ic-root #ic-app, #xq-root #xq-app {
+  position: relative;
   width: 568px; margin: 0; padding: 0; zoom: 1 !important;
   -webkit-transform: none !important; transform: none !important;
   margin-left: 0 !important;
@@ -242,7 +785,10 @@ button:active { background: #000; color: #fff; }
 #ic-root .modeCard, #xq-root .modeCard {
   border: 1px solid #000; border-radius: 8px; min-height: 74px;
 }
-#ic-root .modeCard.sel, #xq-root .modeCard.sel { background: #000; color: #fff; }
+#ic-root .modeCard.on, #xq-root .modeCard.sel { background: #000; color: #fff; }
+#xq-root .modeCard.sel b, #xq-root .modeCard.sel span, #xq-root .modeCard.sel em {
+  color: #fff;
+}
 #ic-root .mbtn, #ic-root .gbtn, #ic-root .stepBtn, #ic-root .tbtn,
 #xq-root .optBtn, #xq-root .presetBtn, #xq-root .toggleBtn {
   min-height: 42px; border: 1px solid #000; border-radius: 5px; font-weight: bold;
@@ -255,8 +801,16 @@ button:active { background: #000; color: #fff; }
 #ic-root #ic-edStart, #ic-root #ic-edClear, #ic-root #ic-edInit {
   min-height: 46px; border-radius: 6px; font-weight: bold;
 }
-#ic-root #ic-actionPanel, #xq-root #xq-panel {
-  position: absolute; left: 0; top: 46px; width: 568px; z-index: 55;
+/* 国象分析/确认面板：整块不透明覆盖棋盘区，避免与棋盘重叠 */
+#ic-root #ic-actionPanel {
+  position: absolute; left: 0; top: 0; width: 568px; height: 100%; min-height: 580px;
+  z-index: 55; background: #fff; padding: 10px 12px;
+  -webkit-box-sizing: border-box; box-sizing: border-box; overflow: hidden;
+}
+/* 中象底部面板：实底弹出，覆盖棋盘下部 */
+#xq-root #xq-panel {
+  position: absolute; left: 0; right: 0; top: auto; bottom: 0; width: 568px;
+  z-index: 55; background: #fff;
 }
 #ic-root #ic-viewMode, #xq-root #xq-viewMode,
 #ic-root #ic-viewPuzzle, #ic-root #ic-viewOpening, #ic-root #ic-viewEndgame,
@@ -287,510 +841,16 @@ button:active { background: #000; color: #fff; }
 #shell.land #viewWelcome .welCard { height: 130px; }
 
 
-#ic-root .clr { clear: both; height: 0; line-height: 0; font-size: 0; }
-#ic-root #ic-app { width: 584px; margin: 0 auto; padding: 10px 0 16px 0; }
-#ic-root #ic-logo { position: absolute; left: 0; top: 3px; width: 32px; height: 32px; }
-#ic-root #ic-hdr h1 { margin: 0 0 0 40px;
-  font: normal 27px/34px Georgia, "Songti SC", "Times New Roman", serif;
-  letter-spacing: 2px; }
-#ic-root #ic-hdrSub { position: absolute; right: 0; top: 7px;
-  font-size: 12px; line-height: 16px; text-align: right; }
-#ic-root #ic-boardSide { float: left; width: 480px; height: 482px; position: relative; }
-#ic-root #ic-rankLabels { position: absolute; left: 0; top: 15px; width: 14px; height: 448px; }
-#ic-root #ic-rankLabelsR { position: absolute; left: 466px; top: 15px; width: 14px; height: 448px; display: none; }
-#ic-root #ic-fileLabelsT { position: absolute; left: 16px; top: 0; width: 448px; height: 14px; display: none; }
-#ic-root #ic-board { position: absolute; left: 14px; top: 14px; width: 448px; height: 448px; border: 2px solid #000; }
-#ic-root #ic-fileLabels { position: absolute; left: 16px; top: 468px; width: 448px; height: 14px; }
-#ic-root #ic-handRow { display: none; height: 44px; margin-top: 4px; border-top: 1px solid #000; padding-top: 4px; font-size: 12px; }
-#ic-root .handBox { float: left; width: 244px; height: 38px; }
-#ic-root .handLab { float: left; width: 20px; line-height: 38px; font-size: 12px; }
-#ic-root .handBtn { float: left; width: 46px; height: 38px; margin-right: 2px; border: 1px solid #000; background: #fff; position: relative; }
-#ic-root .handBtn.on { background: #000; }
-#ic-root .handBtn img { position: absolute; left: 2px; top: 2px; width: 22px; height: 22px; }
-#ic-root .handBtn span { position: absolute; right: 2px; bottom: 0; font-size: 12px; line-height: 13px; }
-#ic-root .handBtn[disabled] { border-color: #bbb; opacity: 0.45; }
-#ic-root .handEmpty { float: left; font-size: 12px; line-height: 38px; color: #666; }
-#ic-root .cell { position: absolute; width: 56px; height: 56px; overflow: hidden; }
-#ic-root .cell img { position: absolute; left: 3px; top: 3px; width: 50px; height: 50px; }
-#ic-root .mark { position: absolute; left: 0; top: 0; width: 56px; height: 56px; }
-#ic-root .mk-sel { left: 0; top: 0; width: 48px; height: 48px; border: 4px solid #000; }
-#ic-root .mk-check { left: 0; top: 46px; width: 56px; height: 10px; background: #000; }
-#ic-root .mk-last { left: 1px; top: 1px; width: 50px; height: 50px; border: 2px dotted #000; }
-#ic-root .mk-dot { left: 23px; top: 23px; width: 10px; height: 10px; background: #000; }
-#ic-root .mk-ring { left: 18px; top: 18px; width: 16px; height: 16px; border: 3px solid #000; }
-#ic-root .mk-hint { left: 2px; top: 2px; width: 48px; height: 48px; border: 3px dashed #000; }
-#ic-root .clab { position: absolute; left: 0; width: 14px; height: 56px; line-height: 56px; text-align: center; font-size: 12px; }
-#ic-root .flab { position: absolute; top: 0; width: 56px; height: 14px; line-height: 14px; text-align: center; font-size: 12px; }
-#ic-root #ic-panelSide { float: left; width: 96px; margin-left: 6px; }
-#ic-root .clock { border: 1px solid #000; height: 58px; margin-bottom: 8px; }
-#ic-root .clabel { height: 17px; line-height: 17px; padding-left: 5px;
-  background: #000; color: #fff; font-size: 12px; }
-#ic-root .ctime { height: 41px; line-height: 41px; text-align: center;
-  font: bold 27px "Courier New", Courier, monospace; }
-#ic-root .clock.on .ctime { background: #000; color: #fff; }
-#ic-root #ic-statusBox { border-top: 1px solid #000; padding-top: 0; }
-#ic-root #ic-modeText { height: 20px; line-height: 20px; margin-bottom: 3px;
-  background: #000; color: #fff; font-size: 12px; text-align: center; }
-#ic-root #ic-turnText { font-size: 14px; font-weight: bold; line-height: 18px; }
-#ic-root #ic-metaText { font-size: 12px; line-height: 16px; }
-#ic-root #ic-noteText { font-size: 12px; line-height: 16px; height: 13px; font-weight: bold; }
-#ic-root #ic-btnPause { width: 94px; height: 40px; font-size: 12px; margin-top: 3px; }
-#ic-root #ic-movesHead { font-size: 12px; line-height: 17px; border-bottom: 1px solid #000; margin-top: 8px; }
-#ic-root #ic-movesBox { height: 140px; overflow-x: hidden; overflow-y: auto; font: 14px/19px Georgia, "Songti SC", serif; padding-top: 2px; }
-#ic-root #ic-hintBox { margin-top: 10px; border-top: 1px solid #000; padding-top: 3px; font-size: 12px; line-height: 12px; }
-#ic-root .btn:active { background: #000; color: #fff; }
-#ic-root .btn[disabled] { color: #999; border-color: #999; }
-#ic-root .btn.w135 { width: 135px; margin: 0 5px 6px 0; }
-#ic-root .btn.w270 { width: 270px; margin: 0 5px 6px 0; }
-#ic-root #ic-intro { display: none; height: 482px; border: 1px solid #000;
-  padding: 20px 18px 0 18px; -webkit-box-sizing: border-box; box-sizing: border-box; }
-#ic-root #ic-intro h3 { margin: 0 0 10px 0; font-size: 24px; line-height: 32px; letter-spacing: 2px;
-  font-weight: normal; font-family: Georgia, "Songti SC", "STSong", serif;
-  border-bottom: 2px solid #000; padding-bottom: 8px; }
-#ic-root #ic-intro p { margin: 0 0 9px 0; font-size: 12px; line-height: 19px; }
-#ic-root #ic-intro .big { font-size: 16px; line-height: 24px; font-weight: bold; margin: 14px 0 8px 0; }
-#ic-root #ic-intro .small { font-size: 12px; line-height: 17px; }
-#ic-root #ic-intro .tag { display: inline-block; border: 1px solid #000; padding: 0 5px; margin: 0 4px 4px 0; font-size: 12px; line-height: 18px; }
-#ic-root #ic-bTime { margin-right: 0; }
-#ic-root #ic-bSet { margin-right: 0; }
-#ic-root .btn.w182 { width: 182px; margin: 0 8px 6px 0; }
-#ic-root .btn.w90 { width: 90px;  margin: 0 8px 0 0; }
-#ic-root .btn.w120 { width: 120px; margin: 0 8px 0 0; }
-#ic-root .btn.w180 { width: 180px; margin: 0 8px 0 0; }
-#ic-root .trow { height: 48px; }
-#ic-root #ic-toolbar { clear: both; padding-top: 10px; height: 100px; }
-#ic-root #ic-actionPanel { clear: both; padding-top: 10px; min-height: 100px; }
-#ic-root .ptitle { font-size: 13px; font-weight: bold; line-height: 40px; height: 40px; margin-bottom: 4px; }
-#ic-root .ptitle .pclose { float: right; width: 72px; height: 38px; line-height: 38px; font-size: 12px; font-weight: normal; }
-#ic-root .ptext { font-size: 12px; line-height: 17px; }
-#ic-root .prow { height: 50px; }
-#ic-root .pbtn { float: left; width: 72px; height: 54px; margin-right: 8px;
-  border: 1px solid #000; background: #fff; }
-#ic-root .pbtn img { width: 34px; height: 34px; display: block; margin: 2px auto 0 auto; }
-#ic-root .pbtn span { display: block; font-size: 12px; line-height: 12px; text-align: center; }
-#ic-root .pbtn.wide { width: 160px; }
-#ic-root .pbtn:active { background: #000; }
-#ic-root .anRow { font-size: 12px; line-height: 18px; }
-#ic-root .anScore { font: bold 24px/28px Georgia, serif; float: left; width: 96px; }
-#ic-root .anBest { float: left; width: 460px; font-size: 12px; line-height: 18px; }
-#ic-root .anStats { font-size: 12px; line-height: 16px; }
-#ic-root .anTitle { line-height: 18px; }
-#ic-root .anTitle .ptMain { display: block; font-size: 13px; line-height: 18px; }
-#ic-root .anTitle .ptSub { display: block; font-size: 12px; line-height: 11px; font-weight: normal; }
-#ic-root .wrBox { margin: 4px 0 2px 0; }
-#ic-root .wrLabels { font-size: 12px; line-height: 12px; }
-#ic-root .wrLabels .wrR { float: right; }
-#ic-root .wrBar { height: 12px; border: 1px solid #000; background: #fff; position: relative; margin-top: 2px; }
-#ic-root .wrFill { position: absolute; right: 0; top: 0; height: 10px; background: #000; }
-#ic-root #ic-editBoard { position: absolute; left: 14px; top: 0; width: 448px; height: 448px; border: 2px solid #000; }
-#ic-root #ic-erankLabels { position: absolute; left: 0; top: 2px; width: 14px; height: 448px; }
-#ic-root #ic-efileLabels { position: absolute; left: 16px; top: 454px; width: 448px; height: 14px; }
-#ic-root #ic-palette { float: left; width: 96px; margin-left: 6px; }
-#ic-root .pal { float: left; width: 38px; height: 38px;
-  border: 3px solid #fff; background: #fff; padding: 0;
-  margin: 0 2px 4px 0; }
-#ic-root .pal img { width: 28px; height: 28px; display: block; margin: 2px auto 0 auto; }
-#ic-root .pal.sel { border-color: #000; }
-#ic-root .pal.erase { font-size: 14px; line-height: 32px; text-align: center; }
-#ic-root #ic-editCtrl { clear: both; padding-top: 8px; }
-#ic-root .miniLabel { float: left; width: 34px; font-size: 12px; line-height: 42px; }
-#ic-root .tbtn { float: left; height: 42px; min-width: 38px; padding: 0 4px;
-  font-size: 13px; margin-right: 6px; }
-#ic-root .tbtn.on { background: #000; color: #fff; }
-#ic-root #ic-fenInput { float: left; width: 350px; height: 36px; line-height: 36px;
-  font-size: 16px; padding: 0 4px; border: 1px solid #000;
-  background: #fff; color: #000; }
-#ic-root #ic-edMsg { font-size: 12px; line-height: 17px; min-height: 15px; }
-#ic-root #ic-edRow3 { height: 48px; }
-#ic-root .vhead { height: 40px; border-bottom: 2px solid #000; margin-bottom: 8px; }
-#ic-root .vtitle { float: left; font: 20px/32px Georgia, "Songti SC", serif; }
-#ic-root .vback { float: right; width: 96px; height: 34px; line-height: 34px; font-size: 12px; }
-#ic-root .modeCard { display: block; float: left; width: 284px; height: 68px;
-  padding: 0; border: 2px solid #000; background: #fff; color: #000;
-  text-align: left; }
-#ic-root .modeCard.on { background: #000; color: #fff; }
-#ic-root .modeCard .mcTitle { display: block; padding: 9px 10px 0 10px;
-  font: bold 18px/24px Georgia, "Songti SC", serif; }
-#ic-root .modeCard .mcDesc { display: block; padding: 2px 10px 0 10px; font-size: 12px; line-height: 17px; }
-#ic-root #ic-modeHuman { margin-right: 8px; }
-#ic-root #ic-modeCpu { margin-right: 0; }
-#ic-root #ic-modeCpuOpts { display: none; }
-#ic-root .mrow { height: 50px; margin-top: 8px; }
-#ic-root .mlabel { float: left; width: 78px; font-size: 12px; line-height: 44px; }
-#ic-root .mbtn { float: left; width: 90px; height: 44px; line-height: 44px;
-  font-size: 13px; margin-right: 5px; border: 1px solid #000; }
-#ic-root .mbtn.on { background: #000; color: #fff; }
-#ic-root #ic-ml4 { margin-right: 0; }
-#ic-root #ic-modeStart { width: 298px; height: 44px; line-height: 44px; margin-top: 10px; }
-#ic-root .mnote { font-size: 12px; line-height: 16px; margin-top: 4px; }
-#ic-root #ic-modeMsg { font-size: 12px; line-height: 17px; min-height: 15px; margin-top: 4px; }
-#ic-root .sectTitle { font-size: 12px; font-weight: bold; line-height: 16px; margin-bottom: 6px; }
-#ic-root .gbtn { float: left; width: 128px; height: 42px; line-height: 42px;
-  font-size: 14px; margin: 0 6px 6px 0; }
-#ic-root .gbtn.on { background: #000; color: #fff; }
-#ic-root .stepLabel { float: left; width: 86px; font-size: 12px; line-height: 42px; }
-#ic-root .stepBtn { float: left; width: 42px; height: 42px; font-size: 14px; margin-right: 6px; }
-#ic-root .stepVal { float: left; width: 66px; height: 42px; line-height: 42px; font: bold 20px Georgia, serif; text-align: center; }
-#ic-root .stepUnit { float: left; width: 36px; font-size: 12px; line-height: 42px; }
-#ic-root .note { font-size: 12px; line-height: 16px; }
-#ic-root .segRow { height: 46px; }
-#ic-root .segLabel { float: left; width: 96px; font-size: 12px; line-height: 42px; }
-#ic-root .segBtn { float: left; height: 42px; min-width: 54px; padding: 0 8px; font-size: 13px; margin-right: 6px; }
-#ic-root .segBtn.on { background: #000; color: #fff; }
-#ic-root .helpText { font-size: 12px; line-height: 16px; margin-top: 4px; }
-#ic-root .helpText b { font-weight: bold; }
-#ic-root #ic-viewHome #ic-intro { display:block; height:auto; border:1px solid #000;
-  padding:12px 14px 10px 14px; margin:0 0 10px 0;
-  -webkit-box-sizing:border-box; box-sizing:border-box; }
-#ic-root #ic-viewHome #ic-intro h3 { font-size:22px; line-height:28px; margin-bottom:7px; padding-bottom:5px; }
-#ic-root #ic-viewHome #ic-intro p { font-size:12px; line-height:18px; margin:0 0 6px 0; }
-#ic-root #ic-viewHome #ic-intro p.small { font-size: 13px; line-height:16px; margin:0; color:#000; }
-#ic-root .homeBtn { float:left; height:46px; line-height:46px; margin:0 8px 8px 0; padding:0;
-  border:1px solid #000; background:#fff; color:#000;
-  font-size:16px; font-weight:bold; text-align:center; }
-#ic-root .homeBtn.big { width:580px; margin-right:0; font-size:18px; }
-#ic-root .homeBtn.third { width:188px; font-size:15px; }
-#ic-root .homeBtn.half { width:286px; font-size:15px; font-weight:normal; }
-#ic-root .homeBtn.last { margin-right:0; }
-#ic-root .homeBtn:active { background:#000; color:#fff; }
-#ic-root #ic-app.pure { width:500px; padding-top:4px; }
-#ic-root #ic-app.pure #ic-hdr { display:none; }
-#ic-root #ic-pureBar { width:480px; margin:0 auto 4px auto; height:42px; }
-#ic-root #ic-pureBack { float:left; width:78px; height:40px; line-height:40px; padding:0;
-  font-size:13px; border:1px solid #000; background:#fff; }
-#ic-root #ic-pureInfo { float:left; width:394px; margin-left:8px; height:40px; overflow:hidden; }
-#ic-root #ic-pureMain { font-size:14px; font-weight:bold; line-height:19px; height:19px; overflow:hidden; }
-#ic-root #ic-pureSub { font-size: 12px; line-height:13px; height:13px; overflow:hidden; white-space:nowrap; }
-#ic-root #ic-viewGame #ic-mainRow { width:480px; margin:0 auto; }
-#ic-root #ic-viewGame #ic-boardSide { float:none; margin:0 auto; }
-#ic-root #ic-viewGame #ic-panelSide { display:none; }
-#ic-root #ic-viewGame #ic-handRow { width:480px; margin:4px auto 0 auto; }
-#ic-root #ic-viewGame .handLab { width:16px; }
-#ic-root #ic-viewGame .handBox { width:224px; }
-#ic-root #ic-viewGame .handBtn { width:44px; margin-right:0; }
-#ic-root #ic-actionPanel { clear:both; width:480px; margin:0 auto; padding-top:6px; min-height:0; }
-#ic-root #ic-viewGame .panel, #ic-root #ic-actionPanel .panel { width:480px; }
-#ic-root #ic-viewGame .anBest, #ic-root #ic-actionPanel .anBest { width:350px; }
-#ic-root #ic-actionPanel .pbtn { width:66px; margin-right:5px; }
-#ic-root #ic-actionPanel .pbtn.wide { width:150px; }
-#ic-root #ic-viewMenu #ic-toolbar { height:auto; padding-top:4px; }
-#ic-root #ic-menuStatus { border-top:1px solid #000; border-bottom:1px solid #000;
-  padding:5px 0; margin-bottom:8px; font-size:12px; line-height:18px; }
-#ic-root #ic-menuStatus b { font-size:14px; }
-#ic-root #ic-menuMovesHead { border-top:1px solid #000; padding-top:4px; font-size: 12px; font-weight:bold; margin-top:4px; }
-#ic-root #ic-menuMoves { font:14px/19px Georgia, "Songti SC", serif; height:92px; overflow-x:hidden; overflow-y:auto; }
-#ic-root .menuNote { font-size: 12px; line-height:14px; color:#333; margin:2px 0 6px 0; }
-#ic-root .selRow { height:48px; }
-#ic-root .selLabel { float:left; width:52px; font-size:12px; line-height:44px; }
-#ic-root .selChip { float:left; height:44px; line-height:42px; min-width:74px; padding:0 8px; margin:0 5px 4px 0;
-  font-size:13px; border:1px solid #000; background:#fff; }
-#ic-root .selChip.on { background:#000; color:#fff; }
-#ic-root .selInfo { font-size: 12px; line-height:16px; margin:1px 0 4px 0; }
-#ic-root .pickGrid { margin-top:2px; }
-#ic-root .pickItem { float:left; width:128px; height:44px; margin:0 6px 6px 0; padding:0;
-  font-size:12px; border:1px solid #000; background:#fff; color:#000; }
-#ic-root .pickItem.on, #ic-root .pickItem.done { background:#000; color:#fff; }
-#ic-root .pickItem:active { background:#000; color:#fff; }
-#ic-root .opItem { width:132px; }
-#ic-root .egItem { width:286px; height:56px; line-height:16px; padding:2px 6px 0 6px; text-align:left; font-size: 12px; }
-#ic-root .lineBtn { display:block; width:405px; height:44px; line-height:42px; padding:0 8px;
-  margin:0 0 4px 0; text-align:left; font-size:12px; border:1px solid #000;
-  background:#fff; color:#000; }
-#ic-root .lineBtn.on { background:#000; color:#fff; }
-#ic-root .pickDesc { border-top:1px solid #000; margin-top:2px; padding:5px 0 3px 0;
-  font-size: 12px; line-height:16px; min-height:30px; }
-#ic-root .pickDesc b { font-size:12px; }
-#ic-root .pickNote { font-size: 12px; line-height:14px; color:#333; margin:2px 0 5px 0; }
-#ic-root .btn.w400 { width:405px; margin-right:0; }
-#ic-root .icBtn { float:left; width:76px; height:44px; margin-right:4px; padding:0; border:1px solid #000; background:#fff; color:#000; }
-#ic-root .icBtn.last { margin-right:0; }
-#ic-root .icBtn:active { background:#000; color:#fff; }
-#ic-root .icBtn[disabled] { border-color:#bbb; color:#999; }
-#ic-root .icG { display:block; height:25px; line-height:25px; font-size:17px; font-weight:bold; text-align:center; }
-#ic-root .icL { display:block; height:12px; line-height:12px; font-size: 12px; text-align:center; }
-#ic-root .icBars { display:block; width:18px; height:14px; margin:5px auto 0 auto; }
-#ic-root .icBars i { display:block; height:2px; width:18px; background:#000; margin-bottom:3px; }
-#ic-root .icBtn[disabled] .icBars i { background:#999; }
-#ic-root #ic-pzEloInput { float:left; width:84px; height:40px; line-height:40px; margin:0 6px 0 0; padding:0; border:1px solid #000; background:#fff; color:#000; font-size:20px; font-weight:bold; text-align:center; }
-#ic-root .eloChip { width:44px; min-width:44px; padding:0; margin-right:4px; }
-#ic-root .eloPreset { width:44px; min-width:44px; padding:0; margin-right:6px; font-size: 12px; }
-#ic-root #ic-pzMsg { clear:both; font-size: 12px; line-height:16px; height:18px; }
-#ic-root .btn, #ic-root .homeBtn, #ic-root .gbtn, #ic-root .mbtn, #ic-root .segBtn, #ic-root .selChip, #ic-root .pickItem, #ic-root .lineBtn, #ic-root .pbtn, #ic-root .tbtn, #ic-root .vback, #ic-root .homeBtn.tile, #ic-root .icBtn, #ic-root #ic-pureBack, #ic-root #ic-bPause { -webkit-border-radius: 10px; border-radius: 10px;
-  border: 1px solid #333; }
-#ic-root .btn:active, #ic-root .homeBtn:active, #ic-root .gbtn:active, #ic-root .mbtn:active, #ic-root .segBtn:active, #ic-root .selChip:active, #ic-root .pickItem:active, #ic-root .lineBtn:active, #ic-root .pbtn:active, #ic-root .tbtn:active, #ic-root .vback:active, #ic-root .icBtn:active, #ic-root #ic-pureBack:active { background: #000; color: #fff; }
-#ic-root .btn[disabled], #ic-root .icBtn[disabled], #ic-root .pbtn[disabled], #ic-root .tbtn[disabled], #ic-root .mbtn[disabled], #ic-root .gbtn[disabled] { border-color: #ccc; color: #aaa; }
-#ic-root #ic-hdr h1 { font-size: 26px; letter-spacing: 3px; }
-#ic-root #ic-hdrSub { color: #666; font-size: 12px; }
-#ic-root .vhead { border-bottom: 1px solid #cfcfcf; height: 42px; }
-#ic-root .vtitle { font-size: 20px; letter-spacing: 1px; }
-#ic-root .vback { height: 34px; line-height: 32px; font-size: 12px; }
-#ic-root .clab, #ic-root .flab { color: #666; font-size: 12px; }
-#ic-root .mk-sel { border: 3px solid #000; -webkit-border-radius: 4px; border-radius: 4px; }
-#ic-root .mk-last { border: 2px dotted #555; -webkit-border-radius: 4px; border-radius: 4px; }
-#ic-root .mk-hint { border: 3px dashed #000; -webkit-border-radius: 4px; border-radius: 4px; }
-#ic-root .mk-dot { -webkit-border-radius: 50%; border-radius: 50%; width: 11px; height: 11px; left: 22px; top: 22px; }
-#ic-root .mk-ring { -webkit-border-radius: 50%; border-radius: 50%; width: 18px; height: 18px; left: 17px; top: 17px; border-width: 3px; }
-#ic-root .mk-check { -webkit-border-radius: 3px; border-radius: 3px; left: 2px; top: 46px; width: 52px; height: 8px; }
-#ic-root .clock { border: 1px solid #999; }
-#ic-root .clabel { -webkit-border-radius: 8px 8px 0 0; border-radius: 8px 8px 0 0; background: #222; }
-#ic-root #ic-modeText { -webkit-border-radius: 8px; border-radius: 8px; background: #222; }
-#ic-root .modeCard, #ic-root .pal, #ic-root .pbtn, #ic-root #ic-fenInput, #ic-root #ic-pzEloInput { -webkit-border-radius: 10px; border-radius: 10px; }
-#ic-root .modeCard { border: 1px solid #333; }
-#ic-root .modeCard.on { background: #000; color: #fff; }
-#ic-root .modeCard .mcTitle { font-size: 17px; letter-spacing: 1px; }
-#ic-root .modeCard .mcDesc { color: #555; }
-#ic-root .modeCard.on .mcDesc { color: #ddd; }
-#ic-root .selChip.on, #ic-root .pickItem.on, #ic-root .pickItem.done, #ic-root .lineBtn.on, #ic-root .mbtn.on, #ic-root .segBtn.on, #ic-root .gbtn.on, #ic-root .tbtn.on { background: #000; color: #fff; border-color: #000; }
-#ic-root .pickDesc { border: 1px solid #d4d4d4; background: #f7f7f7; padding: 7px 10px; }
-#ic-root .pickNote, #ic-root .menuNote, #ic-root .mnote, #ic-root .note { color: #555; }
-#ic-root #ic-menuStatus { border: 1px solid #d4d4d4; background: #f7f7f7; padding: 7px 10px; }
-#ic-root .pbtn:active { background: #000; color: #fff; }
-#ic-root .pbtn:active img { -webkit-filter: invert(100%); filter: invert(100%); }
-#ic-root #ic-viewHome #ic-intro h3 { font-size: 24px; letter-spacing: 3px; border-bottom: 1px solid #ddd; padding-bottom: 8px; margin-bottom: 10px; }
-#ic-root #ic-viewHome #ic-intro p { color: #333; }
-#ic-root #ic-viewHome #ic-intro p.small { color: #000; }
-#ic-root #ic-viewHome .homeBtn.big { height: 52px; line-height: 50px; margin-bottom: 12px; }
-#ic-root .homeBtn.big { background: #000; color: #fff; border-color: #000; font-size: 18px; letter-spacing: 2px; }
-#ic-root .homeBtn.big:active { background: #333; color: #fff; }
-#ic-root #ic-viewHome .homeBtn.half { height: 52px; line-height: 50px; }
-#ic-root .homeBtn.half { background: #fafafa; border-color: #bbb; }
-#ic-root .homeBtn.tile { float: left; width: 188px; height: 100px; margin: 0 8px 12px 0; padding: 0;
-  background: #fff; border: 1px solid #bbb; text-align: center; }
-#ic-root .homeBtn.tile.last { margin-right: 0; }
-#ic-root .homeBtn.tile .tileIco { display: block; height: 40px; margin-top: 10px; }
-#ic-root .homeBtn.tile .tileName { display: block; font-size: 16px; font-weight: bold; line-height: 24px; }
-#ic-root .homeBtn.tile .tileSub { display: block; font-size: 12px; line-height: 17px; color: #666; }
-#ic-root .homeBtn.tile:active { background: #000; color: #fff; }
-#ic-root .homeBtn.tile:active .tileSub { color: #ddd; }
-#ic-root #ic-pureBack { width: 48px; height: 44px; line-height: 42px; padding: 0; background: #fff; }
-#ic-root #ic-pureBack svg { margin-top: 8px; }
-#ic-root #ic-pureBack:active { background: #000; color: #fff; }
-#ic-root #ic-pureInfo { width: 426px; margin-left: 6px; height: 44px;
-  border: 1px solid #d4d4d4; background: #f7f7f7;
-  -webkit-border-radius: 10px; border-radius: 10px;
-  padding: 3px 8px; -webkit-box-sizing: border-box; box-sizing: border-box; }
-#ic-root #ic-pureMain { font-size: 16px; line-height: 22px; letter-spacing: .3px; }
-#ic-root #ic-pureSub { font-size: 13px; line-height: 16px; color: #000; }
-#ic-root .pclock { float: left; width: 236px; height: 46px;
-  border: 2px solid #aaa; background: #fff; color: #000;
-  -webkit-border-radius: 11px; border-radius: 11px;
-  padding: 0 10px; -webkit-box-sizing: border-box; box-sizing: border-box; }
-#ic-root .pclock.first { margin-right: 8px; }
-#ic-root .pclock.on { border-color: #000; background: #000; color: #fff; }
-#ic-root .pcLab { float: left; font-size: 14px; font-weight: bold; line-height: 42px; }
-#ic-root .pcTime { float: right; font: bold 26px/42px "Courier New", Courier, monospace; letter-spacing: 1px; }
-#ic-root .icBtn { float: left; width: 76px; height: 46px; margin-right: 4px;
-  padding: 0; background: #fff; color: #000; border: 1px solid #333;
-  -webkit-border-radius: 11px; border-radius: 11px; }
-#ic-root .icBtn.last { margin-right: 0; }
-#ic-root .icBtn .svgIco, #ic-root #ic-ibClockIco .svgIco { margin-top: 8px; }
-#ic-root .icBtn:active { background: #000; color: #fff; }
-#ic-root .icBtn[disabled] { border-color: #d0d0d0; color: #b5b5b5; }
-#ic-root .icBtn .svgIco { margin: 0 auto; }
-#ic-root #ic-pureBack .svgIco { margin: 0 auto; }
-#ic-root .homeBtn.tile .svgIco { margin: 0 auto; }
-#ic-root #ic-ibClockIco .icoPause { display: none; }
-#ic-root #ic-ibClockIco.paused .icoRun { display: none; }
-#ic-root #ic-ibClockIco.paused .icoPause { display: block; }
-#ic-root .icBtn[disabled] .svgIco, #ic-root #ic-pureBack[disabled] .svgIco { opacity: .4; }
-#ic-root .eloChip, #ic-root .eloPreset { -webkit-border-radius: 8px; border-radius: 8px; }
-#ic-root .wrBar { -webkit-border-radius: 4px; border-radius: 4px; }
-#ic-root .wrFill { -webkit-border-radius: 2px; border-radius: 2px; }
-#xq-root .clr { clear: both; height: 0; line-height: 0; font-size: 0; }
-#xq-root .hide { display: none; }
-#xq-root #xq-logo { position: absolute; left: 0; top: 4px;
-  width: 34px; height: 34px; background: #000; color: #fff;
-  font-size: 21px; line-height: 34px; text-align: center;
-  letter-spacing: 0; }
-#xq-root #xq-hdr h1 { margin: 0 0 0 44px; font-weight: normal;
-  font-size: 25px; line-height: 34px; letter-spacing: 3px;
-  font-family: Georgia, "Songti SC", "STSong", serif; }
-#xq-root #xq-hdr .sub { margin: 0 0 0 44px; font-size: 9px; line-height: 13px;
-  letter-spacing: 1px; color: #000; }
-#xq-root #xq-hdrSub { position: absolute; right: 0; top: 5px; width: 150px;
-  text-align: right; font-size: 9px; line-height: 13px; }
-#xq-root #xq-hdrSub b { font-weight: normal; border-bottom: 1px solid #000; }
-#xq-root #xq-intro { display: none; height: 518px; border: 1px solid #000;
-  padding: 22px 18px 0 18px; -webkit-box-sizing: border-box; box-sizing: border-box;
-  font-size: 0; }
-#xq-root #xq-intro h3 { margin: 0 0 12px 0; font-size: 24px; line-height: 32px; letter-spacing: 2px;
-  font-weight: normal; font-family: Georgia, "Songti SC", "STSong", serif;
-  border-bottom: 2px solid #000; padding-bottom: 8px; }
-#xq-root #xq-intro p { margin: 0 0 10px 0; font-size: 12px; line-height: 20px; }
-#xq-root #xq-intro .big { font-size: 16px; line-height: 24px; font-weight: bold; margin: 16px 0 10px 0; }
-#xq-root #xq-intro .small { font-size: 10px; line-height: 15px; }
-#xq-root #xq-intro .tag { display: inline-block; border: 1px solid #000; padding: 0 5px; margin: 0 4px 4px 0; font-size: 10px; line-height: 18px; }
-#xq-root #xq-boardSide { float: left; width: 454px; height: 518px;
-  margin-left: 0; position: relative; }
-#xq-root #xq-fileTop { position: absolute; left: 0; top: 0; width: 454px; height: 14px; }
-#xq-root .fileNo { position: absolute; top: 0; width: 50px; height: 14px;
-  line-height: 14px; text-align: center;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 10px; color: #000; }
-#xq-root #xq-board { position: absolute; left: 0; top: 14px;
-  width: 450px; height: 500px;
-  border: 2px solid #000;
-  background: #fff;
-  -webkit-box-sizing: content-box; box-sizing: content-box; }
-#xq-root #xq-lineLayer, #xq-root #xq-diagLayer, #xq-root #xq-river, #xq-root #xq-cellLayer, #xq-root #xq-markLayer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-#xq-root #xq-lineLayer { z-index: 1; }
-#xq-root #xq-diagLayer { z-index: 1; }
-#xq-root #xq-river { z-index: 1; }
-#xq-root #xq-cellLayer { z-index: 2; }
-#xq-root #xq-markLayer { z-index: 4; width: 0; height: 0; }
-#xq-root .hline { position: absolute; height: 1px; background: #000; left: 25px; width: 400px; }
-#xq-root .vline { position: absolute; width: 1px; background: #000; top: 25px; height: 450px; }
-#xq-root .diag { position: absolute; height: 0; border-top: 1px solid #000;
-  width: 141px; -webkit-transform-origin: 0 0; transform-origin: 0 0; }
-#xq-root #xq-river span { position: absolute; top: 235px; font-size: 17px; letter-spacing: 5px;
-  font-family: "Songti SC", "STSong", "SimSun", Georgia, serif; }
-#xq-root #xq-river .r1 { left: 48px; }
-#xq-root #xq-river .r2 { right: 48px; }
-#xq-root .cell { position: absolute; width: 50px; height: 50px;
-  overflow: hidden; cursor: pointer;
-  -webkit-tap-highlight-color: rgba(0,0,0,0); }
-#xq-root .cell img { position: absolute; left: 3px; top: 3px; width: 44px; height: 44px;
-  z-index: 3; }
-#xq-root .mark { position: absolute; width: 50px; height: 50px; left: 0; top: 0;
-  pointer-events: none;
-  -webkit-box-sizing: border-box; box-sizing: border-box; }
-#xq-root .mk-sel { width: 42px; height: 42px; border: 3px dashed #000; margin: 3px 0 0 3px; }
-#xq-root .mk-check { width: 46px; height: 46px; border: 3px solid #000; margin: 1px 0 0 1px; }
-#xq-root .mk-last { width: 46px; height: 46px; border: 2px dotted #000; margin: 1px 0 0 1px; }
-#xq-root .mk-hint { width: 46px; height: 46px; border: 2px dashed #000; margin: 1px 0 0 1px; }
-#xq-root .mk-dot { width: 7px; height: 7px; background: #000; border-radius: 50%;
-  margin: 21px 0 0 21px; }
-#xq-root .mk-ring { width: 14px; height: 14px; border: 2px solid #000; border-radius: 50%;
-  margin: 18px 0 0 18px; }
-#xq-root #xq-modeText { height: 28px; line-height: 14px; background: #000; color: #fff;
-  text-align: center; font-size: 10px; letter-spacing: 0;
-  overflow: hidden; white-space: nowrap; }
-#xq-root #xq-turnText { height: 20px; line-height: 20px; text-align: center;
-  font-size: 14px; font-weight: bold; margin-top: 3px;
-  white-space: nowrap; }
-#xq-root #xq-metaText, #xq-root #xq-noteText { height: 13px; line-height: 13px; text-align: center;
-  font-size: 9px; white-space: nowrap; overflow: hidden; }
-#xq-root #xq-metaText { font-family: "Courier New", Courier, monospace; }
-#xq-root #xq-noteText { font-weight: bold; }
-#xq-root #xq-pauseBtn { width: 100%; height: 38px; margin: 4px 0 4px 0;
-  font-size: 12px; }
-#xq-root .clock { width: 100%; height: 60px; border: 1px solid #000; background: #fff;
-  margin-bottom: 4px; position: relative;
-  -webkit-box-sizing: border-box; box-sizing: border-box;
-  overflow: hidden; }
-#xq-root .clock.active { background: #000; color: #fff; }
-#xq-root .clock .clabel { position: absolute; left: 4px; top: 3px; font-size: 9px; line-height: 12px;
-  letter-spacing: 1px; }
-#xq-root .clock .ctime { position: absolute; left: 0; top: 19px; width: 100%;
-  text-align: center; font-family: "Courier New", Courier, monospace;
-  font-size: 23px; line-height: 26px; letter-spacing: 1px; }
-#xq-root #xq-moves { height: 226px; border-top: 1px solid #000; padding: 3px 1px 0 1px;
-  overflow-x: hidden; overflow-y: auto;
-  -webkit-box-sizing: border-box; box-sizing: border-box; }
-#xq-root #xq-movesTitle { font-size: 10px; line-height: 14px; font-weight: bold;
-  border-bottom: 1px solid #000; margin-bottom: 2px; }
-#xq-root .mv { font-size: 11px; line-height: 15px;
-  white-space: normal; overflow: hidden;
-  font-family: "Songti SC", "STSong", "SimSun", serif; }
-#xq-root .mv.ai { font-style: italic; }
-#xq-root .trow { height: 50px; }
-#xq-root .trow .btn { float: left; width: 133px; height: 50px;
-  margin-right: 4px; font-size: 14px; letter-spacing: 1px; }
-#xq-root .trow .btn.last { margin-right: 0; }
-#xq-root .trow .btn.w2 { width: 268px; }
-#xq-root .trow.five .btn { width: 107px; letter-spacing: 0; }
-#xq-root .btn.off { border-style: dashed; }
-#xq-root #xq-noClock { height: 22px; line-height: 22px; text-align: center;
-  border: 1px solid #000; font-size: 10px; letter-spacing: 1px;
-  margin: 4px 0; }
-#xq-root .anMeta { font-size: 9px; line-height: 13px; font-family: "Courier New", Courier, monospace; }
-#xq-root .anScore { font-family: "Courier New", Courier, monospace; font-size: 17px; line-height: 23px; }
-#xq-root .wrWrap { height: 20px; border: 1px solid #000; position: relative; margin: 3px 0 3px 0; overflow: hidden; }
-#xq-root .wrFill { position: absolute; left: 0; top: 0; height: 100%; background: #000; }
-#xq-root .wrLab { font-size: 10px; line-height: 13px; }
-#xq-root .anBest { font-size: 13px; line-height: 19px; font-weight: bold; }
-#xq-root .anLine { font-size: 10px; line-height: 15px; white-space: nowrap; overflow: hidden; }
-#xq-root .anSep { border-top: 1px dotted #000; margin: 4px 0 3px 0; }
-#xq-root .vhead { border-bottom: 2px solid #000; margin-bottom: 10px; padding-bottom: 6px; }
-#xq-root .vhead h2 { margin: 0; font-size: 20px; line-height: 26px; font-weight: normal;
-  letter-spacing: 2px; font-family: Georgia, "Songti SC", "STSong", serif; }
-#xq-root .vhead p { margin: 3px 0 0 0; font-size: 10px; line-height: 14px; }
-#xq-root .modeCard { float: left; width: 264px; height: 92px; margin-right: 8px;
-  border: 1px solid #000; padding: 10px;
-  -webkit-box-sizing: border-box; box-sizing: border-box;
-  cursor: pointer; -webkit-tap-highlight-color: rgba(0,0,0,0); }
-#xq-root .modeCard.last { margin-right: 0; }
-#xq-root .modeCard.sel { border: 3px solid #000; background: #fff; }
-#xq-root .modeCard b { display: block; font-size: 17px; line-height: 24px; font-weight: normal; letter-spacing: 1px; }
-#xq-root .modeCard span { display: block; font-size: 10px; line-height: 15px; margin-top: 4px; }
-#xq-root .modeCard em { display: block; font-size: 9px; line-height: 12px; font-style: normal; margin-top: 3px; }
-#xq-root #xq-aiOptions { margin-top: 12px; border-top: 1px solid #000; padding-top: 8px; }
-#xq-root .optLabel { font-size: 11px; line-height: 18px; font-weight: bold;
-  margin-top: 4px; }
-#xq-root .optRow { height: 48px; }
-#xq-root .optRow2 { height: 48px; }
-#xq-root .optBtn { float: left; height: 44px; width: 100px; margin-right: 6px;
-  font-size: 12px; }
-#xq-root .optBtn.last { margin-right: 0; }
-#xq-root .optBtn.sel { background: #000; color: #fff; }
-#xq-root .optBtn.work { width: 104px; }
-#xq-root .sideItem { width: 120px; margin-right: 8px; }
-#xq-root .levelItem { width: 174px; margin-right: 4px; }
-#xq-root .levelItem.last { margin-right: 0; }
-#xq-root #xq-levelNotes { clear: both; font-size: 9px; line-height: 13px;
-  border-left: 2px solid #000; padding-left: 6px; margin: 6px 0 2px 0; }
-#xq-root .optRow2 { overflow: hidden; }
-#xq-root .optRow { overflow: hidden; }
-#xq-root #xq-modeNotes { margin-top: 10px; font-size: 10px; line-height: 15px; border-left: 3px solid #000; padding-left: 8px; }
-#xq-root .btnRow { margin-top: 12px; height: 50px; }
-#xq-root .btnRow .btn { float: left; height: 50px; font-size: 14px; margin-right: 6px; }
-#xq-root .btnRow .wide { width: 300px; }
-#xq-root .btnRow .mid { width: 180px; }
-#xq-root .btnRow .small { width: 110px; }
-#xq-root .setBlock .lab { font-size: 11px; line-height: 18px; font-weight: bold; }
-#xq-root .setBlock .hint { font-size: 9px; line-height: 13px; }
-#xq-root .presetBtn { float: left; width: 102px; height: 44px; margin: 4px 4px 0 0;
-  font-size: 12px; }
-#xq-root .presetBtn.sel { background: #000; color: #fff; }
-#xq-root .setInput { height: 26px; line-height: 26px; font-size: 14px; }
-#xq-root .timeInput { width: 56px; }
-#xq-root .setInline { font-size: 11px; line-height: 30px; }
-#xq-root .toggleBtn { float: left; width: 90px; height: 44px; margin: 4px 6px 0 0; font-size: 12px; }
-#xq-root .toggleBtn.sel { background: #000; color: #fff; }
-#xq-root #xq-rulesText b { font-weight: bold; }
-#xq-root #xq-rulesText p { margin: 0 0 7px 0; }
-#xq-root #xq-rulesText .ruleLine { border-bottom: 1px dotted #000; padding-bottom: 5px; margin-bottom: 6px; }
-#xq-root #xq-rulesText .small { font-size: 9px; line-height: 13px; }
-#xq-root #xq-panelTitle { font-size: 15px; line-height: 22px; font-weight: bold; border-bottom: 1px solid #000; padding-bottom: 3px; }
-#xq-root #xq-panelBody { font-size: 11px; line-height: 17px; padding: 6px 0 2px 0; }
-#xq-root #xq-notationText { width: 100%; height: 230px; font-size: 13px; line-height: 20px;
-  border: 1px solid #000; background: #fff; color: #000;
-  -webkit-box-sizing: border-box; box-sizing: border-box;
-  padding: 6px; resize: none; }
-#xq-root .expHint { font-size: 11px; line-height: 16px; margin-top: 5px; }
-#xq-root #xq-panelBtns { min-height: 44px; }
-#xq-root #xq-panelBtns .btn { float: left; height: 44px; font-size: 12px; margin: 4px 4px 0 0;
-  width: 126px; }
-#xq-root #xq-panelBtns .btn.wide { width: 260px; }
-#xq-root #xq-panelBtns .btn.small { width: 86px; }
-#xq-root .ptime { font-family: "Courier New", Courier, monospace; font-size: 18px; }
-#xq-root .addRow { margin-top: 4px; }
-#xq-root .addBtn { float: left; width: 82px; height: 44px; margin: 3px 4px 0 0; font-size: 11px; }
-#xq-root .clockMsg { border-left: 3px solid #000; padding-left: 6px; margin-top: 4px; }
-#xq-root .clockTip { clear: both; font-size: 9px; line-height: 13px; margin-top: 6px; }
-#xq-root .aboutRow { font-size: 10px; line-height: 15px; word-break: break-all; word-wrap: break-word; }
-#xq-root #xq-viewSettings a { color: #000; text-decoration: underline; }
 </style>
 </head>
 <body>
 <div id="shell">
 
-  <!-- 全局顶栏：首页 / 棋种切换 / 唯一设置入口 -->
+  <!-- 全局顶栏：首页 / 当前棋种 / 唯一设置入口；棋种只在首页重新选择 -->
   <div id="topbar">
-    <button id="navHome" class="tbtn" type="button">首页</button>
-    <button id="tabIc" class="gswitch on" type="button">国际象棋</button>
-    <button id="tabXq" class="gswitch" type="button">中国象棋</button>
-    <button id="topSettings" class="tbtn" type="button">设置</button>
+    <button id="navHome" class="topBtn" type="button">首页</button>
+    <div id="topTitle">国际象棋</div>
+    <button id="topSettings" class="topBtn" type="button">设置</button>
   </div>
 
   <!-- 一级视图：欢迎页（棋种选择 → 任务选择） -->
@@ -1211,10 +1271,10 @@ button:active { background: #000; color: #fff; }
         <button id="notatDownload" type="button">下载 TXT</button>
       </div>
     </div>
-    <div id="fRules" class="funcBody" style="display:none">
+    <div id="fRules" class="funcBody">
       <div id="rulesContent"></div>
     </div>
-    <div id="fClock" class="funcBody" style="display:none">
+    <div id="fClock" class="funcBody">
       <div id="clockFunc"></div>
     </div>
   </div>
@@ -8426,7 +8486,7 @@ function shellStatus() {
 }
 function shellLeave() {
   flushClock();
-  if (GAME.running) { GAME.running = false; GAME.paused = true; }
+  if (GAME.running) { GAME.running = false; }
   saveState();
 }
 function shellEnter() {
@@ -8725,7 +8785,7 @@ window.XQ = {
         $(ids[i]).style.display = on ? 'block' : 'none';
       }
     }
-    if ($('topSettings')) $('topSettings').className = (name === 'settings') ? 'tbtn on' : 'tbtn';
+    if ($('topSettings')) $('topSettings').className = (name === 'settings') ? 'topBtn on' : 'topBtn';
     refreshChrome();
     fitShell();
   }
@@ -8756,8 +8816,7 @@ window.XQ = {
     var ic = $('ic-root'), xq = $('xq-root');
     ic.className = (g === 'ic') ? 'game-root active' : 'game-root';
     xq.className = (g === 'xq') ? 'game-root active' : 'game-root';
-    $('tabIc').className = (g === 'ic') ? 'gswitch on' : 'gswitch';
-    $('tabXq').className = (g === 'xq') ? 'gswitch on' : 'gswitch';
+    if ($('topTitle')) $('topTitle').innerHTML = (g === 'ic') ? '国际象棋' : '中国象棋';
     attachGlobals(g);
   }
 
@@ -8782,6 +8841,10 @@ window.XQ = {
   }
 
   function openWelcome(step, game) {
+    if (SHELL.view === 'work' || SHELL.view === 'functions') {
+      var prev = api();
+      if (prev && prev.shellLeave) prev.shellLeave();
+    }
     SHELL.welcomeStep = step || 'games';
     if (game) {
       SHELL.welcomeGame = game;
@@ -8857,8 +8920,13 @@ window.XQ = {
     var tabs = ['notation', 'rules', 'clock'], i, on;
     for (i = 0; i < tabs.length; i++) {
       on = (tabs[i] === SHELL.funcTab);
-      $('ftab' + tabs[i].charAt(0).toUpperCase() + tabs[i].slice(1)).className = on ? 'ftab on' : 'ftab';
-      $('f' + tabs[i].charAt(0).toUpperCase() + tabs[i].slice(1)).className = on ? 'funcBody on' : 'funcBody';
+      var tabId = 'ftab' + tabs[i].charAt(0).toUpperCase() + tabs[i].slice(1);
+      var bodyId = 'f' + tabs[i].charAt(0).toUpperCase() + tabs[i].slice(1);
+      if ($(tabId)) $(tabId).className = on ? 'ftab on' : 'ftab';
+      if ($(bodyId)) {
+        $(bodyId).className = on ? 'funcBody on' : 'funcBody';
+        $(bodyId).style.display = on ? 'block' : 'none';
+      }
     }
     setView('functions');
     renderFunctionBody();
@@ -8911,7 +8979,9 @@ window.XQ = {
       if (bs[k].getAttribute('data-add') !== null) {
         bs[k].onclick = (function (el) {
           return function () {
-            if (a.shellAddTime) a.shellAddTime(el.getAttribute('data-add'), parseInt(el.getAttribute('data-min'), 10));
+            var rawAdd = el.getAttribute('data-add');
+            var addVal = (rawAdd === 'red' || rawAdd === 'black') ? rawAdd : parseInt(rawAdd, 10);
+            if (a.shellAddTime) a.shellAddTime(addVal, parseInt(el.getAttribute('data-min'), 10));
             refreshChrome();
           };
         })(bs[k]);
@@ -9011,7 +9081,8 @@ window.XQ = {
     $('stTitle').innerHTML = st.title || '';
     $('stSub').innerHTML = st.sub || '';
 
-    var on = !!(a.SET && a.SET.clockOn);
+    var gameView = isGameView();
+    var on = !!(a.SET && a.SET.clockOn) && gameView;
     var noHist = !(a.GAME && a.GAME.hist && a.GAME.hist.length);
     $('clockBar').className = on ? 'on' : '';
     $('stPause').style.display = (on && !isPracticeActive()) ? 'inline-block' : 'none';
@@ -9036,9 +9107,9 @@ window.XQ = {
 
     /* 对局高频动作：仅对局页显示，练习页由状态条「退出练习」承担 */
     var practice = isPracticeActive();
-    var showDock = (SHELL.view === 'work') && isGameView() && !practice;
+    var showDock = (SHELL.view === 'work') && gameView && !practice;
     $('dock').className = showDock ? '' : 'off';
-    $('statusStrip').className = (SHELL.view === 'work') ? '' : 'off';
+    $('statusStrip').className = (SHELL.view === 'work' && gameView) ? '' : 'off';
 
     var busy;
     if (SHELL.game === 'ic') {
@@ -9090,8 +9161,6 @@ window.XQ = {
 
   function bindShell() {
     $('navHome').onclick = function () { openWelcome('games'); };
-    $('tabIc').onclick = function () { switchGame('ic'); };
-    $('tabXq').onclick = function () { switchGame('xq'); };
     $('topSettings').onclick = function () {
       if (SHELL.view === 'settings') closeSettings();
       else openSettings();
