@@ -581,22 +581,36 @@ button:active { background: #000; color: #fff; }
 .topview { display: none; width: 568px; }
 .topview.active { display: block; }
 
-/* ---- 全局顶栏：首页 / 当前棋种 / 唯一设置（棋种只在首页选） ---- */
+/* ---- 唯一顶栏：首页 / 棋种与状态 / 暂停或退出练习 / 设置 ---- */
 #topbar {
   height: 48px; border-bottom: 2px solid #000;
   display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
   -webkit-box-sizing: border-box; box-sizing: border-box;
 }
 .topBtn {
-  width: 62px; height: 46px; font-size: 15px; font-weight: bold;
+  width: 58px; height: 46px; font-size: 15px; font-weight: bold;
   border: 1px solid #000; border-radius: 6px; margin-right: 6px;
+  white-space: nowrap;
 }
 .topBtn.on { background: #000; color: #fff; }
+#topInfo {
+  -webkit-box-flex: 1; flex: 1; min-width: 0;
+  text-align: center; overflow: hidden;
+}
 #topTitle {
-  -webkit-box-flex: 1; flex: 1; text-align: center;
-  font-size: 17px; font-weight: bold; letter-spacing: 1px;
+  font-size: 16px; font-weight: bold; letter-spacing: 1px;
   white-space: nowrap; overflow: hidden;
 }
+#topStatus {
+  font-size: 12px; color: #333; line-height: 1.2;
+  white-space: nowrap; overflow: hidden;
+}
+.stBtn {
+  display: none; width: auto; min-width: 62px; padding: 0 10px;
+  height: 46px; font-size: 14px;
+}
+.stBtn:disabled { border-style: dashed; border-color: #999; color: #999; }
+.stBtn:disabled:active { background: #fff; color: #999; }
 #topSettings { margin-right: 0; }
 
 /* ---- 欢迎页 / 通用页头 ---- */
@@ -635,22 +649,7 @@ button:active { background: #000; color: #fff; }
 .practiceBtn b { display: block; font-size: 21px; margin-bottom: 8px; }
 .practiceBtn span { display: block; font-size: 13px; color: #333; line-height: 1.5; }
 
-/* ---- 工作区：状态条 + 横向棋钟条 + 棋盘 + 高频动作 ---- */
-#statusStrip {
-  height: 46px; padding: 0 4px;
-  display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
-  border-bottom: 1px solid #999;
-  -webkit-box-sizing: border-box; box-sizing: border-box;
-}
-#stTitle { font-size: 15px; font-weight: bold; white-space: nowrap; margin-right: 8px; }
-#stSub { font-size: 13px; color: #333; overflow: hidden; white-space: nowrap; -webkit-box-flex: 1; flex: 1; }
-.stBtn {
-  display: none; height: 46px; padding: 0 12px; margin-left: 6px;
-  font-size: 14px; font-weight: bold; border: 1px solid #000; border-radius: 6px;
-  white-space: nowrap;
-}
-.stBtn:disabled { border-style: dashed; border-color: #999; color: #999; }
-.stBtn:disabled:active { background: #fff; color: #999; }
+/* ---- 工作区：横向棋钟条 + 棋盘 + 高频动作 ---- */
 #clockBar {
   display: none; height: 46px; border-bottom: 1px solid #000;
   -webkit-box-sizing: border-box; box-sizing: border-box;
@@ -714,7 +713,7 @@ button:active { background: #000; color: #fff; }
   border-top: 2px solid #000; padding: 6px 0 0 0;
   display: -webkit-box; display: flex;
 }
-#statusStrip.off, #dock.off { display: none !important; }
+#dock.off { display: none !important; }
 .dbtn {
   -webkit-box-flex: 1; flex: 1; height: 48px;
   border: 1px solid #000; border-radius: 6px;
@@ -818,6 +817,8 @@ button:active { background: #000; color: #fff; }
 
 /* ---- 844×390 横屏：左右结构，棋盘置左 ---- */
 #shell.land { width: 844px; height: 382px; }
+#shell.land #topbar { height: 54px; }
+#shell.land .topBtn, #shell.land .stBtn { height: 52px; }
 #shell.land .topview { width: 844px; }
 #shell.land #workArea { width: 844px; height: 382px; position: relative; }
 #shell.land #gameArea { position: absolute; left: 0; top: 0; width: 430px; height: 382px; }
@@ -825,15 +826,14 @@ button:active { background: #000; color: #fff; }
 #shell.land #xq-root #xq-mainRow { width: 430px !important; height: 382px !important; }
 #shell.land #ic-root #ic-boardSide { zoom: 0.78; margin: 0 !important; }
 #shell.land #xq-root #xq-boardSide { zoom: 0.73; margin: 0 !important; }
-#shell.land #statusStrip { position: absolute; right: 0; top: 0; width: 404px; height: 48px; }
-#shell.land #clockBar { position: absolute; right: 0; top: 52px; width: 404px; height: 96px; display: none; }
+#shell.land #clockBar { position: absolute; right: 0; top: 0; width: 404px; height: 96px; display: none; }
 #shell.land #clockBar.on { display: block; }
 #shell.land #clockBar .cbox { height: 46px; border-right: 0; border-bottom: 1px solid #000; }
 #shell.land #clockBar .cbox:last-child { border-bottom: 0; }
 #shell.land #dock {
-  position: absolute; right: 0; top: 152px; width: 404px; display: block;
+  position: absolute; right: 0; top: 100px; width: 404px; display: block;
 }
-#shell.land #clockBar:not(.on) + #gameArea + #dock { top: 52px; }
+#shell.land #clockBar:not(.on) + #gameArea + #dock { top: 0; }
 #shell.land .dbtn {
   display: block; float: left; width: 196px; height: 50px; margin: 0 6px 8px 0;
 }
@@ -846,10 +846,15 @@ button:active { background: #000; color: #fff; }
 <body>
 <div id="shell">
 
-  <!-- 全局顶栏：首页 / 当前棋种 / 唯一设置入口；棋种只在首页重新选择 -->
+  <!-- 唯一顶栏：首页 / 当前棋种与状态 / 暂停棋钟或退出练习 / 唯一设置入口；棋种只在首页重新选择 -->
   <div id="topbar">
     <button id="navHome" class="topBtn" type="button">首页</button>
-    <div id="topTitle">国际象棋</div>
+    <div id="topInfo">
+      <div id="topTitle">国际象棋</div>
+      <div id="topStatus"><span id="stTitle"></span><span id="stSub"></span></div>
+    </div>
+    <button id="stPause" class="topBtn stBtn" type="button">暂停</button>
+    <button id="stBack" class="topBtn stBtn" type="button">退出练习</button>
     <button id="topSettings" class="topBtn" type="button">设置</button>
   </div>
 
@@ -888,12 +893,6 @@ button:active { background: #000; color: #fff; }
 
   <!-- 一级视图：工作区（对局 / 每局参数 / 练习 / 编辑器） -->
   <div id="workArea" class="topview">
-    <div id="statusStrip">
-      <span id="stTitle"></span>
-      <span id="stSub"></span>
-      <button id="stPause" class="stBtn" type="button">暂停</button>
-      <button id="stBack" class="stBtn" type="button">退出练习</button>
-    </div>
     <div id="clockBar">
       <div id="clockA" class="cbox on"><span id="clLabA" class="clab">黑方</span><span id="clTimeA" class="ctime">5:00</span></div>
       <div id="clockB" class="cbox"><span id="clLabB" class="clab">白方</span><span id="clTimeB" class="ctime">5:00</span></div>
@@ -5930,7 +5929,7 @@ function shellNotation() {
   return out.join(' ') || '尚未走子';
 }
 function shellStatus() {
-  if (PRAC.active) return { title: '练习中', sub: '点上方返回退出练习' };
+  if (PRAC.active) return { title: '练习中', sub: '点「退出练习」返回对局' };
   var t = '';
   if (GAME.result) t = GAME.result.title + ' · ' + GAME.result.sub;
   else if (GAME.thinking) t = '电脑思考中';
@@ -9078,11 +9077,12 @@ window.XQ = {
     var a = api(), st;
     if (!a || !a.shellStatus) return;
     st = a.shellStatus();
-    $('stTitle').innerHTML = st.title || '';
-    $('stSub').innerHTML = st.sub || '';
-
     var gameView = isGameView();
-    var on = !!(a.SET && a.SET.clockOn) && gameView;
+    var showStatus = (SHELL.view === 'work') && gameView;
+    $('stTitle').innerHTML = (showStatus && st.title) ? (st.title + ' · ') : '';
+    $('stSub').innerHTML = showStatus ? (st.sub || '') : '';
+
+    var on = !!(a.SET && a.SET.clockOn) && gameView && (SHELL.view === 'work');
     var noHist = !(a.GAME && a.GAME.hist && a.GAME.hist.length);
     $('clockBar').className = on ? 'on' : '';
     $('stPause').style.display = (on && !isPracticeActive()) ? 'inline-block' : 'none';
@@ -9109,7 +9109,6 @@ window.XQ = {
     var practice = isPracticeActive();
     var showDock = (SHELL.view === 'work') && gameView && !practice;
     $('dock').className = showDock ? '' : 'off';
-    $('statusStrip').className = (SHELL.view === 'work' && gameView) ? '' : 'off';
 
     var busy;
     if (SHELL.game === 'ic') {
