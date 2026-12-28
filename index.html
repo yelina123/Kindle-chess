@@ -7,7 +7,8 @@
 <style>
 
 /* ============================================================
-   Kindle 棋类 · 统一外壳（黑白墨水屏 / 单文件离线 / ES5）
+   Kindle 棋类 · 统一外壳（Astra 动线规范 / 黑白墨水屏 / ES5）
+   全局顶栏 / 欢迎页 / 工作区 / 功能子页 / 唯一设置页
    ============================================================ */
 html, body {
   margin: 0; padding: 0;
@@ -20,7 +21,7 @@ html, body {
   touch-action: manipulation;
 }
 img { border: 0; }
-button, input {
+button, input, textarea {
   font-family: Helvetica, Arial, "PingFang SC", "Heiti SC", sans-serif;
   color: #000; background: #fff;
   border: 1px solid #000; border-radius: 0;
@@ -33,48 +34,98 @@ button:active { background: #000; color: #fff; }
 .clr { clear: both; height: 0; line-height: 0; font-size: 0; }
 
 #shell {
-  width: 568px; margin: 0 auto; padding: 0 0 10px 0;
+  width: 568px; margin: 0 auto; padding: 0 0 8px 0;
   position: relative; -webkit-transform-origin: top left; transform-origin: top left;
 }
+.topview { display: none; width: 568px; }
+.topview.active { display: block; }
 
-/* ---- 顶部栏：棋种切换 + 唯一设置入口 ---- */
+/* ---- 全局顶栏：首页 / 棋种切换 / 唯一设置 ---- */
 #topbar {
-  height: 46px; border-bottom: 2px solid #000;
+  height: 48px; border-bottom: 2px solid #000;
   display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
-  padding: 0; -webkit-box-sizing: border-box; box-sizing: border-box;
-}
-.gswitch {
-  -webkit-box-flex: 1; flex: 1; height: 44px; margin-right: 6px;
-  font-size: 17px; font-weight: bold; letter-spacing: 1px;
-  border: 1px solid #000; border-radius: 6px; background: #fff; color: #000;
-}
-.gswitch.on { background: #000; color: #fff; }
-#topBrand {
-  font-size: 11px; color: #555; white-space: nowrap; padding: 0 2px; margin-right: 6px;
-}
-#topSettings {
-  width: 44px; height: 44px; border: 1px solid #000; border-radius: 6px;
-  background: #fff; display: -webkit-box; display: flex;
-  -webkit-box-align: center; align-items: center; -webkit-box-pack: center; justify-content: center;
-}
-#topSettings.on { background: #000; color: #fff; }
-
-/* ---- 统一状态条 ---- */
-#statusStrip {
-  height: 40px; padding: 0 4px;
-  display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
-  border-bottom: 1px solid #bbb;
   -webkit-box-sizing: border-box; box-sizing: border-box;
 }
-#stTitle { font-size: 15px; font-weight: bold; white-space: nowrap; }
-#stSub { font-size: 13px; color: #333; margin-left: 8px; overflow: hidden; white-space: nowrap; -webkit-box-flex: 1; flex: 1; }
-#stClock { font: bold 15px "Courier New", Courier, monospace; white-space: nowrap; margin-left: 6px; }
-#stBack {
-  display: none; height: 34px; padding: 0 10px; margin-left: 6px;
-  font-size: 13px; font-weight: bold; border: 1px solid #000; border-radius: 5px;
+.tbtn {
+  width: 62px; height: 44px; font-size: 15px; font-weight: bold;
+  border: 1px solid #000; border-radius: 6px; margin-right: 6px;
 }
+.gswitch {
+  -webkit-box-flex: 1; flex: 1; height: 44px; font-size: 16px; font-weight: bold;
+  border: 1px solid #000; border-radius: 6px; margin-right: 6px;
+}
+.gswitch.on, .tbtn.on { background: #000; color: #fff; }
+#topSettings { margin-right: 0; }
 
-/* ---- 棋盘主区 ---- */
+/* ---- 欢迎页 / 通用页头 ---- */
+.welHero { font-size: 28px; font-weight: bold; letter-spacing: 2px; margin: 18px 0 4px 0; }
+.welSub { font-size: 13px; color: #444; margin-bottom: 18px; }
+.welCard {
+  display: block; width: 100%; height: 148px; margin-bottom: 12px;
+  border: 2px solid #000; border-radius: 10px; text-align: left;
+  padding: 20px 18px;
+}
+.welCardT { display: block; font-size: 24px; font-weight: bold; margin-bottom: 10px; }
+.welCardD { display: block; font-size: 13px; color: #333; line-height: 1.6; }
+.welFoot { font-size: 12px; color: #555; margin-top: 14px; line-height: 1.6; }
+.pageHead {
+  display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
+  border-bottom: 2px solid #000; padding: 10px 0 10px 0; margin-bottom: 12px;
+}
+.pageHead h2 { margin: 0; font-size: 22px; font-weight: bold; -webkit-box-flex: 1; flex: 1; }
+.backBtn {
+  height: 44px; padding: 0 14px; font-size: 15px; font-weight: bold;
+  border: 1px solid #000; border-radius: 6px;
+}
+.taskBtn {
+  display: block; width: 100%; height: 76px; margin-bottom: 12px;
+  border: 2px solid #000; border-radius: 8px;
+  font-size: 20px; font-weight: bold; text-align: center;
+}
+.taskBtn.main { background: #000; color: #fff; }
+.taskBtn.main:active { background: #333; color: #fff; }
+.taskHint { font-size: 12px; color: #444; margin: -6px 0 12px 0; }
+.practiceBtn {
+  display: block; width: 100%; height: 96px; margin-bottom: 14px;
+  border: 2px solid #000; border-radius: 10px; text-align: left;
+  padding: 18px 16px;
+}
+.practiceBtn b { display: block; font-size: 21px; margin-bottom: 8px; }
+.practiceBtn span { display: block; font-size: 13px; color: #333; line-height: 1.5; }
+
+/* ---- 工作区：状态条 + 横向棋钟条 + 棋盘 + 高频动作 ---- */
+#statusStrip {
+  height: 46px; padding: 0 4px;
+  display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
+  border-bottom: 1px solid #999;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+}
+#stTitle { font-size: 15px; font-weight: bold; white-space: nowrap; margin-right: 8px; }
+#stSub { font-size: 13px; color: #333; overflow: hidden; white-space: nowrap; -webkit-box-flex: 1; flex: 1; }
+.stBtn {
+  display: none; height: 44px; padding: 0 12px; margin-left: 6px;
+  font-size: 14px; font-weight: bold; border: 1px solid #000; border-radius: 6px;
+  white-space: nowrap;
+}
+.stBtn:disabled { border-style: dashed; border-color: #999; color: #999; }
+.stBtn:disabled:active { background: #fff; color: #999; }
+#clockBar {
+  display: none; height: 46px; border-bottom: 1px solid #000;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+}
+#clockBar.on { display: -webkit-box; display: flex; }
+.cbox {
+  -webkit-box-flex: 1; flex: 1; height: 44px;
+  display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
+  -webkit-box-pack: center; justify-content: center;
+  border-right: 1px solid #000;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+}
+.cbox:last-child { border-right: 0; }
+.cbox.on { background: #000; color: #fff; }
+.clab { font-size: 13px; font-weight: bold; margin-right: 10px; }
+.ctime { font: bold 26px "Courier New", Courier, monospace; letter-spacing: 1px; }
+
 #gameArea { width: 568px; position: relative; }
 .game-root { display: none; width: 568px; }
 .game-root.active { display: block; }
@@ -84,16 +135,29 @@ button:active { background: #000; color: #fff; }
   margin-left: 0 !important;
 }
 
-/* 两棋棋盘区统一：左侧棋盘 454px + 右侧信息栏 108px，高 518px */
+/* 棋盘占满可用宽度；隐藏右侧信息栏，棋钟改横向紧凑条 */
 #ic-root #ic-pureBar, #xq-root #xq-intro,
-#ic-root #ic-pureClocks, #ic-root #ic-toolbar, #xq-root #xq-toolbar { display: none !important; }
+#ic-root #ic-pureClocks, #ic-root #ic-toolbar, #xq-root #xq-toolbar,
+#ic-root #ic-panelSide, #xq-root #xq-rightCol,
+#ic-root #ic-btnPause, #xq-root #xq-pauseBtn,
+#xq-root #xq-noClock, #xq-root #xq-offTips { display: none !important; }
 #ic-root #ic-pureBar.prac-on { display: block !important; }
+#ic-root #ic-pureBack { display: none !important; }
 #ic-root #ic-app.pure { width: 568px; padding: 0; }
-#ic-root #ic-viewGame #ic-mainRow, #xq-root #xq-mainRow {
-  width: 568px !important; height: 518px !important; margin: 0 !important;
+
+#ic-root #ic-viewGame #ic-mainRow {
+  width: 568px !important; height: 580px !important; margin: 0 !important;
 }
-#ic-root #ic-boardSide, #xq-root #xq-boardSide {
-  float: left !important; width: 454px !important; height: 518px !important; margin: 0 !important;
+#xq-root #xq-mainRow {
+  width: 568px !important; height: 602px !important; margin: 0 !important;
+}
+#ic-root #ic-boardSide {
+  float: none !important; width: 454px !important; height: 482px !important;
+  margin: 0 auto !important; zoom: 1.2;
+}
+#xq-root #xq-boardSide {
+  float: none !important; width: 454px !important; height: 518px !important;
+  margin: 0 auto !important; zoom: 1.16;
 }
 #ic-root #ic-board {
   left: 3px !important; top: 14px !important; width: 448px !important; height: 448px !important;
@@ -101,86 +165,59 @@ button:active { background: #000; color: #fff; }
 #xq-root #xq-board {
   left: 2px !important; top: 14px !important; width: 450px !important; height: 500px !important;
 }
-#ic-root #ic-viewGame #ic-panelSide, #xq-root #xq-rightCol {
-  display: block !important; float: left !important; width: 108px !important; height: 518px !important;
-  margin: 0 0 0 2px !important; padding: 0 0 0 6px !important;
-  border-left: 1px solid #000;
-  -webkit-box-sizing: border-box !important; box-sizing: border-box !important;
-  font-family: Helvetica, Arial, "PingFang SC", sans-serif;
-}
-#ic-root #ic-btnPause, #xq-root #xq-pauseBtn,
-#xq-root #xq-noClock, #xq-root #xq-offTips { display: none !important; }
 
-/* 侧栏大棋钟统一 */
-#ic-root .clock, #xq-root .clock {
-  width: 100%; height: 60px; margin: 0 0 8px 0;
-  border: 1px solid #000; border-radius: 8px;
-  background: #fff; color: #000; overflow: hidden;
-  -webkit-box-sizing: border-box; box-sizing: border-box;
-}
-#ic-root .clock.on, #xq-root .clock.active { background: #000; color: #fff; }
-#ic-root .clabel, #xq-root .clabel {
-  height: 18px; line-height: 18px; padding: 0 0 0 6px;
-  background: #222; color: #fff; font-size: 11px; font-weight: bold;
-}
-#ic-root .clock.on .clabel, #xq-root .clock.active .clabel { background: #000; }
-#ic-root .ctime, #xq-root .ctime {
-  height: 40px; line-height: 40px; text-align: center;
-  font: bold 26px "Courier New", Courier, monospace;
-  letter-spacing: 0;
-}
-#xq-root #xq-clockALabel, #xq-root #xq-clockBLabel {
-  position: static; padding: 0 0 0 6px;
-}
-#xq-root #xq-clockATime, #xq-root #xq-clockBTime {
-  position: static; font-size: 26px; line-height: 40px;
-}
-#xq-root #xq-modeText {
-  background: #000; color: #fff; font-size: 11px; font-weight: bold;
-  border-radius: 6px 6px 0 0; height: 26px; line-height: 13px; padding: 0 2px;
-}
-#xq-root #xq-turnText { font-size: 14px; height: 22px; line-height: 22px; margin-top: 4px; }
-#ic-root #ic-modeText, #ic-root #ic-turnText, #ic-root #ic-metaText, #ic-root #ic-noteText {
-  font-family: Helvetica, Arial, "PingFang SC", sans-serif;
-}
-#ic-root #ic-movesBox, #xq-root #xq-moveList { font-family: Georgia, "Songti SC", serif; }
-#xq-root #xq-moves { height: 210px; }
-
-/* ---- 统一动作坞：所有对局动作平铺，无二级菜单 ---- */
+/* 对局页高频动作：单行，最多 6 个 */
 #dock {
   border-top: 2px solid #000; padding: 6px 0 0 0;
+  display: -webkit-box; display: flex;
 }
-.drow {
-  display: -webkit-box; display: flex; margin-bottom: 5px;
-}
+#statusStrip.off, #dock.off { display: none !important; }
 .dbtn {
-  -webkit-box-flex: 1; flex: 1; height: 46px;
+  -webkit-box-flex: 1; flex: 1; height: 48px;
   border: 1px solid #000; border-radius: 6px;
-  font-size: 14px; font-weight: bold; text-align: center; margin-right: 5px;
+  font-size: 15px; font-weight: bold; text-align: center; margin-right: 5px;
   background: #fff; color: #000; white-space: nowrap;
 }
-.drow .dbtn:last-child { margin-right: 0; }
+.dbtn:last-child { margin-right: 0; }
 .dbtn.off { display: none; }
 .dbtn:disabled { border-style: dashed; border-color: #999; color: #999; background: #fff; }
 .dbtn:disabled:active { background: #fff; color: #999; }
-#dockSimplified { display: none; }
 
-/* ---- 统一覆盖页：设置 / 规则 / 棋谱 ---- */
-.sheet {
-  display: none; position: absolute; left: 0; top: 46px; width: 568px;
-  bottom: 0; background: #fff; z-index: 60;
-  overflow-x: hidden; overflow-y: auto;
-  border-top: 1px solid #000;
-  -webkit-box-sizing: border-box; box-sizing: border-box;
-  padding: 12px 14px 20px 14px;
+/* ---- 功能子页：棋谱 / 规则 / 棋钟 ---- */
+.funcTabs { display: -webkit-box; display: flex; margin-bottom: 12px; }
+.ftab {
+  -webkit-box-flex: 1; flex: 1; height: 44px; font-size: 15px; font-weight: bold;
+  border: 1px solid #000; border-radius: 6px; margin-right: 6px;
 }
-.sheet.on { display: block; }
-.sheetHead {
-  display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center;
-  border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px;
+.ftab:last-child { margin-right: 0; }
+.ftab.on { background: #000; color: #fff; }
+.funcBody { display: none; }
+.funcBody.on { display: block; }
+#notatText {
+  width: 100%; height: 320px; font: 15px/1.6 Georgia, "Songti SC", serif;
+  border: 1px solid #000; border-radius: 6px; padding: 8px;
+  -webkit-box-sizing: border-box; box-sizing: border-box; resize: none;
 }
-.sheetHead h2 { margin: 0; font-size: 22px; font-weight: bold; -webkit-box-flex: 1; flex: 1; }
-.sheetBack { height: 44px; padding: 0 16px; font-size: 15px; font-weight: bold; border: 1px solid #000; border-radius: 6px; }
+#notatReview { display: -webkit-box; display: flex; margin-top: 8px; }
+.fbtn {
+  -webkit-box-flex: 1; flex: 1; height: 44px; font-size: 14px; font-weight: bold;
+  border: 1px solid #000; border-radius: 6px; margin-right: 6px;
+}
+.fbtn:last-child { margin-right: 0; }
+.notatBtns { display: -webkit-box; display: flex; margin-top: 10px; }
+.notatBtns button {
+  -webkit-box-flex: 1; flex: 1; height: 46px; font-size: 15px; font-weight: bold;
+  border-radius: 6px; margin-right: 8px;
+}
+.notatBtns button:last-child { margin-right: 0; }
+.ruleP { font-size: 14px; line-height: 1.65; margin: 0 0 10px 0; }
+.cfunRow { display: -webkit-box; display: flex; -webkit-box-align: center; align-items: center; margin-bottom: 10px; }
+.cfunLab { width: 130px; font-size: 15px; font-weight: bold; margin-right: 8px; }
+.cfunBtns { -webkit-box-flex: 1; flex: 1; display: -webkit-box; display: flex; }
+.cfunBtns .fbtn { margin-right: 6px; }
+.cfunBtns .fbtn:last-child { margin-right: 0; }
+
+/* ---- 唯一设置页 ---- */
 .sect { border: 1px solid #000; border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
 .sectTitle { font-size: 16px; font-weight: bold; margin-bottom: 6px; }
 .sectHint { font-size: 12px; color: #444; line-height: 1.45; margin-bottom: 8px; }
@@ -188,23 +225,14 @@ button:active { background: #000; color: #fff; }
 .segLabel { width: 96px; font-size: 14px; font-weight: bold; margin-right: 6px; }
 .segBtns { -webkit-box-flex: 1; flex: 1; display: -webkit-box; display: flex; }
 .sbtn {
-  -webkit-box-flex: 1; flex: 1; height: 40px; font-size: 13px; margin-right: 6px;
+  -webkit-box-flex: 1; flex: 1; height: 42px; font-size: 13px; margin-right: 6px;
   border: 1px solid #000; border-radius: 5px; background: #fff;
 }
 .segBtns .sbtn:last-child { margin-right: 0; }
 .sbtn.on { background: #000; color: #fff; font-weight: bold; }
 .aboutLine { font-size: 12px; line-height: 1.7; color: #222; word-break: break-all; }
-.ruleP { font-size: 14px; line-height: 1.65; margin: 0 0 10px 0; }
-#notatText {
-  width: 100%; height: 300px; font: 15px/1.6 Georgia, "Songti SC", serif;
-  border: 1px solid #000; border-radius: 6px; padding: 8px;
-  -webkit-box-sizing: border-box; box-sizing: border-box; resize: none;
-}
-.notatBtns { display: -webkit-box; display: flex; margin-top: 10px; }
-.notatBtns button { -webkit-box-flex: 1; flex: 1; height: 44px; font-size: 15px; font-weight: bold; border-radius: 6px; margin-right: 8px; }
-.notatBtns button:last-child { margin-right: 0; }
 
-/* ---- 两棋内部子视图统一（开新局 / 编辑器 / 练习） ---- */
+/* ---- 引擎内部子视图（新局参数 / 练习设置 / 编辑器） ---- */
 #ic-root .vhead, #xq-root .vhead { border-bottom: 2px solid #000; padding: 6px 0 10px 0; margin-bottom: 10px; }
 #ic-root .vtitle, #xq-root .vhead h2 { font-size: 22px; font-weight: bold; }
 #xq-root .vhead p { font-size: 13px; color: #333; margin: 4px 0 0 0; }
@@ -230,6 +258,33 @@ button:active { background: #000; color: #fff; }
 #ic-root #ic-actionPanel, #xq-root #xq-panel {
   position: absolute; left: 0; top: 46px; width: 568px; z-index: 55;
 }
+#ic-root #ic-viewMode, #xq-root #xq-viewMode,
+#ic-root #ic-viewPuzzle, #ic-root #ic-viewOpening, #ic-root #ic-viewEndgame,
+#ic-root #ic-viewEditor { width: 568px; }
+
+/* ---- 844×390 横屏：左右结构，棋盘置左 ---- */
+#shell.land { width: 844px; height: 382px; }
+#shell.land .topview { width: 844px; }
+#shell.land #workArea { width: 844px; height: 382px; position: relative; }
+#shell.land #gameArea { position: absolute; left: 0; top: 0; width: 430px; height: 382px; }
+#shell.land #ic-root #ic-viewGame #ic-mainRow,
+#shell.land #xq-root #xq-mainRow { width: 430px !important; height: 382px !important; }
+#shell.land #ic-root #ic-boardSide { zoom: 0.78; margin: 0 !important; }
+#shell.land #xq-root #xq-boardSide { zoom: 0.73; margin: 0 !important; }
+#shell.land #statusStrip { position: absolute; right: 0; top: 0; width: 404px; height: 48px; }
+#shell.land #clockBar { position: absolute; right: 0; top: 52px; width: 404px; height: 96px; display: none; }
+#shell.land #clockBar.on { display: block; }
+#shell.land #clockBar .cbox { height: 46px; border-right: 0; border-bottom: 1px solid #000; }
+#shell.land #clockBar .cbox:last-child { border-bottom: 0; }
+#shell.land #dock {
+  position: absolute; right: 0; top: 152px; width: 404px; display: block;
+}
+#shell.land #clockBar:not(.on) + #gameArea + #dock { top: 52px; }
+#shell.land .dbtn {
+  display: block; float: left; width: 196px; height: 50px; margin: 0 6px 8px 0;
+}
+#shell.land #dock:after { content: ""; display: block; clear: both; height: 0; }
+#shell.land #viewWelcome .welCard { height: 130px; }
 
 
 #ic-root .clr { clear: both; height: 0; line-height: 0; font-size: 0; }
@@ -730,21 +785,60 @@ button:active { background: #000; color: #fff; }
 <body>
 <div id="shell">
 
+  <!-- 全局顶栏：首页 / 棋种切换 / 唯一设置入口 -->
   <div id="topbar">
+    <button id="navHome" class="tbtn" type="button">首页</button>
     <button id="tabIc" class="gswitch on" type="button">国际象棋</button>
     <button id="tabXq" class="gswitch" type="button">中国象棋</button>
-    <span id="topBrand">Kindle 棋类</span>
-    <button id="topSettings" type="button" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1-1.56 1.7 1.7 0 0 0-1.88.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.88l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.88.34H9a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.88-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.88V9a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg></button>
+    <button id="topSettings" class="tbtn" type="button">设置</button>
   </div>
 
-  <div id="statusStrip">
-    <span id="stTitle">线下 · 两人同屏</span>
-    <span id="stSub">白方走棋</span>
-    <span id="stClock"></span>
-    <button id="stBack" type="button">退出练习</button>
+  <!-- 一级视图：欢迎页（棋种选择 → 任务选择） -->
+  <div id="viewWelcome" class="topview">
+    <div id="welGames">
+      <div class="welHero">Kindle 棋类</div>
+      <div class="welSub">国际象棋 · 中国象棋　单文件离线 · 点按操作</div>
+      <button id="welIc" class="welCard" type="button">
+        <span class="welCardT">国际象棋</span>
+        <span class="welCardD">完整规则 · 六种变体 · 题库 / 开局 / 残局练习 · 棋盘编辑</span>
+      </button>
+      <button id="welXq" class="welCard" type="button">
+        <span class="welCardT">中国象棋</span>
+        <span class="welCardD">完整规则 · 中文记谱与导出 · 六档人机 · 棋钟与提示</span>
+      </button>
+      <div class="welFoot">有保存对局时，打开即直接进入棋盘；点「首页」可回到此处。</div>
+    </div>
+    <div id="welTasks" style="display:none">
+      <div class="pageHead">
+        <h2 id="welTitle">国际象棋</h2>
+        <button id="welBackGames" class="backBtn" type="button">返回棋种选择</button>
+      </div>
+      <div id="welTaskList"></div>
+    </div>
   </div>
 
-  <div id="gameArea">
+  <!-- 一级视图：练习选择（国际象棋） -->
+  <div id="viewPractice" class="topview">
+    <div class="pageHead">
+      <h2>练习</h2>
+      <button id="prBack" class="backBtn" type="button">返回</button>
+    </div>
+    <div id="prList"></div>
+  </div>
+
+  <!-- 一级视图：工作区（对局 / 每局参数 / 练习 / 编辑器） -->
+  <div id="workArea" class="topview">
+    <div id="statusStrip">
+      <span id="stTitle"></span>
+      <span id="stSub"></span>
+      <button id="stPause" class="stBtn" type="button">暂停</button>
+      <button id="stBack" class="stBtn" type="button">退出练习</button>
+    </div>
+    <div id="clockBar">
+      <div id="clockA" class="cbox on"><span id="clLabA" class="clab">黑方</span><span id="clTimeA" class="ctime">5:00</span></div>
+      <div id="clockB" class="cbox"><span id="clLabB" class="clab">白方</span><span id="clTimeB" class="ctime">5:00</span></div>
+    </div>
+    <div id="gameArea">
 <div id="ic-root" class="game-root active">
 
 </head>
@@ -1081,54 +1175,60 @@ button:active { background: #000; color: #fff; }
 </div>
 
 </div>
-  </div><!-- /gameArea -->
+    </div><!-- /gameArea -->
 
-  <div id="dock">
-    <div class="drow">
+    <!-- 对局页：仅高频、局面相关动作，单行不超 6 个 -->
+    <div id="dock">
       <button id="dock-undo" class="dbtn" type="button">悔棋</button>
       <button id="dock-flip" class="dbtn" type="button">翻转</button>
       <button id="dock-hint" class="dbtn off" type="button">提示</button>
       <button id="dock-analyse" class="dbtn" type="button">分析</button>
-      <button id="dock-notation" class="dbtn" type="button">棋谱</button>
       <button id="dock-new" class="dbtn" type="button">新局</button>
+      <button id="dock-func" class="dbtn" type="button">功能</button>
     </div>
-    <div class="drow">
-      <button id="dock-prev" class="dbtn off" type="button">上一步</button>
-      <button id="dock-next" class="dbtn off" type="button">下一步</button>
-      <button id="dock-live" class="dbtn off" type="button">当前局面</button>
-      <button id="dock-clock" class="dbtn" type="button">棋钟</button>
-      <button id="dock-pause" class="dbtn" type="button">暂停</button>
-      <button id="dock-rules" class="dbtn" type="button">规则</button>
+  </div><!-- /workArea -->
+
+  <!-- 一级视图：功能子页（棋谱 / 规则 / 棋钟），覆盖工作区 -->
+  <div id="viewFunctions" class="topview">
+    <div class="pageHead">
+      <h2>功能</h2>
+      <button id="funcBack" class="backBtn" type="button">返回对局</button>
     </div>
-    <div class="drow" id="dockIcExtra">
-      <button id="dock-puzzle" class="dbtn" type="button">题库</button>
-      <button id="dock-opening" class="dbtn" type="button">开局</button>
-      <button id="dock-endgame" class="dbtn" type="button">残局</button>
-      <button id="dock-editor" class="dbtn" type="button">编辑器</button>
+    <div class="funcTabs">
+      <button id="ftabNotation" class="ftab on" type="button">棋谱</button>
+      <button id="ftabRules" class="ftab" type="button">规则</button>
+      <button id="ftabClock" class="ftab" type="button">棋钟</button>
+    </div>
+    <div id="fNotation" class="funcBody">
+      <textarea id="notatText" readonly="readonly"></textarea>
+      <div id="notatReview" style="display:none">
+        <button id="notatPrev" class="fbtn" type="button">上一步</button>
+        <button id="notatNext" class="fbtn" type="button">下一步</button>
+        <button id="notatLive" class="fbtn" type="button">当前局面</button>
+      </div>
+      <div class="notatBtns">
+        <button id="notatCopy" type="button">复制文本</button>
+        <button id="notatDownload" type="button">下载 TXT</button>
+      </div>
+    </div>
+    <div id="fRules" class="funcBody" style="display:none">
+      <div id="rulesContent"></div>
+    </div>
+    <div id="fClock" class="funcBody" style="display:none">
+      <div id="clockFunc"></div>
     </div>
   </div>
 
-  <!-- 唯一设置页（顶部栏设置按钮进入） -->
-  <div id="sheetSettings" class="sheet">
-    <div class="sheetHead"><h2>设置</h2><button id="setClose" class="sheetBack" type="button">返回</button></div>
+  <!-- 一级视图：唯一设置页 -->
+  <div id="viewSettings" class="topview">
+    <div class="pageHead">
+      <h2>设置</h2>
+      <button id="setClose" class="backBtn" type="button">返回</button>
+    </div>
     <div id="setContent"></div>
   </div>
 
-  <!-- 规则页 -->
-  <div id="sheetRules" class="sheet">
-    <div class="sheetHead"><h2 id="rulesTitle">规则</h2><button id="rulesClose" class="sheetBack" type="button">返回</button></div>
-    <div id="rulesContent"></div>
-  </div>
-
-  <!-- 棋谱面板 -->
-  <div id="sheetNotation" class="sheet">
-    <div class="sheetHead"><h2>棋谱</h2><button id="notatClose" class="sheetBack" type="button">返回</button></div>
-    <textarea id="notatText" readonly="readonly"></textarea>
-    <div class="notatBtns">
-      <button id="notatCopy" type="button">复制文本</button>
-      <button id="notatDownload" type="button">下载 TXT</button>
-    </div>
-  </div>
+</div><!-- /shell -->
 </div>
 <script>
 (function () {
@@ -5644,9 +5744,9 @@ function renderIcons() {
 
 function bindExtra() {
   byId('pureBack').onclick = function () { if (PRAC.active) exitPractice(); else { GAME.pending = null; GAME.selected = -1; hidePanel(); showView('game'); renderAll(); } };
-  byId('pzBack').onclick = function () { showView('game'); renderAll(); };
-  byId('opBack').onclick = function () { showView('game'); renderAll(); };
-  byId('egBack').onclick = function () { showView('game'); renderAll(); };
+  byId('pzBack').onclick = function () { if (window.SHELL) SHELL.backFromPracticeSetup(); else { showView('game'); renderAll(); } };
+  byId('opBack').onclick = function () { if (window.SHELL) SHELL.backFromPracticeSetup(); else { showView('game'); renderAll(); } };
+  byId('egBack').onclick = function () { if (window.SHELL) SHELL.backFromPracticeSetup(); else { showView('game'); renderAll(); } };
 }
 
 /* ---------- 事件与启动 ---------- */
@@ -5802,6 +5902,18 @@ function shellPractice(type) {
   else renderEndgameSetup();
 }
 function shellEditor() { NAV.editorReturn = 'game'; openEditor(); }
+function shellView() { return CUR_VIEW; }
+function shellAddTime(color, mins) {
+  if (GAME.result) return;
+  CLK[clockKey(color)] += mins * 60000;
+  renderClocks(); saveState();
+}
+function shellExitPractice() {
+  if (!PRAC.active) return;
+  exitPractice();
+  showView('game');
+  renderAll();
+}
 
 
 /* ---- 合并外壳 API 导出 ---- */
@@ -6105,7 +6217,10 @@ window.IC = {
     shellSettingSave: shellSettingSave,
     shellSettingSync: shellSettingSync,
     shellPractice: shellPractice,
-    shellEditor: shellEditor
+    shellEditor: shellEditor,
+    shellView: shellView,
+    shellAddTime: shellAddTime,
+    shellExitPractice: shellExitPractice
 };
 })();
 (function () {
@@ -8325,6 +8440,8 @@ function shellEnter() {
 function shellSettingSet(k, v) { SET[k] = v; }
 function shellSettingSave() { applySettings(false); }
 function shellSettingSync() { render(); }
+function shellView() { return GAME.view; }
+function shellAddTime(color, mins) { addTime(color === 'red' ? RED : BLACK, mins * 60); }
 
 
 /* ---- 合并外壳 API 导出 ---- */
@@ -8522,22 +8639,32 @@ window.XQ = {
     shellEnter: shellEnter,
     shellSettingSet: shellSettingSet,
     shellSettingSave: shellSettingSave,
-    shellSettingSync: shellSettingSync
+    shellSettingSync: shellSettingSync,
+    shellView: shellView,
+    shellAddTime: shellAddTime
 };
 })();
 /* ============================================================
-   Kindle 棋类 · 统一外壳适配层（ES3/ES5，单文件离线）
-   唯一顶部栏 / 唯一设置页 / 棋盘优先 / 平铺动作坞
+   Kindle 棋类 · 统一外壳导航层（Astra 规范 / ES3/ES5 单文件离线）
+   全局顶栏 / 欢迎页 / 工作区 / 功能子页 / 唯一设置页
+   导航只负责路由，不写棋规与存档格式
    ============================================================ */
 (function () {
   var SHELL = {
     game: 'ic',
-    attached: null,
-    sheet: ''
+    view: 'welcome',        /* welcome | practice | work | functions | settings */
+    welcomeStep: 'games',   /* games | tasks */
+    welcomeGame: 'ic',
+    funcTab: 'notation',    /* notation | rules | clock */
+    settingsReturn: 'welcome',
+    practiceReturn: 'welcome',
+    practiceFromMenu: false,
+    attached: null
   };
 
   function $(id) { return document.getElementById(id); }
   function api() { return SHELL.game === 'ic' ? window.IC : window.XQ; }
+  function show(id, on) { var el = $(id); if (el) el.style.display = on ? 'block' : 'none'; }
 
   function attachGlobals(g) {
     var src = g === 'ic' ? window.IC : window.XQ;
@@ -8555,39 +8682,19 @@ window.XQ = {
     SHELL.attached = src;
   }
 
-  function closeSheets() {
-    var ids = ['sheetSettings', 'sheetRules', 'sheetNotation'], i;
-    for (i = 0; i < ids.length; i++) {
-      if ($(ids[i])) $(ids[i]).className = 'sheet';
-    }
-    if ($('topSettings')) $('topSettings').className = '';
-    SHELL.sheet = '';
-  }
-
-  function openSheet(id) {
-    closeSheets();
-    $(id).className = 'sheet on';
-    if (id === 'sheetSettings') $('topSettings').className = 'on';
-    SHELL.sheet = id;
-    fitShell();
-  }
-
   function fitShell() {
     var sh = $('shell');
     if (!sh) return;
+    var vw = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 600;
+    var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 800;
+    var land = (vw > vh && vh < 500);
+    sh.className = land ? 'land' : '';
     var cur = parseFloat(sh.style.zoom);
     if (!(cur > 0)) cur = 1;
     sh.style.zoom = 1;
-    var w = Math.max(sh.offsetWidth || 0, sh.scrollWidth || 0, 568);
-    var h = Math.max(sh.offsetHeight || 0, sh.scrollHeight || 0, 720);
-    var sheets = sh.getElementsByClassName('sheet on'), i, oh;
-    for (i = 0; i < sheets.length; i++) {
-      oh = sheets[i].scrollHeight + 46;
-      if (oh > h) h = oh;
-    }
+    var w = Math.max(sh.offsetWidth || 0, sh.scrollWidth || 0, land ? 844 : 568);
+    var h = Math.max(sh.offsetHeight || 0, sh.scrollHeight || 0, land ? 382 : 720);
     sh.style.zoom = cur;
-    var vw = window.innerWidth || (document.documentElement && document.documentElement.clientWidth) || 600;
-    var vh = window.innerHeight || (document.documentElement && document.documentElement.clientHeight) || 800;
     if (window.screen && screen.width && screen.width < vw) vw = screen.width;
     if (window.screen && screen.height && screen.height < h * 0.5 && screen.height < vh) vh = screen.height;
     var s = (vw - 2) / (w || 568);
@@ -8599,14 +8706,52 @@ window.XQ = {
     sh.style.zoom = s;
     var left = Math.max(0, (vw - w * s) / 2);
     sh.style.marginLeft = (left / s).toFixed(1) + 'px';
+    /* 二次收敛：部分视图在首轮计算后才撑开，立即重算避免溢出 */
+    var d = document.documentElement;
+    if (!SHELL._fitting && d && (d.scrollHeight > vh + 2 || d.scrollWidth > vw + 2)) {
+      SHELL._fitting = true;
+      fitShell();
+      SHELL._fitting = false;
+    }
   }
 
-  function switchGame(g, silent) {
-    if (g !== 'ic' && g !== 'xq') return;
-    closeSheets();
-    if (!silent && g === SHELL.game) return;
-    var old = api();
-    if (old && old.shellLeave && !silent) old.shellLeave();
+  function setView(name) {
+    SHELL.view = name;
+    var ids = ['viewWelcome', 'viewPractice', 'workArea', 'viewFunctions', 'viewSettings'], i;
+    for (i = 0; i < ids.length; i++) {
+      if ($(ids[i])) {
+        var on = (ids[i] === viewNode(name));
+        $(ids[i]).className = on ? 'topview active' : 'topview';
+        $(ids[i]).style.display = on ? 'block' : 'none';
+      }
+    }
+    if ($('topSettings')) $('topSettings').className = (name === 'settings') ? 'tbtn on' : 'tbtn';
+    refreshChrome();
+    fitShell();
+  }
+
+  function viewNode(name) {
+    if (name === 'welcome') return 'viewWelcome';
+    if (name === 'practice') return 'viewPractice';
+    if (name === 'work') return 'workArea';
+    if (name === 'functions') return 'viewFunctions';
+    if (name === 'settings') return 'viewSettings';
+    return 'viewWelcome';
+  }
+
+  function hasSave(g) {
+    try {
+      if (g === 'ic') {
+        return !!(window.IC && IC.GAME && IC.GAME.started);
+      }
+      var raw = window.localStorage.getItem('KINDLE_XIANGQI_V2');
+      if (!raw) return false;
+      var o = JSON.parse(raw);
+      return !!(o && o.v === 2 && o.hist && o.hist.length);
+    } catch (e) { return false; }
+  }
+
+  function setActiveGame(g) {
     SHELL.game = g;
     var ic = $('ic-root'), xq = $('xq-root');
     ic.className = (g === 'ic') ? 'game-root active' : 'game-root';
@@ -8614,83 +8759,163 @@ window.XQ = {
     $('tabIc').className = (g === 'ic') ? 'gswitch on' : 'gswitch';
     $('tabXq').className = (g === 'xq') ? 'gswitch on' : 'gswitch';
     attachGlobals(g);
-    var cur = api();
-    if (cur && cur.shellEnter && !silent) cur.shellEnter();
-    refreshChrome();
-    fitShell();
+  }
+
+  function switchGame(g, silent) {
+    if (g !== 'ic' && g !== 'xq') return;
+    var old = api();
+    if (old && old.shellLeave && !silent) old.shellLeave();
+    setActiveGame(g);
     try { window.localStorage.setItem('kchess_shell_game', g); } catch (e) {}
+    if (silent) return;
+    var cur = api();
+    if (cur && cur.shellEnter) cur.shellEnter();
+    /* 选另一棋种后进入其最近对局；无对局则到该棋种入口 */
+    if (hasSave(g)) enterWork();
+    else openWelcome('tasks', g);
   }
 
-  function setDockVisible(id, on) {
-    var el = $(id);
-    if (!el) return;
-    if (el.className.indexOf('off') >= 0 && on) el.className = el.className.replace(/\s*off\b/g, '');
-    else if (el.className.indexOf('off') < 0 && !on) el.className += ' off';
+  function enterWork() {
+    var a = api();
+    if (a && a.shellEnter) a.shellEnter();
+    setView('work');
   }
 
-  function setDockDisabled(id, off) {
-    var el = $(id);
-    if (el && el.disabled !== off) el.disabled = off;
-  }
-
-  function refreshChrome() {
-    var a = api(), st = null;
-    if (!a || !a.shellStatus) return;
-    st = a.shellStatus();
-    $('stTitle').innerHTML = st.title || '';
-    $('stSub').innerHTML = st.sub || '';
-    var clockTxt = '';
-    if (SHELL.game === 'ic') {
-      if (a.SET && a.SET.clockOn) {
-        clockTxt = '白 ' + a.clockText(0) + ' · 黑 ' + a.clockText(1);
-      } else {
-        clockTxt = '不限时';
-      }
-      var pb = $('ic-pureBar');
-      if (pb) pb.className = a.PRAC && a.PRAC.active ? 'prac-on' : '';
-      setDockVisible('dock-hint', false);
-      setDockVisible('dock-prev', false);
-      setDockVisible('dock-next', false);
-      setDockVisible('dock-live', false);
-      $('dockIcExtra').style.display = (a.PRAC && a.PRAC.active) ? 'none' : '';
-      var prac = !!(a.PRAC && a.PRAC.active);
-      setDockDisabled('dock-undo', prac || !a.GAME.hist.length || a.GAME.thinking);
-      setDockDisabled('dock-flip', prac || !!a.SET.faceAuto);
-      setDockDisabled('dock-analyse', prac);
-      setDockDisabled('dock-new', prac);
-      setDockDisabled('dock-clock', prac || !a.SET.clockOn);
-      setDockDisabled('dock-pause', !!a.GAME.result || !a.SET.clockOn);
-      $('dock-pause').innerHTML = a.shellPauseLabel();
-      $('stBack').style.display = 'none';
-    } else {
-      clockTxt = a.SET && a.SET.clockOn
-        ? ('红 ' + a.fmtClock(a.GAME.clocks.red) + ' · 黑 ' + a.fmtClock(a.GAME.clocks.black))
-        : '不限时';
-      setDockVisible('dock-hint', true);
-      setDockVisible('dock-prev', true);
-      setDockVisible('dock-next', true);
-      setDockVisible('dock-live', true);
-      $('dockIcExtra').style.display = 'none';
-      var busy = a.GAME.thinking || a.GAME.hintThinking || a.GAME.analyseBusy;
-      setDockDisabled('dock-undo', !a.GAME.hist.length || busy);
-      setDockDisabled('dock-hint', busy || !!a.GAME.result);
-      setDockDisabled('dock-analyse', busy);
-      setDockDisabled('dock-prev', !a.GAME.hist.length);
-      setDockDisabled('dock-next', a.GAME.review < 0);
-      setDockDisabled('dock-live', a.GAME.review < 0);
-      setDockDisabled('dock-clock', !a.SET.clockOn);
-      setDockDisabled('dock-pause', !a.SET.clockOn || !!a.GAME.result);
-      $('dock-pause').innerHTML = a.shellPauseLabel();
-      $('stBack').style.display = 'none';
+  function openWelcome(step, game) {
+    SHELL.welcomeStep = step || 'games';
+    if (game) {
+      SHELL.welcomeGame = game;
+      if (game !== SHELL.game) setActiveGame(game);
     }
-    $('stClock').innerHTML = clockTxt;
-    // 兜底：任何动态内容导致整页溢出时自动重新缩放（不频繁缩放，避免闪烁）
-    var d = document.documentElement;
-    if (d.scrollHeight > window.innerHeight + 2 || d.scrollWidth > window.innerWidth + 2) {
-      SHELL._ov = (SHELL._ov || 0) + 1;
-      if (SHELL._ov >= 2) { SHELL._ov = 0; fitShell(); }
+    show('welGames', SHELL.welcomeStep === 'games');
+    show('welTasks', SHELL.welcomeStep === 'tasks');
+    if (SHELL.welcomeStep === 'tasks') renderWelcomeTasks();
+    setView('welcome');
+  }
+
+  function taskButton(id, text, main) {
+    return '<button type="button" id="' + id + '" class="taskBtn' + (main ? ' main' : '') + '">' + text + '</button>';
+  }
+
+  function renderWelcomeTasks() {
+    var g = SHELL.welcomeGame, html = '';
+    $('welTitle').innerHTML = (g === 'ic') ? '国际象棋' : '中国象棋';
+    var saved = hasSave(g);
+    if (saved) html += taskButton('welResume', '继续对局', true);
+    html += taskButton('welNew', saved ? '新对局' : '新对局', !saved);
+    if (g === 'ic') {
+      html += taskButton('welPractice', '练习');
+      html += '<div class="taskHint">题库 / 开局 / 残局，选一项后再设置参数</div>';
+      html += taskButton('welEditor', '棋盘编辑');
+    }
+    $('welTaskList').innerHTML = html;
+    var resume = $('welResume');
+    if (resume) resume.onclick = function () { enterWork(); };
+    $('welNew').onclick = function () {
+      var a = api();
+      if (a && a.shellNew) a.shellNew();
+      setView('work');
+    };
+    if ($('welPractice')) $('welPractice').onclick = function () { openPracticeMenu('welcome'); };
+    if ($('welEditor')) $('welEditor').onclick = function () {
+      var a = api();
+      if (a && a.shellEditor) a.shellEditor();
+      setView('work');
+    };
+  }
+
+  function openPracticeMenu(from) {
+    SHELL.practiceReturn = from || 'welcome';
+    var html = '<button type="button" id="prPuzzle" class="practiceBtn"><b>题库</b><span>600 题 · 按 Elo 随机抽题，答完即更新水平</span></button>' +
+      '<button type="button" id="prOpening" class="practiceBtn"><b>开局</b><span>11 开局 27 线路 · 学习讲解或背谱检验</span></button>' +
+      '<button type="button" id="prEndgame" class="practiceBtn"><b>残局</b><span>8 个定式 · 学习引导或自主检验</span></button>';
+    $('prList').innerHTML = html;
+    $('prPuzzle').onclick = function () { startPracticeSetup('puzzle'); };
+    $('prOpening').onclick = function () { startPracticeSetup('opening'); };
+    $('prEndgame').onclick = function () { startPracticeSetup('endgame'); };
+    setView('practice');
+  }
+
+  function startPracticeSetup(type) {
+    SHELL.practiceFromMenu = true;
+    var a = api();
+    if (a && a.shellPractice) a.shellPractice(type);
+    setView('work');
+  }
+
+  function backFromPracticeSetup() {
+    if (SHELL.practiceFromMenu) {
+      SHELL.practiceFromMenu = false;
+      openPracticeMenu(SHELL.practiceReturn);
     } else {
-      SHELL._ov = 0;
+      enterWork();
+    }
+  }
+
+  function openFunctions(tab) {
+    SHELL.funcTab = tab || 'notation';
+    var tabs = ['notation', 'rules', 'clock'], i, on;
+    for (i = 0; i < tabs.length; i++) {
+      on = (tabs[i] === SHELL.funcTab);
+      $('ftab' + tabs[i].charAt(0).toUpperCase() + tabs[i].slice(1)).className = on ? 'ftab on' : 'ftab';
+      $('f' + tabs[i].charAt(0).toUpperCase() + tabs[i].slice(1)).className = on ? 'funcBody on' : 'funcBody';
+    }
+    setView('functions');
+    renderFunctionBody();
+  }
+
+  function renderFunctionBody() {
+    var a = api();
+    if (!a) return;
+    if (SHELL.funcTab === 'notation') {
+      $('notatText').value = a.shellNotation ? a.shellNotation() : '';
+      $('notatDownload').style.display = (SHELL.game === 'xq') ? 'block' : 'none';
+      $('notatReview').style.display = (SHELL.game === 'xq') ? 'flex' : 'none';
+      if (SHELL.game === 'xq' && a.GAME) {
+        $('notatPrev').disabled = (a.GAME.hist.length === 0);
+        $('notatNext').disabled = (a.GAME.review < 0);
+        $('notatLive').disabled = (a.GAME.review < 0);
+      }
+    } else if (SHELL.funcTab === 'rules') {
+      $('rulesContent').innerHTML = '<div class="sectTitle">' +
+        (SHELL.game === 'ic' ? '国际象棋规则速览' : '中国象棋规则速览') + '</div>' + RULES[SHELL.game];
+    } else if (SHELL.funcTab === 'clock') {
+      renderClockFunc();
+    }
+  }
+
+  function renderClockFunc() {
+    var a = api();
+    if (!a) return;
+    var on = !!(a.SET && a.SET.clockOn);
+    if (!on) {
+      $('clockFunc').innerHTML = '<div class="sect"><div class="sectHint">本局未开启棋钟；可在「新局」里设置棋钟。</div></div>';
+      return;
+    }
+    var pairs = (SHELL.game === 'ic')
+      ? [['黑方', 1], ['白方', 0]]
+      : [['红方', 'red'], ['黑方', 'black']];
+    var h = '<div class="cfunRow"><div class="cfunLab">棋钟控制</div><div class="cfunBtns">' +
+      '<button type="button" class="fbtn" id="cfPause">' + a.shellPauseLabel() + '</button></div></div>';
+    for (var i = 0; i < pairs.length; i++) {
+      h += '<div class="cfunRow"><div class="cfunLab">' + pairs[i][0] + '加时</div><div class="cfunBtns">' +
+        '<button type="button" class="fbtn" data-add="' + pairs[i][1] + '" data-min="1">+1 分</button>' +
+        '<button type="button" class="fbtn" data-add="' + pairs[i][1] + '" data-min="5">+5 分</button>' +
+        '<button type="button" class="fbtn" data-add="' + pairs[i][1] + '" data-min="10">+10 分</button>' +
+        '</div></div>';
+    }
+    $('clockFunc').innerHTML = h;
+    $('cfPause').onclick = function () { if (a.shellPause) a.shellPause(); refreshChrome(); renderClockFunc(); };
+    var bs = $('clockFunc').getElementsByTagName('button'), k;
+    for (k = 0; k < bs.length; k++) {
+      if (bs[k].getAttribute('data-add') !== null) {
+        bs[k].onclick = (function (el) {
+          return function () {
+            if (a.shellAddTime) a.shellAddTime(el.getAttribute('data-add'), parseInt(el.getAttribute('data-min'), 10));
+            refreshChrome();
+          };
+        })(bs[k]);
+      }
     }
   }
 
@@ -8706,35 +8931,35 @@ window.XQ = {
 
   function renderSettings() {
     var a = api(), set = a.SET, html = '';
-    html += '<div class="sect"><div class="sectTitle">墨水屏刷新</div>' +
-      '<div class="sectHint">倒计时数字更新间隔；越慢越省电。两棋通用。</div>' +
-      seg('刷新频率', 'refresh', [['1 秒', 1, set.refresh === 1], ['5 秒', 5, set.refresh === 5], ['10 秒', 10, set.refresh === 10]]) +
-      '</div>';
+    html += '<div class="sect"><div class="sectTitle">显示</div>' +
+      '<div class="sectHint">墨水屏刷新与棋盘显示偏好，两棋分别记忆。</div>' +
+      seg('刷新频率', 'refresh', [['1 秒', 1, set.refresh === 1], ['5 秒', 5, set.refresh === 5], ['10 秒', 10, set.refresh === 10]]);
     if (SHELL.game === 'ic') {
-      html += '<div class="sect"><div class="sectTitle">国际象棋 · 引擎与显示</div>' +
-        '<div class="sectHint">本地深度仅在云端未收录或断网时使用；云分析可离线回退。</div>' +
-        seg('本地深度', 'depth', [['2 层 快', 2, set.depth === 2], ['3 层', 3, set.depth === 3], ['4 层 深', 4, set.depth === 4]]) +
-        seg('云分析', 'cloudAnalysis', [['优先', 1, !!set.cloudAnalysis], ['仅本地', 0, !set.cloudAnalysis]]) +
-        seg('两侧坐标', 'faceToFace', [['开启', 1, !!set.faceToFace], ['关闭', 0, !set.faceToFace]]) +
+      html += seg('两侧坐标', 'faceToFace', [['开启', 1, !!set.faceToFace], ['关闭', 0, !set.faceToFace]]) +
         seg('面对面对弈', 'faceMode', [['关闭', 0, set.faceMode === 0],
-          ['旋转棋子', 1, set.faceMode === 1], ['自动翻转', 2, set.faceMode === 2]]) +
-        '</div>';
-    } else {
-      html += '<div class="sect"><div class="sectTitle">中国象棋 · 分析引擎</div>' +
-        '<div class="sectHint">自动按设备选档；强力档在 Kindle 上会明显变慢。</div>' +
-        seg('分析档位', 'analyseMode', [['自动', 0, set.analyseMode === 0],
-          ['轻量', 1, set.analyseMode === 1], ['强力', 2, set.analyseMode === 2]]) +
-        '</div>';
+          ['旋转棋子', 1, set.faceMode === 1], ['自动翻转', 2, set.faceMode === 2]]);
     }
-    html += '<div class="sect"><div class="sectTitle">对局参数在哪？</div>' +
-      '<div class="sectHint">模式（线下 / 人机）、执子、玩法、棋力、棋钟与时限属于每局设置，只在棋盘下方「新局」里调整；设置页不再重复。</div>' +
-      '</div>';
+    html += '</div>';
+
+    html += '<div class="sect"><div class="sectTitle">引擎与云功能</div>' +
+      '<div class="sectHint">仅持久化偏好；断网自动回退本地，无需重复配置。</div>';
+    if (SHELL.game === 'ic') {
+      html += seg('本地深度', 'depth', [['2 层 快', 2, set.depth === 2], ['3 层', 3, set.depth === 3], ['4 层 深', 4, set.depth === 4]]) +
+        seg('云分析', 'cloudAnalysis', [['优先', 1, !!set.cloudAnalysis], ['仅本地', 0, !set.cloudAnalysis]]);
+    } else {
+      html += seg('分析档位', 'analyseMode', [['自动', 0, set.analyseMode === 0],
+        ['轻量', 1, set.analyseMode === 1], ['强力', 2, set.analyseMode === 2]]);
+    }
+    html += '</div>';
+
+    html += '<div class="sect"><div class="sectTitle">对局参数</div>' +
+      '<div class="sectHint">模式、执子、玩法、棋力、棋钟与时限属于每局参数，只在「新局」页调整，设置页不重复。</div></div>';
+
     html += '<div class="sect"><div class="sectTitle">关于</div>' +
-      '<div class="aboutLine">单文件离线版 · 不联网、不登录、不上报，进度只存本机。<br>' +
+      '<div class="aboutLine">单文件离线版 · 不登录、不上报，进度只存本机。<br>' +
       '作者 yelina123 · Kindle 第八代黑白墨水屏适配 · 点按操作。<br>' +
       '仓库 github.com/yelina123/Kindle-chess<br>' +
-      '国际象棋 / 中国象棋共用同一入口，可随时在顶部切换，各自独立保存进度。</div>' +
-      '</div>';
+      '国际象棋 / 中国象棋共用同一入口，各自独立保存进度与棋钟。</div></div>';
     $('setContent').innerHTML = html;
     var btns = $('setContent').getElementsByTagName('button'), i, k, v;
     for (i = 0; i < btns.length; i++) {
@@ -8756,63 +8981,143 @@ window.XQ = {
     }
   }
 
+  function openSettings() {
+    SHELL.settingsReturn = SHELL.view;
+    renderSettings();
+    setView('settings');
+  }
+
+  function closeSettings() {
+    var back = SHELL.settingsReturn;
+    if (back === 'work') enterWork();
+    else setView(back);
+  }
+
+  function isGameView() {
+    var a = api();
+    if (!a || !a.shellView) return false;
+    return a.shellView() === 'game';
+  }
+
+  function isPracticeActive() {
+    var a = api();
+    return !!(a && SHELL.game === 'ic' && a.PRAC && a.PRAC.active);
+  }
+
+  function refreshChrome() {
+    var a = api(), st;
+    if (!a || !a.shellStatus) return;
+    st = a.shellStatus();
+    $('stTitle').innerHTML = st.title || '';
+    $('stSub').innerHTML = st.sub || '';
+
+    var on = !!(a.SET && a.SET.clockOn);
+    var noHist = !(a.GAME && a.GAME.hist && a.GAME.hist.length);
+    $('clockBar').className = on ? 'on' : '';
+    $('stPause').style.display = (on && !isPracticeActive()) ? 'inline-block' : 'none';
+    $('stPause').disabled = noHist;
+    $('stPause').innerHTML = noHist ? '暂停' : (a.shellPauseLabel ? a.shellPauseLabel() : '暂停');
+    $('stBack').style.display = isPracticeActive() ? 'inline-block' : 'none';
+
+    /* 横向棋钟条 */
+    if (SHELL.game === 'ic') {
+      var side = a.GAME && a.GAME.pos ? a.GAME.pos.side : 0;
+      $('clLabA').innerHTML = '黑方'; $('clTimeA').innerHTML = a.clockText(1);
+      $('clLabB').innerHTML = '白方'; $('clTimeB').innerHTML = a.clockText(0);
+      $('clockA').className = on && side === 1 ? 'cbox on' : 'cbox';
+      $('clockB').className = on && side === 0 ? 'cbox on' : 'cbox';
+    } else {
+      var t = a.curView ? a.curView().side : 0;
+      $('clLabA').innerHTML = '黑方'; $('clTimeA').innerHTML = a.fmtClock(a.GAME.clocks.black);
+      $('clLabB').innerHTML = '红方'; $('clTimeB').innerHTML = a.fmtClock(a.GAME.clocks.red);
+      $('clockA').className = on && t === 1 ? 'cbox on' : 'cbox';
+      $('clockB').className = on && t === 0 ? 'cbox on' : 'cbox';
+    }
+
+    /* 对局高频动作：仅对局页显示，练习页由状态条「退出练习」承担 */
+    var practice = isPracticeActive();
+    var showDock = (SHELL.view === 'work') && isGameView() && !practice;
+    $('dock').className = showDock ? '' : 'off';
+    $('statusStrip').className = (SHELL.view === 'work') ? '' : 'off';
+
+    var busy;
+    if (SHELL.game === 'ic') {
+      $('dock-hint').className = 'dbtn off';
+      busy = a.GAME && a.GAME.thinking;
+      $('dock-undo').disabled = !!(busy || !a.GAME.hist.length);
+      $('dock-flip').disabled = !!(a.SET.faceAuto);
+      $('dock-analyse').disabled = !!busy;
+    } else {
+      $('dock-hint').className = 'dbtn';
+      busy = a.GAME && (a.GAME.thinking || a.GAME.hintThinking || a.GAME.analyseBusy);
+      $('dock-undo').disabled = !!(busy || !a.GAME.hist.length);
+      $('dock-flip').disabled = false;
+      $('dock-hint').disabled = !!(busy || a.GAME.result);
+      $('dock-analyse').disabled = !!busy;
+    }
+    if (SHELL.view === 'functions' && SHELL.funcTab === 'clock') {
+      if ($('cfPause')) $('cfPause').innerHTML = a.shellPauseLabel();
+    }
+    if (SHELL.view === 'functions' && SHELL.funcTab === 'notation') {
+      if ($('notatText')) $('notatText').value = a.shellNotation ? a.shellNotation() : '';
+    }
+    var d = document.documentElement;
+    if (d && (d.scrollHeight > window.innerHeight + 2 || d.scrollWidth > window.innerWidth + 2)) {
+      fitShell();
+    }
+  }
+
   var RULES = {
     ic: '<p class="ruleP"><b>行棋与目标</b>　白先黑后，轮流走子。王、后、车、象、马、兵按标准规则移动；不得送王或将王暴露于攻击。将死即胜，无合法着法为逼和。</p>' +
       '<p class="ruleP"><b>特殊着法</b>　王与车未移动且中间无子、王不经过或落入攻击时可易位；兵首次可走两格，对方兵可吃过路兵；兵到末行必须升变为后、车、象、马之一。</p>' +
       '<p class="ruleP"><b>判和</b>　五十回合无吃子无兵动、同一局面三次重复、子力不足均判和。</p>' +
       '<p class="ruleP"><b>变体</b>　新局页可选弃子棋、炸弹棋、疯狂屋、山丘之王、三次将军、部落棋；各变体规则在开新局页有简要说明。</p>' +
-      '<p class="ruleP"><b>操作</b>　点自己的棋子选中，再点目标格落子；升变时选择棋子。棋盘下方一排按钮完成悔棋、翻转、分析、棋谱、新局、棋钟、规则与练习，没有二级菜单。</p>',
+      '<p class="ruleP"><b>操作</b>　点自己的棋子选中，再点目标格落子；升变时选择棋子。对局页保留悔棋、翻转、分析与新局；棋谱、规则与棋钟从「功能」进入。</p>',
     xq: '<p class="ruleP"><b>棋盘与行棋</b>　9 列 × 10 行交点，红先黑后。帅 / 将在九宫内一步；仕 / 士九宫斜一步；相 / 象走田且不过河（塞象眼不行）；马走日（蹩马腿不行）；车直走任意格；炮移动同车、吃子须隔一炮架；兵 / 卒未过河只能向前，过河后可向前或左右。</p>' +
       '<p class="ruleP"><b>将军与胜负</b>　被将必须应将；无合法着法判负；将帅不得照面。三次重复局面判和，长将方负；连续 60 回合无吃子判和。</p>' +
-      '<p class="ruleP"><b>记谱</b>　红方用中文数字、黑方用阿拉伯数字，同列多子用前 / 中 / 后消歧；「棋谱」按钮可复制或下载文本棋谱。</p>' +
-      '<p class="ruleP"><b>操作</b>　点自己的棋子，再点目标交点。棋盘下方按钮完成悔棋、翻转、提示、分析、棋谱、新局、回看、棋钟与规则。</p>'
+      '<p class="ruleP"><b>记谱</b>　红方用中文数字、黑方用阿拉伯数字，同列多子用前 / 中 / 后消歧；「功能 → 棋谱」可查看、复制或下载文本棋谱。</p>' +
+      '<p class="ruleP"><b>操作</b>　点自己的棋子，再点目标交点。对局页保留悔棋、翻转、提示与分析；棋谱回看、规则与棋钟从「功能」进入。</p>'
   };
-
-  function openRules() {
-    closeSheets();
-    $('rulesTitle').innerHTML = SHELL.game === 'ic' ? '国际象棋规则速览' : '中国象棋规则速览';
-    $('rulesContent').innerHTML = RULES[SHELL.game];
-    $('sheetRules').className = 'sheet on';
-    SHELL.sheet = 'sheetRules';
-    fitShell();
-  }
-
-  function openNotation() {
-    var a = api();
-    closeSheets();
-    $('notatText').value = a.shellNotation();
-    $('notatDownload').style.display = (SHELL.game === 'xq') ? 'block' : 'none';
-    $('sheetNotation').className = 'sheet on';
-    SHELL.sheet = 'sheetNotation';
-    fitShell();
-  }
 
   function dockAction(name) {
     var a = api();
     if (!a) return;
-    if (name === 'notation') { openNotation(); return; }
-    if (name === 'rules') { openRules(); return; }
-    if (name === 'puzzle' || name === 'opening' || name === 'endgame') {
-      if (a.shellPractice) a.shellPractice(name);
-      return;
-    }
-    if (name === 'editor') { if (a.shellEditor) a.shellEditor(); return; }
+    if (name === 'func') { openFunctions('notation'); return; }
     var fn = 'shell' + name.charAt(0).toUpperCase() + name.slice(1);
     if (typeof a[fn] === 'function') a[fn]();
     refreshChrome();
   }
 
   function bindShell() {
+    $('navHome').onclick = function () { openWelcome('games'); };
     $('tabIc').onclick = function () { switchGame('ic'); };
     $('tabXq').onclick = function () { switchGame('xq'); };
     $('topSettings').onclick = function () {
-      if (SHELL.sheet === 'sheetSettings') { closeSheets(); fitShell(); }
-      else { renderSettings(); openSheet('sheetSettings'); }
+      if (SHELL.view === 'settings') closeSettings();
+      else openSettings();
     };
-    $('setClose').onclick = function () { closeSheets(); fitShell(); };
-    $('rulesClose').onclick = function () { closeSheets(); fitShell(); };
-    $('notatClose').onclick = function () { closeSheets(); fitShell(); };
-    $('stBack').onclick = function () { if (SHELL.game === 'ic' && window.IC) IC.exitPractice(); refreshChrome(); fitShell(); };
+    $('setClose').onclick = closeSettings;
+    $('welIc').onclick = function () { openWelcome('tasks', 'ic'); };
+    $('welXq').onclick = function () { openWelcome('tasks', 'xq'); };
+    $('welBackGames').onclick = function () { openWelcome('games'); };
+    $('prBack').onclick = function () {
+      if (SHELL.practiceReturn === 'welcome') openWelcome('tasks', 'ic');
+      else enterWork();
+    };
+    $('funcBack').onclick = function () { enterWork(); };
+    $('ftabNotation').onclick = function () { openFunctions('notation'); };
+    $('ftabRules').onclick = function () { openFunctions('rules'); };
+    $('ftabClock').onclick = function () { openFunctions('clock'); };
+    $('stPause').onclick = function () {
+      var a = api();
+      if (a && a.shellPause) a.shellPause();
+      refreshChrome();
+    };
+    $('stBack').onclick = function () {
+      if (SHELL.game === 'ic' && window.IC) IC.shellExitPractice();
+      SHELL.practiceFromMenu = false;
+      enterWork();
+    };
     $('notatCopy').onclick = function () {
       var t = $('notatText'), ok = false;
       try { t.select(); ok = document.execCommand('copy'); } catch (e) {}
@@ -8822,9 +9127,10 @@ window.XQ = {
     $('notatDownload').onclick = function () {
       if (SHELL.game === 'xq' && XQ.shellDownloadNotation) XQ.shellDownloadNotation();
     };
-    var names = ['undo', 'flip', 'hint', 'analyse', 'notation', 'new',
-                 'prev', 'next', 'live', 'clock', 'pause', 'rules',
-                 'puzzle', 'opening', 'endgame', 'editor'], i;
+    $('notatPrev').onclick = function () { if (XQ.shellPrev) XQ.shellPrev(); refreshChrome(); renderFunctionBody(); };
+    $('notatNext').onclick = function () { if (XQ.shellNext) XQ.shellNext(); refreshChrome(); renderFunctionBody(); };
+    $('notatLive').onclick = function () { if (XQ.shellLive) XQ.shellLive(); refreshChrome(); renderFunctionBody(); };
+    var names = ['undo', 'flip', 'hint', 'analyse', 'new', 'func'], i;
     for (i = 0; i < names.length; i++) {
       (function (n) {
         var el = $('dock-' + n);
@@ -8836,19 +9142,21 @@ window.XQ = {
   function init() {
     IC.init();
     XQ.init();
-    var saved = 'ic';
+    var saved = 'ic', direct = false;
     try { var g = window.localStorage.getItem('kchess_shell_game'); if (g === 'ic' || g === 'xq') saved = g; } catch (e) {}
     try {
       var q = window.location.search || '';
-      if (q.indexOf('game=xq') >= 0) saved = 'xq';
-      else if (q.indexOf('game=ic') >= 0) saved = 'ic';
+      if (q.indexOf('game=xq') >= 0) { saved = 'xq'; direct = true; }
+      else if (q.indexOf('game=ic') >= 0) { saved = 'ic'; direct = true; }
     } catch (e) {}
     bindShell();
-    switchGame(saved, true);
+    setActiveGame(saved);
+    try { window.localStorage.setItem('kchess_shell_game', saved); } catch (e) {}
     var a = api();
     if (a && a.shellEnter) a.shellEnter();
-    refreshChrome();
-    fitShell();
+    /* 有可恢复工作直接恢复最近棋种与视图；否则欢迎页 */
+    if (direct || hasSave(saved)) setView('work');
+    else openWelcome('games');
     setInterval(refreshChrome, 250);
   }
 
@@ -8856,9 +9164,12 @@ window.XQ = {
   SHELL.init = init;
   SHELL.fitShell = fitShell;
   SHELL.switchGame = switchGame;
-  SHELL.openSettings = function () { renderSettings(); openSheet('sheetSettings'); };
-  SHELL.openRules = openRules;
-  SHELL.openNotation = openNotation;
+  SHELL.openWelcome = openWelcome;
+  SHELL.openPracticeMenu = openPracticeMenu;
+  SHELL.enterWork = enterWork;
+  SHELL.openFunctions = openFunctions;
+  SHELL.backFromPracticeSetup = backFromPracticeSetup;
+  SHELL.openSettings = openSettings;
   SHELL.refreshChrome = refreshChrome;
   window.onresize = fitShell;
   window.onorientationchange = fitShell;
